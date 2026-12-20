@@ -138,7 +138,7 @@ nav .ti{position:relative;display:grid}nav .ti .rdot{position:absolute;top:-1px;
 .task .chev .rdot{margin:0}.tday .wy span{min-width:24px;text-align:center}.tdt{font-size:22px;font-weight:700;margin:2px 0}
 .gear{border:0;background:var(--card);color:var(--gr2);width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;flex:none}
 .hrow{align-items:flex-start}.hrow .title{line-height:1.1}
-.links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin:6px 0 14px}.lnk{border:0;background:none;color:var(--gr2);font:inherit;font-size:14px;padding:8px 2px;cursor:pointer;text-decoration:underline;text-decoration-color:#48484a;text-underline-offset:3px}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0 14px}.links .lnk{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:500;text-decoration:none}.links .lnk:active{background:rgba(255,255,255,.14)}.acts{margin:14px 0 0}.acts .lnk{flex:1 1 30%;border-radius:12px;padding:8px 4px;white-space:nowrap}.lv-go{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--orange) 13%,transparent);color:var(--orange);font-size:15px;font-weight:600}.lv-go b{font-size:17px;font-weight:700}.lv-go.new{animation:lvgo 1s ease-out 3}@keyframes lvgo{0%{background:color-mix(in srgb,var(--orange) 46%,transparent)}100%{background:color-mix(in srgb,var(--orange) 13%,transparent)}}.lv-prev{margin-top:12px}.lv-prev small{display:block;font-size:12px;color:var(--gr);margin-bottom:6px}.lv-prev div{display:flex;flex-wrap:wrap;gap:6px}.lv-prev span{font-size:13px;color:var(--gr2);background:rgba(255,255,255,.06);border-radius:8px;padding:5px 9px}.lv-prev span.on{color:var(--ink);background:rgba(255,255,255,.16);font-weight:600}.lv-prev p{font-size:12px;color:var(--gr);margin-top:6px}.lv-cmp{text-align:center;font-size:14px;margin:10px 0 0;color:var(--gr2);min-height:20px}.lv-cmp.up{color:var(--green)}.lnk{border:0;background:none;color:var(--gr2);font:inherit;font-size:14px;padding:8px 2px;cursor:pointer;text-decoration:underline;text-decoration-color:#48484a;text-underline-offset:3px}
 .rem{flex:none;width:64px;height:64px;border-radius:14px;background:var(--card2);display:grid;place-items:center;font-size:32px}.rph{flex:none;width:64px;height:64px;border-radius:14px;object-fit:cover;background:var(--card2)}.rph.big{display:block;width:100%;height:auto;aspect-ratio:36/19;border-radius:14px;margin-top:10px}.rbig{margin:0;background:none}
 .setl{display:flex;flex-direction:column;margin-top:10px;background:var(--card2);border-radius:14px;overflow:hidden}.setr{display:grid;grid-template-columns:30px 1fr;column-gap:8px;align-items:center;text-align:left;background:none;border:0;border-top:.5px solid var(--sep);padding:12px 14px;color:var(--ink);font:inherit;cursor:pointer}.setr:first-child{border-top:0}.setr span{font-size:20px;grid-row:span 2}.setr b{font-size:16px;font-weight:600}.setr small{font-size:13px;color:var(--gr);grid-column:2}.setr .chips{grid-column:2}
 .meal .plus{font-size:22px;color:var(--green);margin-left:6px}.plusb{border:0;background:rgba(48,209,88,.15);color:var(--green);width:30px;height:30px;border-radius:50%;font-size:20px;cursor:pointer;margin-left:8px}
@@ -155,7 +155,7 @@ main>.wrap{padding-top:6px}.thead{margin:4px 0 10px}.thead h1{font-size:24px;fon
 .exk{font-size:14px;color:var(--gr);text-align:center}.exm{background:none;border:0;color:var(--ink);font:inherit;text-align:left;padding:0;display:flex;flex-direction:column;justify-content:center;min-width:0;height:100%;cursor:pointer}div.exm{cursor:default}
 .exm b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.exm small{font-size:13px;color:var(--gr);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .grip{touch-action:none;cursor:grab;color:#636366;font-size:22px;height:48px;display:grid;place-items:center;user-select:none;-webkit-user-select:none}
-.exr.done .exm b{color:var(--gr2);font-weight:500}.exr.done .exk{color:var(--green)}.exr.cur .exk{color:var(--orange)}.exr.skip{opacity:.5}
+.exr.xdn .exm b{color:var(--gr2);font-weight:500}.exr.xdn .exk{color:var(--green)}.exr.cur .exk{color:var(--orange)}.exr.skip{opacity:.5}
 .lv-head{margin:6px 0 2px}.live{padding:16px}.lv-top{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--gr)}
 .bmap{display:block;width:100%;max-width:330px;margin:4px auto 2px}.tech{display:block;width:100%;max-width:300px;margin:0 auto}.lv-tech{display:block;width:100%;border:0;background:none;padding:0;margin:2px 0 0;cursor:pointer}.lv-tech .tech{max-width:210px}
 .live h2{font-size:22px;font-weight:700;margin:6px 0 2px;line-height:1.2}
@@ -470,8 +470,10 @@ function ring(pct,color,size=64,w=8,label=''){const r=(size-w)/2,c=2*Math.PI*r,p
 const HABITS=[['sleep','Сон 7+ часов','watson','moon','var(--indigo)'],['breath','5 минут дыхания','balban','wind','var(--mint)'],['walk','Прогулка после еды','buffey','walk','var(--orange)'],['steps','8–10 тыс. шагов','paluch','steps','var(--orange)'],['veg','5 порций овощей','wang','leaf','var(--green)'],['upf','Без жареного и фастфуда','qin','nofry','var(--green)'],['alc','Без алкоголя','zhao','glass','var(--pink)'],['people','Время с близкими','holt','people','var(--blue)']];
 
 /* ============ отдых между подходами ============ */
-const HEAVY=/жим штанги|присед|румынск|подтяг|тяга штанги|болгарск|жим гантелей|отжимания от брусьев|тяга гантелей/;
-function restFor(day,i){const e=day.ex[i],nx=day.ex[i+1];if(e.note==='суперсет'&&nx?.note==='суперсет')return 0;if(e.note==='суперсет')return 120;return HEAVY.test(norm(e.n))?150:90}
+const HEAVY=/жим штанги|присед|румынск|подтяг|тяга штанги|болгарск|жим гантелей|отжимания от брусьев|тяга гантелей|жим ногами|ягодичный мост|станов/;
+/* остальные многосуставные: отдых 2 минуты; односуставные — 90 секунд */
+const MIDREST=/тяга верхнего|тяга гориз|тяга гантели|жим в тренаж|выпад/;
+function restFor(day,i){const e=day.ex[i],nx=day.ex[i+1];if(e.note==='суперсет'&&nx?.note==='суперсет')return 0;if(e.note==='суперсет')return 120;const k=norm(e.n);return /икры в жиме/.test(k)?90:HEAVY.test(k)?150:MIDREST.test(k)?120:90}
 
 /* ============ питание: Лимассол ============ */
 const STOA=[
@@ -1172,7 +1174,7 @@ function reportMd(p){
   const BT=bodyTrend(p);if(BT)BT.rows.filter(r=>r.st!=='first').forEach(r=>ln(`- ${r.t}: ${sgn(r.d)} ${r.u} за ${r.days} дн. (${STL[r.st][1]})`));
   (p.reviews||[]).slice(-3).forEach(r=>ln(`- Корректировка ${r.d}: ${r.note}`));ln('');
   ln(`План недели: ${weekSched(p).filter(x=>x.tpl||x.yoga||x.cardio).map(x=>`${DOW[x.i]} — ${[x.tpl&&x.tpl.t,x.yoga&&'хатха-йога',x.cardio&&'кардио 30–40 мин'].filter(Boolean).join(' + ')}`).join('; ')}. Формат: ${styleOf(p)==='split'?'сплит':'всё тело'}.`);ln('');
-  ln(`## Тренировки за 21 день`);[...p.workouts].filter(w=>w.d>=ago(21)).sort(byDate).forEach(w=>{ln(`### ${w.d} — ${w.title||w.type}${w.dur?`, ${w.dur} мин`:''}`);(w.ex||[]).forEach(e=>ln(`- ${e.n}: ${setsOf(e).map(s=>`${s.w??'—'}×${s.r??'—'}${s.rir?` (запас ${s.rir})`:''}`).join(', ')}${e.note?` — заметка: ${e.note}`:''}`));if(w.fb?.rate||w.fb?.text)ln(`- Ощущения: ${w.fb.rate||''} ${w.fb.text||''}`)});
+  ln(`## Тренировки за 21 день`);[...p.workouts].filter(w=>w.d>=ago(21)).sort(byDate).forEach(w=>{ln(`### ${w.d} — ${w.title||w.type}${w.dur?`, ${w.dur} мин`:''}`);(w.ex||[]).forEach(e=>ln(`- ${e.n}: ${setsOf(e).map(s=>`${s.w??'—'}×${s.r??'—'}${s.rir?` (запас ${s.rir})`:''}${s.t?` за ${s.t} с`:''}`).join(', ')}${e.note?` — заметка: ${e.note}`:''}`));if(w.fb?.rate||w.fb?.text)ln(`- Ощущения: ${w.fb.rate||''} ${w.fb.text||''}`)});
   const LS=lastSessionTrends(p);if(LS)LS.ts.forEach(t=>ln(`- Сравнение ${t.n}: ${EXL[t.st][1]} ${sgn(t.pct,0)}%`));ln('');
   ln(`## Питание за 7 дней`);for(let i=6;i>=0;i--){const d=ago(i),e=dayMeals(p,d);if(!e.length)continue;const s=k=>Math.round(e.reduce((a,m)=>a+(m[k]||0),0));ln(`### ${d}: ${s('kcal')} ккал, Б ${s('p')}, Ж ${s('f')}, У ${s('c')}, клетчатка ${s('fib')} г`);e.forEach(m=>ln(`- ${m.meal}: ${m.text||''} ${m.g||''} — ${m.kcal??'?'} ккал, Б ${m.p??'?'}`))}
   if(p.week)ln(`Меню недели: ${p.week.days.map((d,i)=>`${DOW[i]} ${recipeById(d.b)?.n||'—'} / ${recipeById(d.d)?.n||'—'}`).join('; ')}`);
@@ -1533,7 +1535,7 @@ const plannedToday=p=>trainDays(p).includes(dow());
 let GEN=null;
 function curDay(p){if(!GEN||GEN.d!==today()||GEN.k!==JSON.stringify([p.goal,p.trainN,styleOf(p),readiness(p).lv,p.workouts.length,trainDays(p),yogaDays(p),p.pick&&p.pick.d===today()?p.pick.tpl:0,liveOn(p)]))GEN={d:today(),k:JSON.stringify([p.goal,p.trainN,styleOf(p),readiness(p).lv,p.workouts.length,trainDays(p),yogaDays(p),p.pick&&p.pick.d===today()?p.pick.tpl:0,liveOn(p)]),g:genToday(p)};return GEN.g}
 function draftFor(p){const g=curDay(p),key='gen:'+g.id+':'+g.ex.map(e=>e.s).join('');
-  if(!p.draft||!String(p.draft.key).startsWith('gen:'+g.id)||p.draft.d!==today()||p.draft.ex.length!==g.ex.length||(p.draft.key!==key&&!p.draft.ex.flat().some(s=>s.done)))p.draft={key,d:today(),tpl:g.id,ex:g.ex.map(e=>{const l=lastFor(p,e.n);return Array.from({length:e.s},(_,j)=>{const w=e.sug?e.sug.w:(l?.sets[Math.min(j,l.sets.length-1)]?.w??'');return {w,w0:w,r:'',done:false}})}),notes:p.draft?.d===today()?p.draft.notes:{}};
+  if(!p.draft||!String(p.draft.key).startsWith('gen:'+g.id)||p.draft.d!==today()||p.draft.ex.length!==g.ex.length||(p.draft.key!==key&&!p.draft.ex.flat().some(s=>s.done)))p.draft={key,d:today(),tpl:g.id,ex:g.ex.map(e=>{const l=lastFor(p,e.n),ws=l?l.sets.map(x=>num(x.w)).filter(x=>x!=null):[],mx=ws.length?Math.max(...ws):null,ramp=ws.some(x=>x<mx);return Array.from({length:e.s},(_,j)=>{const lw=l?.sets[Math.min(j,l.sets.length-1)]?.w,w=e.sug?(ramp&&num(lw)!=null&&num(lw)<mx?lw:e.sug.w):(lw??'');return {w,w0:w,r:'',done:false}})}),notes:p.draft?.d===today()?p.draft.notes:{}};
   return p.draft}
 
 /* ============ красные точки: что ждёт выполнения к этому часу ============ */
@@ -1683,40 +1685,61 @@ function leftSec(p,all){const dr=draftFor(p),g=curDay(p),sk=dr.skip||{};let s=0;
 const mins=s=>s<90?'1':String(Math.round(s/60));
 const liveOn=p=>!!(p.draft&&p.draft.d===today()&&p.draft.live);
 const resting=()=>!!T.live&&T.end>Date.now();
-function restStart(sec,info){try{T.ctx=T.ctx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}T.end=Date.now()+sec*1000;T.total=sec;T.live=info||{};clearInterval(T.id);T.id=setInterval(liveTick,250)}
-function restStop(){clearInterval(T.id);T.live=null;T.end=0}
+const restKeep=()=>{const dr=P().draft;if(dr)dr.rest=T.live?{end:T.end,total:T.total,info:T.live}:null};
+function restStart(sec,info){try{T.ctx=T.ctx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}T.end=Date.now()+sec*1000;T.total=sec;T.live=info||{};clearInterval(T.id);T.id=setInterval(liveTick,250);restKeep()}
+function restStop(){clearInterval(T.id);T.live=null;T.end=0;restKeep()}
+/* отдых переживает перезагрузку страницы: время конца хранится в черновике */
+function restResume(dr){if(T.live||!dr.rest)return;if(dr.rest.end>Date.now()){T.end=dr.rest.end;T.total=dr.rest.total;T.live=dr.rest.info||{};clearInterval(T.id);T.id=setInterval(liveTick,250)}else{dr.rest=null;setGo(P())}}
+/* начало подхода: отсюда идёт секундомер; rs — сколько реально длился отдых перед ним */
+function setGo(p,quiet){const dr=p.draft;if(!dr)return;dr.st=Date.now();dr.go=quiet?0:dr.st;const pos=curPos(p);if(pos&&dr.ld){const rs=Math.round((dr.st-dr.ld)/1000);if(rs>0&&rs<1800)dr.ex[pos[0]][pos[1]].rs=rs}}
+setInterval(()=>{const c=document.getElementById('lv-sw');if(!c)return;const el=Math.max(0,Math.floor((Date.now()-+c.dataset.t0)/1000));c.textContent=el>1800?'':mmss(el);const l=document.getElementById('lv-gol');if(l){const t=el<8?'Начинайте подход':'Идёт подход';if(l.textContent!==t)l.textContent=t}},500);
+const plural=(n,[a,b,c])=>n%10===1&&n%100!==11?a:[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?b:c;
+/* тот же по счёту подход в прошлых тренировках */
+function setPast(p,name,j,n){const k=norm(name),out=[];for(const w of [...p.workouts].sort(byDate).reverse()){const e=w.ex?.find(x=>norm(x.n)===k);const ss=e?setsOf(e):[];if(ss.length){out.push({d:w.d,sets:ss,s:ss[j]||null});if(out.length>=n)break}}return out}
+function cmpNow(s,ls,l){if(!l)return ['','Первая запись: в следующий раз будет с чем сравнить'];if(!ls)return ['',`В прошлый раз было ${l.sets.length} ${plural(l.sets.length,['подход','подхода','подходов'])}, этот сверх`];
+  const w=num(s.w),r=num(s.r),dw=w!=null&&num(ls.w)!=null?+(w-num(ls.w)).toFixed(2):null,dr=r!=null&&ls.r!=null?r-ls.r:null,sg=v=>(v>0?'+':'−')+n1(Math.abs(v));
+  if(dw===0&&dr===0)return ['','Ровно как в этом подходе в прошлый раз'];const a=[];if(dw)a.push(sg(dw)+' кг');if(dr)a.push(sg(dr)+' повт.');if(!a.length)return ['',''];
+  return [dw>0||(!dw&&dr>0)?'up':'',`${a.join(', ')} к этому подходу в прошлый раз`]}
+function cmpUpd(){const el=document.getElementById('lv-cmp'),p=P(),pos=liveOn(p)?curPos(p):null;if(!el||!pos)return;const g=curDay(p),l=lastFor(p,g.ex[pos[0]].n),[c,t]=cmpNow(draftFor(p).ex[pos[0]][pos[1]],l?l.sets[pos[1]]||null:null,l);el.className='lv-cmp'+(c?' '+c:'');el.textContent=t}
 function liveTick(){const left=Math.ceil((T.end-Date.now())/1000),c=document.getElementById('lv-clock');
   if(c){c.textContent=mmss(Math.max(0,left));const b=document.getElementById('lv-bar');if(b)b.style.width=Math.max(0,Math.min(100,(1-left/T.total)*100))+'%'}
-  if(left<=0){restStop();beep();tg?.HapticFeedback?.notificationOccurred?.('warning');if(ui.tab==='train')render();else toast('Отдых окончен — следующий подход')}}
+  if(left<=0){restStop();setGo(P());save();beep();tg?.HapticFeedback?.notificationOccurred?.('warning');if(ui.tab==='train')render();else toast('Отдых окончен — начинайте подход')}}
 
 function exRows(p,live){const dr=draftFor(p),g=curDay(p),o=ord(p),pos=live?curPos(p):null,sk=dr.skip||{};
   return `<div class="exl" id="exl">${o.map((i,k)=>{const e=g.ex[i],ss=dr.ex[i],dn=ss.filter(s=>s.done),all=dn.length===ss.length,cur=pos&&pos[0]===i,w=num(ss.find(s=>!s.done)?.w);
     const sub=dn.length?dn.map(s=>`${n1(s.w)}×${s.r??'—'}`).join(', ')+(all?'':sk[i]?' · пропущено':` · ещё ${ss.length-dn.length}`):sk[i]?'пропущено — нажмите, чтобы вернуть':`${ss.length} × ${e.r}${w?` · ${n1(w)} кг`:''}`;
     const main=`<b>${esc(e.n)}</b><small class="num">${sub}</small>`;
-    return `<div class="exr${all?' done':''}${cur?' cur':''}${sk[i]&&!all?' skip':''}"><span class="exk num">${all?'✓':cur?'▶':k+1}</span>${live?`<button class="exm" data-exgo="${i}">${main}</button>`:`<button class="exm" data-exinfo="${i}" aria-label="${esc(e.n)}: техника, мышцы, замена">${main}</button>`}<span class="grip" data-grip="${i}" role="img" aria-label="Потяните, чтобы переместить">≡</span></div>`}).join('')}</div>`}
+    return `<div class="exr${all?' xdn':''}${cur?' cur':''}${sk[i]&&!all?' skip':''}"><span class="exk num">${all?'✓':cur?'▶':k+1}</span>${live?`<button class="exm" data-exgo="${i}">${main}</button>`:`<button class="exm" data-exinfo="${i}" aria-label="${esc(e.n)}: техника, мышцы, замена">${main}</button>`}<span class="grip" data-grip="${i}" role="img" aria-label="Потяните, чтобы переместить">≡</span></div>`}).join('')}</div>`}
 
 function liveCard(p){
   const dr=draftFor(p),g=curDay(p),o=ord(p),pos=curPos(p),sk=Object.keys(dr.skip||{}).filter(i=>dr.skip[i]&&exOpen(dr,+i)).length;
   if(!pos){const dn=dr.ex.flat().filter(s=>s.done).length;return `<div class="card live" id="live"><div class="lv-end">${IE('🎉',64)}</div><h2 style="text-align:center">${sk?'Основное сделано':'Все подходы сделаны'}</h2><p class="lv-thanks">${praise(PRAISE_END,p)[1]}</p><p class="meta" style="text-align:center">${dn} подходов · ${Math.max(1,Math.round((Date.now()-dr.live.t0)/60000))} мин</p><button class="btn" id="finish">Завершить тренировку</button>${sk?`<div class="links">${link('id="lv-unskip"',`Вернуться к пропущенным: ${sk}`)}</div>`:''}</div>`}
+  restResume(dr);
   const [i,j]=pos,e=g.ex[i],s=dr.ex[i][j],l=lastFor(p,e.n),ls=l?l.sets[Math.min(j,l.sets.length-1)]:null,exNo=o.indexOf(i)+1;
   if(resting()){const f=T.live.fb,left=Math.ceil((T.end-Date.now())/1000),same=T.live.i===i;
     return `<div class="card live" id="live"><div class="lv-top"><span>Отдых</span><span>${same?`дальше подход ${j+1} из ${dr.ex[i].length}`:'дальше новое упражнение'}</span></div>
       <div class="lv-clock num" id="lv-clock">${mmss(Math.max(0,left))}</div><div class="meter"><i id="lv-bar" style="width:${Math.max(0,(1-left/T.total)*100)}%"></i></div>
       ${f?`<p class="lv-fb ${f.c}">${T.live.pr?IE('🏆',18)+' Личный рекорд! ':''}${esc(f.t)}${f.h?`<small>${esc(f.h)}</small>`:''}</p>`:''}
       <div class="rirq"><span>Сколько повторов ещё могли?</span><div role="group" aria-label="Запас повторов">${['0','1–2','3+'].map(x=>`<button data-rir="${x}" aria-pressed="${T.live.rir===x}">${x}</button>`).join('')}</div></div>
-      <p class="lv-next"><b>${esc(e.n)}</b><span class="num">${num(s.w)?n1(s.w)+' кг × ':''}${e.r} повт.</span></p>
+      <p class="lv-next"><b>${esc(e.n)}</b><span class="num">${num(s.w)?n1(s.w)+' кг × ':''}${num(s.r)??l?.sets[j]?.r??e.r} повт.</span></p>
       <div class="g2"><button class="btn sec2" id="lv-plus" style="margin:0">+15 с</button><button class="btn" id="lv-skip" style="margin:0">Дальше</button></div></div>`}
   if((s.r===''||s.r==null)&&ls?.r!=null&&!s.rp){s.r=ls.r;s.rp=1}
+  if(!dr.st)setGo(p,true);
+  const el=Math.max(0,Math.floor((Date.now()-dr.st)/1000)),fresh=dr.go&&Date.now()-dr.go<4000,past=setPast(p,e.n,j,3),lp=past[0],older=past.slice(1).filter(x=>x.s),[cc,ct]=cmpNow(s,l?l.sets[j]||null:null,l);
+  const prev=lp?`<div class="lv-prev"><small>Прошлый раз, ${fmt(lp.d)}</small><div class="num">${lp.sets.map((x,k)=>`<span${k===j?' class="on"':''}>${n1(x.w)}×${x.r??'—'}</span>`).join('')}</div>${older.length?`<p class="num">Этот подход раньше: ${older.map(x=>`${fmt(x.d)} ${n1(x.s.w)}×${x.s.r??'—'}`).join(' · ')}</p>`:''}</div>`:'';
   const wst=isBarbell(e.n)||num(s.w)>=20?2.5:1,dn=dr.ex[i].map((x,jj)=>[x,jj]).filter(([x])=>x.done),note=(dr.notes||{})[i],cn=(p.exNotes||{})[e.n],ph=String(e.r).split('–')[1]||e.r;
   return `<div class="card live" id="live"><div class="lv-top"><span>Упражнение ${exNo} из ${o.length}</span><span>Подход ${j+1} из ${dr.ex[i].length}</span></div>
-    <h2>${esc(e.n)}</h2>${j===0&&!dn.length&&techOf(e.n)?`<button class="lv-tech" data-tech="${esc(e.n)}" aria-label="Техника: ${esc(e.n)}">${techSvg(e.n)}</button>`:''}<p class="meta">${e.r} повторов${ls?` · прошлый раз ${n1(ls.w)}×${ls.r??'—'}`:''}${e.note?` · ${esc(e.note)}`:''}</p>
+    <h2>${esc(e.n)}</h2>${j===0&&!dn.length&&techOf(e.n)?`<button class="lv-tech" data-tech="${esc(e.n)}" aria-label="Техника: ${esc(e.n)}">${techSvg(e.n)}</button>`:''}<p class="meta">${e.r} повторов${e.note?` · ${esc(e.note)}`:''}</p>
     ${j===0&&isCompound(e.n)&&num(s.w)>=30&&!o.slice(0,o.indexOf(i)).some(k=>g.ex[k].m===e.m)?`<p class="meta">Разминка: ${warmup(num(s.w))}</p>`:''}
     ${painPrev(p,e.n)?`<p class="meta" style="color:var(--orange)">В прошлый раз здесь было больно. Начните легче и остановитесь, если боль вернётся.</p>`:''}${cn?`<p class="meta" style="color:var(--indigo)">Claude: ${esc(cn)}</p>`:''}${note?`<p class="meta">Заметка: ${esc(note)}</p>`:''}
+    <div class="lv-go${fresh?' new':''}" role="status"><span id="lv-gol">${el<8?'Начинайте подход':'Идёт подход'}</span><b class="num" id="lv-sw" data-t0="${dr.st}">${el>1800?'':mmss(el)}</b></div>
     <div class="lv-in"><div class="stp"><button data-stp="w:-${wst}" aria-label="Меньше вес">−</button><input id="lv-w" class="num" inputmode="decimal" data-sw="${i}:${j}" value="${n1(s.w)==='—'?'':n1(s.w)}" placeholder="0" aria-label="Вес, кг"><button data-stp="w:${wst}" aria-label="Больше вес">+</button><small>кг</small></div>
       <div class="stp"><button data-stp="r:-1" aria-label="Меньше повторов">−</button><input id="lv-r" class="num" inputmode="numeric" data-sr="${i}:${j}" value="${s.r??''}" placeholder="${ph}" aria-label="Повторы"><button data-stp="r:1" aria-label="Больше повторов">+</button><small>повторов</small></div></div>
+    <p class="lv-cmp${cc?' '+cc:''} num" id="lv-cmp">${ct}</p>
     <button class="btn" id="lv-done">Готово</button>
-    ${dn.length?`<div class="lv-chips">${dn.map(([x,jj])=>`<button data-lvundo="${i}:${jj}" aria-label="Подход ${jj+1}: ${n1(x.w)} на ${x.r}, нажмите, чтобы исправить">✓ ${n1(x.w)}×${x.r??'—'}</button>`).join('')}</div>`:''}
-    <div class="links" style="margin-bottom:0">${techOf(e.n)?link(`data-tech="${esc(e.n)}"`,'Техника'):''}${link(`data-addset="${i}"`,'+ подход')}${dn.length?'':link(`data-swapi="${i}"`,'Заменить')}${link(`data-exnote="${i}"`,'Заметка')}${link(`data-pain="${i}"`,'Болит')}${link('id="lv-skipex"','Пропустить')}</div></div>`;
+    ${dn.length?`<div class="lv-chips">${dn.map(([x,jj])=>`<button data-lvundo="${i}:${jj}" aria-label="Подход ${jj+1}: ${n1(x.w)} на ${x.r}${x.t?`, ${x.t} секунд`:''}, нажмите, чтобы исправить">✓ ${n1(x.w)}×${x.r??'—'}${x.t?` · ${mmss(x.t)}`:''}</button>`).join('')}</div>`:''}
+    ${prev}
+    <div class="links acts">${techOf(e.n)?link(`data-tech="${esc(e.n)}"`,'Техника'):''}${link(`data-addset="${i}"`,'+ подход')}${dn.length?'':link(`data-swapi="${i}"`,'Заменить')}${link(`data-exnote="${i}"`,'Заметка')}${link(`data-pain="${i}"`,'Болит')}${link('id="lv-skipex"','Пропустить')}</div></div>`;
 }
 
 function weekCard(p,locked){const g=curDay(p),W7=weekSched(p,g.W),td=today(),has=x=>x.tpl||x.yoga||x.cardio;
@@ -1755,26 +1778,28 @@ function vTrain(){
 /* события режима тренировки */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||ui.tab!=='train')return;const d=b.dataset,p=P();
   if(d.pick){if(liveOn(p))return;p.pick={d:today(),tpl:d.pick};GEN=null;save();render();return}
-  if(b.id==='lv-start'){const dr=draftFor(p);dr.live={t0:Date.now()};wake(true);cheer(...praise(PRAISE_START,p));try{T.ctx=T.ctx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}save();render();scrollTo(0,0);return}
+  if(b.id==='lv-start'){const dr=draftFor(p);dr.live={t0:Date.now()};setGo(p);wake(true);cheer(...praise(PRAISE_START,p));try{T.ctx=T.ctx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}save();render();scrollTo(0,0);return}
   if(!liveOn(p))return;const dr=draftFor(p),g=curDay(p);
   if(d.stp){const [k,dv]=d.stp.split(':'),pos=curPos(p);if(!pos)return;const s=dr.ex[pos[0]][pos[1]],e=g.ex[pos[0]];
     if(k==='w'){const v=Math.max(0,+((num(s.w)||0)+ +dv).toFixed(2));s.w=v;document.getElementById('lv-w').value=n1(v)}
     else{const lo=+(String(e.r).match(/\d+/)||[8])[0],v=Math.max(0,num(s.r)==null?lo:num(s.r)+ +dv);s.r=v;document.getElementById('lv-r').value=v}
-    save();tg?.HapticFeedback?.selectionChanged?.()}
+    save();cmpUpd();tg?.HapticFeedback?.selectionChanged?.()}
   else if(b.id==='lv-done'){const pos=curPos(p);if(!pos)return;const [i,j]=pos,s=dr.ex[i][j],e=g.ex[i];
     if(num(s.r)==null){toast('Сколько повторов получилось?');document.getElementById('lv-r')?.focus();return}
     const v1=e1({w:num(s.w),r:num(s.r)}),hist=Math.max(0,...exHistory(p,e.n).map(x=>x.best||0)),pr=!!(v1&&hist&&v1>hist*1.001&&!dr.ex[i].some(x=>x.done&&e1({w:num(x.w),r:num(x.r)})>=v1));
+    {const t=dr.st?Math.round((Date.now()-dr.st)/1000):0;if(t>=3&&t<=900)s.t=t;else delete s.t;dr.st=0;dr.go=0;dr.ld=Date.now()}
     s.done=true;s.fb=setFb(e,j,s,lastFor(p,e.n),j>0?dr.ex[i][j-1]:null);
-    if(s.w0!==undefined&&num(s.w)!==num(s.w0))dr.ex[i].forEach((x,jj)=>{if(jj>j&&!x.done)x.w=s.w});
+    /* следующие подходы: вес изменили — он идёт дальше; при том же весе дальше идут и сделанные повторы */
+    {const ch=num(s.w)!==num(s.w0);dr.ex[i].forEach((x,jj)=>{if(jj<=j||x.done)return;if(ch){x.w=s.w;x.w0=s.w}if(num(x.w)===num(s.w)){x.r=num(s.r);x.rp=1}});s.w0=s.w}
     if(dr.focus===i&&!exOpen(dr,i))dr.focus=null;
     tg?.HapticFeedback?.impactOccurred?.('medium');if(pr)cheer('🏆','Рекорд: '+e.n);
     if(curPos(p))restStart(restFor({ex:g.ex},i),{fb:s.fb,pr,i,j});else restStop();
     checkAch();save();render()}
-  else if(b.id==='lv-skip'){restStop();render()}
-  else if(b.id==='lv-plus'){T.end+=15000;T.total+=15;liveTick()}
-  else if(d.lvundo){const [i,j]=d.lvundo.split(':').map(Number),s=dr.ex[i][j];s.done=false;s.fb=null;dr.focus=i;restStop();save();render()}
-  else if(d.exgo!=null){const i=+d.exgo;if(!exOpen(dr,i)){toast('Это упражнение уже сделано');return}if(dr.skip)dr.skip[i]=false;dr.focus=i;restStop();ui.open['lvlist']=false;save();render();scrollTo(0,0)}
-  else if(b.id==='lv-skipex'){const pos=curPos(p);if(!pos)return;dr.skip=dr.skip||{};dr.skip[pos[0]]=true;dr.focus=null;restStop();save();render();toast('Пропущено — вернуться можно в списке упражнений')}
+  else if(b.id==='lv-skip'){restStop();setGo(p);save();render()}
+  else if(b.id==='lv-plus'){T.end+=15000;T.total+=15;restKeep();save();liveTick()}
+  else if(d.lvundo){const [i,j]=d.lvundo.split(':').map(Number),s=dr.ex[i][j];s.done=false;s.fb=null;delete s.t;dr.focus=i;restStop();setGo(p,true);save();render()}
+  else if(d.exgo!=null){const i=+d.exgo;if(!exOpen(dr,i)){toast('Это упражнение уже сделано');return}if(dr.skip)dr.skip[i]=false;dr.focus=i;if(!resting())setGo(p,true);ui.open['lvlist']=false;save();render();scrollTo(0,0)}
+  else if(b.id==='lv-skipex'){const pos=curPos(p);if(!pos)return;dr.skip=dr.skip||{};dr.skip[pos[0]]=true;dr.focus=null;restStop();setGo(p,true);save();render();toast('Пропущено — вернуться можно в списке упражнений')}
   else if(b.id==='lv-unskip'){dr.skip={};save();render()}
 });
 /* перетаскивание упражнений за ≡ */
@@ -2725,8 +2750,8 @@ document.addEventListener('click',e=>{
   else if(d.sheet){openSheet(d.sheet)}
   else if(d.src){openSheet('src',d.src)}
   else if(d.scale){ui.ci[d.scale]=+d.v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));tg?.HapticFeedback?.selectionChanged?.()}
-  else if(d.addset){const p=P(),dr=draftFor(p),i=+d.addset,lst=dr.ex[i][dr.ex[i].length-1];dr.ex[i].push({w:lst?.w??'',r:'',done:false});go()}
-  else if(b.id==='finish'){const p=P(),dr=draftFor(p),g=curDay(p);const ex=ord(p).map(i=>({n:g.ex[i].n,sets:dr.ex[i].filter(s=>s.done).map(s=>({w:num(s.w),r:num(s.r),...(s.rir?{rir:s.rir}:{})})),...((dr.notes||{})[i]?{note:dr.notes[i]}:{})})).filter(x=>x.sets.length);if(!ex.length){toast('Сначала сделайте хотя бы один подход');return}p.workouts.push({d:today(),type:'Силовая',title:g.t,tpl:dr.tpl,dur:dr.live?Math.max(1,Math.round((Date.now()-dr.live.t0)/60000)):null,ex});p.draft=null;p.pick=null;restStop();wake(false);$('#timer').classList.remove('on');go();scrollTo(0,0);openSheet('wfb')}
+  else if(d.addset){const p=P(),dr=draftFor(p),i=+d.addset,lst=dr.ex[i][dr.ex[i].length-1],ld=[...dr.ex[i]].reverse().find(x=>x.done)||lst;dr.ex[i].push({w:ld?.w??'',w0:ld?.w??'',r:ld?.done?num(ld.r):'',rp:ld?.done?1:0,done:false});go()}
+  else if(b.id==='finish'){const p=P(),dr=draftFor(p),g=curDay(p);const ex=ord(p).map(i=>({n:g.ex[i].n,sets:dr.ex[i].filter(s=>s.done).map(s=>({w:num(s.w),r:num(s.r),...(s.rir?{rir:s.rir}:{}),...(s.t?{t:s.t}:{}),...(s.rs?{rs:s.rs}:{})})),...((dr.notes||{})[i]?{note:dr.notes[i]}:{})})).filter(x=>x.sets.length);if(!ex.length){toast('Сначала сделайте хотя бы один подход');return}p.workouts.push({d:today(),type:'Силовая',title:g.t,tpl:dr.tpl,dur:dr.live?Math.max(1,Math.round((Date.now()-dr.live.t0)/60000)):null,ex});p.draft=null;p.pick=null;restStop();wake(false);$('#timer').classList.remove('on');go();scrollTo(0,0);openSheet('wfb')}
   else if(d.quick){P().meals.push({d:today(),meal:'Обед',text:'Stoa Urban Kitchen',kcal:null,p:null,fib:null,veg:null});go();toast('Обед записан — уточните блюдо ниже')}
   else if(b.id==='cartreset'){P().cart={};go()}
   else if(b.id==='breathbtn'){if(B.id){breathStop()}else{B.end=Date.now()+300000;b.textContent='Остановить';breathRun()}}
@@ -2735,7 +2760,7 @@ document.addEventListener('click',e=>{
   else if(b.id==='reset'){if(d.sure){db=seed();go();toast('Исходные данные возвращены')}else{d.sure=1;b.textContent='Записи сотрутся. Нажмите ещё раз'}}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();const c=e.target.closest?.('[data-go]');if(c&&(e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();ui.tab=c.dataset.go;render()}});
-document.addEventListener('input',e=>{const t=e.target,p=P();if(t.dataset.sw||t.dataset.sr){const [i,j]=(t.dataset.sw||t.dataset.sr).split(':').map(Number),dr=draftFor(p);dr.ex[i][j][t.dataset.sw?'w':'r']=t.dataset.sw?t.value:num(t.value);save()}});
+document.addEventListener('input',e=>{const t=e.target,p=P();if(t.dataset.sw||t.dataset.sr){const [i,j]=(t.dataset.sw||t.dataset.sr).split(':').map(Number),dr=draftFor(p);dr.ex[i][j][t.dataset.sw?'w':'r']=t.dataset.sw?t.value:num(t.value);save();cmpUpd()}});
 document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.cart){P().cart[t.dataset.cart]=t.checked;save()}
   if(t.id==='goal'){const g=num(t.value);if(g){P().kcalGoal=g;go()}}
