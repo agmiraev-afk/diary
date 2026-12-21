@@ -192,7 +192,7 @@ main>.wrap{padding-top:6px}.thead{margin:4px 0 10px}.thead h1{font-size:24px;fon
 .lv-next{display:flex;flex-direction:column;align-items:center;gap:2px;margin:14px 0;text-align:center}.lv-next b{font-size:17px}.lv-next span{font-size:14px;color:var(--gr)}
 .lv-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.lv-chips button{border:0;background:rgba(48,209,88,.14);color:var(--green);border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;cursor:pointer}
 .lv-end{font-size:48px;text-align:center;line-height:1.2}.lv-thanks{text-align:center;font-size:15px;color:var(--gr2);margin:6px auto 10px;max-width:300px}
-.wkc{padding:4px 0}.wks{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:6px 8px 8px}.wkd{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 4px;border:0;border-radius:14px;background:none;color:var(--ink);font:inherit;cursor:pointer;min-height:44px}.wkd small{font-size:11.5px;font-weight:500;color:var(--gr)}.wkd .wi{height:24px;display:grid;place-items:center}.wkd .wi u{display:block;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.18)}.wkd i{font-style:normal;font-size:12px;height:14px;line-height:14px;color:var(--gr)}.wkd.dn i{color:var(--green)}.wkd .ms{display:block;width:6px;height:6px;border-radius:50%;background:var(--orange);margin-top:4px}.wkd.td small{color:var(--gold);font-weight:700}.wkd.sel{background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.05));box-shadow:inset 0 .5px 0 rgba(255,255,255,.24)}.wkd:not(.sel):not(.td) .i3{filter:grayscale(.6);opacity:.75}
+.wkc{padding:4px 0}.wks{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:6px 8px 8px}.wkd{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 4px;border:0;border-radius:14px;background:none;color:var(--ink);font:inherit;cursor:pointer;min-height:44px}.wkd small{font-size:11.5px;font-weight:500;color:var(--gr)}.wkd .wi{height:24px;display:grid;place-items:center}.wkd .wi u{display:block;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.18)}.wkd i{font-style:normal;font-size:12px;height:14px;line-height:14px;color:var(--gr)}.wkd.dn i{color:var(--green)}.wkd .ms{display:block;width:6px;height:6px;border-radius:50%;background:var(--orange);margin-top:4px}.wkd.td small{color:var(--gold);font-weight:700}.wkd.sel{background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.05));box-shadow:inset 0 .5px 0 rgba(255,255,255,.24)}
 .hero{padding:16px}.hero h2{font-size:26px;font-weight:600;margin-top:2px;line-height:1.15}.hero .meta{margin-top:6px;color:var(--gr2);font-size:14px}.hm{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.hm span{font-size:12.5px;font-weight:500;color:var(--orange);background:rgba(255,159,10,.14);border-radius:999px;padding:4px 10px}.hero .btn{margin-top:14px}.exfold{margin:0 -16px}.wkr{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;width:100%;min-height:46px;padding:0 14px 0 10px;background:none;border:0;border-top:.5px solid var(--sep);border-left:3px solid transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .wkr:first-child{border-top:0}.wkr b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wkr .wd{font-size:13px;color:var(--gr);text-align:center}.wkr .wd.td{color:var(--orange);font-weight:700}
 .wkr .ws{font-size:13px;color:var(--gr)}.wkr.sel{border-left-color:var(--orange);background:rgba(255,159,10,.1)}.wkr.dn b{color:var(--gr2);font-weight:500}.wkr.dn .ws{color:var(--green);font-size:16px}.wkr.yg{min-height:36px}.wkr.yg b{font-weight:400;font-size:14px;color:var(--gr2)}.wkr:disabled{cursor:default}
@@ -449,6 +449,25 @@ nav button:not([aria-current]) .i3.ln{opacity:.85}
 nav .i3.ln .f{fill-opacity:.14}
 
 .hrow2.cex{flex-direction:row;align-items:center;gap:12px}.hrow2.cex>span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}.cexi{flex:none;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.06);display:grid;place-items:center}.hrow2.cex:active{opacity:.7}.hrow2.cex.on b{color:var(--green)}
+
+/* неделя: вид занятия по цвету подложки — силовая оранжевая, кардио зелёная, йога бирюзовая */
+.wkd .wi.wbs,.wkd .wi.wbc,.wkd .wi.wby{flex:none;box-sizing:border-box;width:34px;height:34px;overflow:hidden;border-radius:50%;background:color-mix(in srgb,var(--k) 30%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k) 55%,transparent)}
+.wkd .wi.wbs .i3,.wkd .wi.wbc .i3,.wkd .wi.wby .i3{width:22px!important;height:22px!important;max-width:none;margin:0}.wkd .wi.wbs{--k:var(--orange)}.wkd .wi.wbc{--k:var(--green)}.wkd .wi.wby{--k:var(--teal)}
+.wkd .wi.wbs .i3{filter:brightness(1.9) contrast(.9)}
+.wkd.dn .wi{background:color-mix(in srgb,var(--k) 16%,transparent);box-shadow:none}
+.wklg{display:flex;justify-content:center;gap:14px;padding:0 8px 8px;font-size:12px;color:var(--gr)}.wklg span{display:flex;align-items:center;gap:5px}.wklg i{width:8px;height:8px;border-radius:50%;background:var(--k)}
+
+/* выбранная тренировка в неделе: нейтральная подложка, оранжевая только тонкая полоска */
+.wkr.sel{border-left:2px solid var(--orange)!important;background:rgba(255,255,255,.06)!important}
+.wkr .wd.td{color:var(--ink)!important}
+.wkd.td small{color:var(--ink)!important}
+
+/* день кардио: сетка вариантов */
+.cxg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.cxt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 8px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(255,255,255,.04);color:var(--gr2);font:inherit;font-size:11.5px;line-height:1.2;text-align:center;cursor:pointer;min-height:84px}
+.cxt.yx[aria-pressed="true"]{border-color:color-mix(in srgb,var(--teal) 70%,transparent);background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--ink);font-weight:600}.cxt[aria-pressed="true"]{border-color:color-mix(in srgb,var(--green) 70%,transparent);background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--ink);font-weight:600}
+.cxt:active{transform:scale(.97)}
+.cxi{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05)}.cxi b{display:block;font-size:15px}.cxi small{display:block;margin-top:2px;font-size:13px;color:var(--gr2)}
 </style>
 <div id="timer" role="timer" aria-live="polite"><b class="num" id="tm">0:00</b><span class="lbl" id="tl">Отдых</span><button type="button" id="t15">+15 с</button><button type="button" id="tskip">Готово</button></div>
 <div id="sheet" aria-hidden="true"><div class="bd" data-close="1"></div><div class="pn" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="grab"></div><div id="sh"></div></div></div>
@@ -1701,9 +1720,29 @@ const plannedToday=p=>trainDays(p).includes(dow());
 /* следующий силовой день: «завтра», «в среду» */
 const DOWV=['в воскресенье','в понедельник','во вторник','в среду','в четверг','в пятницу','в субботу'];
 const nextTrain=p=>{const t=trainDays(p);for(let i=1;i<=7;i++){const d=(dow()+i)%7;if(t.includes(d))return i===1?'завтра':DOWV[d]}return ''};
-function restCard(p,g){const yo=yogaDays(p).includes(dow()),yd=p.workouts.some(w=>w.d===today()&&w.type==='Йога');
+function restCard(p,g){const yo=yogaDays(p).includes(dow()),yd=p.workouts.some(w=>w.d===today()&&w.type==='Йога'),ca=cardioDays(p).includes(dow());
+  if(yo){const yw=p.workouts.filter(w=>w.d===today()&&w.type==='Йога'),ym=yw.reduce((a,w)=>a+(+w.dur||0),0),k=ui.ySel??0,c=YEX[k];
+    return `<div class="card restd cxd"><p class="s13 mute">Сегодня по плану</p><h2>${yw.length?'Йога сделана ✓':'Йога'}</h2>
+      <p class="s13 mute" style="margin-top:4px">${yw.length?`Записано ${ym} мин. Силовая ${nextTrain(p)}.`:`Гибкость, баланс и восстановление. Кардио она не заменяет. Силовая ${nextTrain(p)}.`}</p>
+      <div class="cxg">${YEX.map(([ic,t],i)=>`<button class="cxt yx" data-ysel="${i}" aria-pressed="${i===k}">${I3(ic,34)}<span>${t}</span></button>`).join('')}</div>
+      <div class="cxi"><b>${c[1]} · ${c[2]} мин</b><small>${c[3]}</small></div>
+      <button class="btn${yw.length?' sec2':''}" data-yrec="${k}" style="--c:var(--teal);margin-top:10px">Отметить ${c[2]} мин</button>
+      <div class="links" style="justify-content:center;margin-top:10px">${yw.length?link(`data-yoga="${today()}"`,'Отменить отметку'):''}${link('data-quick="breath"','Дыхание 5 минут')}${link('data-restgo="1"','Всё равно силовая')}</div>
+      <p class="note" style="margin-top:8px">${R('garber')}</p></div>`}
+  if(ca&&!yo){const cw=p.workouts.filter(w=>w.d===today()&&CARDIO_T.includes(w.type)),mins=cw.reduce((a,w)=>a+(+w.dur||0),0),k=ui.cxSel??0,c=CEX[k];
+    return `<div class="card restd cxd"><p class="s13 mute">Сегодня по плану</p><h2>${cw.length?`Кардио сделано ✓`:'Кардио'}</h2>
+      <p class="s13 mute" style="margin-top:4px">${cw.length?`Записано ${mins} мин. Силовая ${nextTrain(p)}.`:`Выберите, чем заняться. Силовая ${nextTrain(p)}.`}</p>
+      <div class="cxg">${CEX.map(([ic,t],i)=>`<button class="cxt" data-cxsel="${i}" aria-pressed="${i===k}">${I3(ic,34)}<span>${t}</span></button>`).join('')}</div>
+      <div class="cxi"><b>${c[1]} · ${c[3]} мин</b><small>${c[4]}</small></div>
+      <button class="btn${cw.length?' sec2':''}" data-cxrec="${k}" style="--c:var(--green);margin-top:10px">Записать ${c[3]} мин</button>
+      <div class="links" style="justify-content:center;margin-top:10px">${k===0?link('data-tech="Бег" data-from="cardio"','Техника бега в 3D'):''}${link('data-restgo="1"','Всё равно силовая')}</div></div>`}
+
   return `<div class="card restd"><p class="s13 mute">Сегодня по плану</p><h2>${yo?'Йога и отдых от силовых':'Отдых'}</h2><p class="s15" style="color:var(--gr2);margin-top:6px">Восстановление — часть программы. Следующая силовая ${nextTrain(p)}: ${esc(g.t.toLowerCase())}.</p>
     ${yo?`<button class="btn" data-yoga="${today()}" style="--c:var(--teal)">${yd?'Йога отмечена':'Отметить йогу'}</button>`:''}<div class="links" style="justify-content:center;margin-top:10px">${link('data-restgo="1"','Всё равно потренироваться')}</div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ysel],[data-yrec]');if(!b)return;
+  if(b.dataset.ysel!=null){ui.ySel=+b.dataset.ysel;render()}else{const c=YEX[+b.dataset.yrec];P().workouts.push({d:today(),type:'Йога',title:c[1]==='В студии'?'Хатха-йога':'Йога: '+c[1].toLowerCase(),dur:c[2],ex:[]});toast('Йога отмечена');go()}});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cxsel],[data-cxrec]');if(!b)return;
+  if(b.dataset.cxsel!=null){ui.cxSel=+b.dataset.cxsel;render()}else{const c=CEX[+b.dataset.cxrec];ui.cexPre={t:c[2],m:c[3]};ui.cdate=today();openSheet('cardio');ui.cexPre=null}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-restgo]');if(b){ui.restGo=true;render()}});
 let GEN=null;
 function curDay(p){if(!GEN||GEN.d!==today()||GEN.k!==JSON.stringify([p.goal,p.trainN,styleOf(p),readiness(p).lv,p.workouts.length,trainDays(p),yogaDays(p),p.pick&&p.pick.d===today()?p.pick.tpl:0,liveOn(p)]))GEN={d:today(),k:JSON.stringify([p.goal,p.trainN,styleOf(p),readiness(p).lv,p.workouts.length,trainDays(p),yogaDays(p),p.pick&&p.pick.d===today()?p.pick.tpl:0,liveOn(p)]),g:genToday(p)};return GEN.g}
@@ -1760,15 +1799,17 @@ function vSum(){
 function sheetWhy(){const g=curDay(P()),W=g.W;return `<h2 id="sh-t">Почему такая тренировка</h2>${g.why.map(([e,tx,src])=>`<div class="wy"><span style="font-size:18px;min-width:24px">${IE(e,22)}</span><p>${tx}${src.length?' '+R(...src):''}</p></div>`).join('')}
   <details style="margin-top:12px"><summary class="s15 mute">Объём за неделю по мышцам</summary><div class="body">${MUSCLES.filter(m=>m!=='Пресс').map(m=>`<div class="vol"><span>${m}</span><div class="meter" style="--th:${W.TH/20*100}%"><i style="width:${Math.min(100,W.vol[m]/20*100)}%;background:${W.vol[m]<W.TH?'var(--red)':'var(--orange)'}"></i></div><b class="num">${n1(+W.vol[m].toFixed(1))}</b></div>`).join('')}</div></details>
   <button class="btn sec2" data-close="1">Понятно</button>`}
-const CEX=[['walk','Быстрая ходьба','Зона 2',40,'от 100 шагов в минуту, дыхание учащено'],['hill','Ходьба в горку на дорожке','Зона 2',35,'наклон 8–12%, 5–6 км/ч, без опоры на поручни'],
-  ['run','Лёгкий бег','Зона 2',25,'медленно, чтобы можно было говорить'],['bike','Велосипед или велотренажёр','Зона 2',40,'сопротивление среднее, 80–90 оборотов в минуту'],
+const YEX=[['yoga','В студии',75,'хатха, как обычно; плотно не есть за 2 часа'],['nmind','Дома по видео',30,'спокойный темп, без поз через боль'],
+  ['wind','Растяжка',15,'основные группы мышц, по 30–60 секунд на позу'],['moon','Перед сном',10,'мягкая растяжка и медленное дыхание']];
+const CEX=[['run','Лёгкий бег','Зона 2',25,'медленно, чтобы можно было говорить'],['walk','Быстрая ходьба','Зона 2',40,'от 100 шагов в минуту, дыхание учащено'],
+  ['hill','Ходьба в горку','Зона 2',35,'дорожка, наклон 8–12%, 5–6 км/ч, без опоры на поручни'],['bike','Велосипед','Зона 2',40,'сопротивление среднее, 80–90 оборотов в минуту'],
   ['swim','Плавание','Зона 2',30,'любым стилем, без ударной нагрузки на колени'],['row','Гребля или эллипс','Зона 2',30,'ровный темп, спина прямая'],
   ['flame','Интервалы 4×4','Интенсив',35,'4 мин тяжело, 3 мин легко, 4 раза; разминка 10 мин']];
 function sheetCardio(){return `<h2 id="sh-t">Кардио</h2>
   <p class="s13 mute" style="margin:2px 0 4px">Подойдёт любое занятие, после которого вы дышите чаще, но можете говорить. Нажмите пример, чтобы заполнить запись.</p>
   ${CEX.map(([ic,t,ty,m,h])=>`<button class="hrow2 cex" data-cex="${ty}|${m}"><span class="cexi">${I3(ic,26)}</span><span><b>${t}</b><small class="mute">${m} мин · ${h}</small></span></button>`).join('')}
   <button class="btn sec2" style="margin:10px 0 4px;--c:var(--orange)" data-tech="Бег" data-from="cardio">Техника бега в 3D</button>
-  <p class="note">Прогулки с собакой и дорога пешком тоже подходят как кардио, если идти быстро: от 100 шагов в минуту. Запишите их здесь. Интервалы — не чаще 1–2 раз в неделю. ${R('tudor','helgerud')}</p><form id="f-c" style="margin-top:6px;border-top:.5px solid var(--sep);padding-top:6px"><div class="g2" style="margin-top:10px"><div><label for="c-t">Тип</label><select id="c-t"><option value="Зона 2">Спокойное</option><option value="Интенсив">Интервалы</option><option value="Прогулка">Прогулка</option></select></div><div><label for="c-min">Минут</label><input id="c-min" class="num" inputmode="numeric" value="40"></div></div><div style="margin-top:10px"><label for="c-d">Дата</label><input id="c-d" type="date" value="${ui.cdate||today()}" max="${today()}"></div><div style="margin-top:10px"><label for="c-hr">Средний пульс, если знаете</label><input id="c-hr" class="num" inputmode="numeric"></div><p class="note">${cardioHint(P())}</p><button class="btn">Записать</button></form>`}
+  <p class="note">Прогулки с собакой и дорога пешком тоже подходят как кардио, если идти быстро: от 100 шагов в минуту. Запишите их здесь. Интервалы — не чаще 1–2 раз в неделю. ${R('tudor','helgerud')}</p><form id="f-c" style="margin-top:6px;border-top:.5px solid var(--sep);padding-top:6px"><div class="g2" style="margin-top:10px"><div><label for="c-t">Тип</label><select id="c-t">${[['Зона 2','Спокойное'],['Интенсив','Интервалы'],['Прогулка','Прогулка']].map(([v,t])=>`<option value="${v}"${ui.cexPre&&ui.cexPre.t===v?' selected':''}>${t}</option>`).join('')}</select></div><div><label for="c-min">Минут</label><input id="c-min" class="num" inputmode="numeric" value="${ui.cexPre?ui.cexPre.m:40}"></div></div><div style="margin-top:10px"><label for="c-d">Дата</label><input id="c-d" type="date" value="${ui.cdate||today()}" max="${today()}"></div><div style="margin-top:10px"><label for="c-hr">Средний пульс, если знаете</label><input id="c-hr" class="num" inputmode="numeric"></div><p class="note">${cardioHint(P())}</p><button class="btn">Записать</button></form>`}
 /* Питание */
 function vFood(){
   const p=P(),sub={diary:'Дневник',rec:'Рецепты',week:'Неделя'};if(!sub[ui.ftab])ui.ftab='diary';
@@ -1840,7 +1881,7 @@ function sheetSettings(){const p=P(),G=goalOf(p),td=trainDays(p),T=targets(p);
    <button class="setr" data-sheet="usage"><span>${IE('📊',26)}</span><b>Что вы открываете</b><small>чтобы убрать лишнее</small></button>
   </div>
   <details style="margin-top:12px"><summary class="s15 mute">Данные</summary><div class="body"><button class="btn sec2" id="copy">Скопировать все данные</button><button class="btn sec2" id="reset" style="--c:var(--red)">Вернуть исходные данные</button></div></details>
-  <p class="note num" id="build" style="text-align:center">Версия от 21.12, 11:42</p>`}
+  <p class="note num" id="build" style="text-align:center">Версия от 21.12, 12:14</p>`}
 /* Легенда дизайн-системы: собрана из тех же классов, что и приложение, поэтому не расходится с ним */
 function sheetLegend(){const row=(a,t,d)=>`<div class="lgr"><div>${a}</div><div><b>${t}</b><small>${d}</small></div></div>`,sw=c=>`<i class="lgsw" style="--c:${c}"></i>`,bd=(c,t)=>`<span class="badge ${c}">${t}</span>`;
   return `<h2 id="sh-t">Обозначения</h2><p class="s15" style="margin:4px 0 0;color:var(--t2)">Один и тот же знак значит одно и то же на всех экранах.</p>
@@ -1989,12 +2030,12 @@ function liveCard(p){
 function weekCard(p,locked){const g=curDay(p),W7=weekSched(p,g.W),td=today(),has=x=>x.tpl||x.yoga||x.cardio;
   const sel=(W7.find(x=>x.date===ui.wkSel)||W7.find(x=>x.date===td)||W7.find(x=>x.tpl&&x.tpl.id===g.id)||W7[0]),isT0=sel.date===td;
   const strip=W7.map(x=>{const all=has(x)&&(!x.tpl||x.done)&&(!x.yoga||x.yogaDone)&&(!x.cardio||x.cardioDone),miss=x.tpl&&!x.done&&x.date<td;
-    return `<button class="wkd${x.date===sel.date?' sel':''}${x.date===td?' td':''}${all?' dn':''}" data-wksel="${x.date}" aria-pressed="${x.date===sel.date}" aria-label="${DOW[x.i]}"><small>${DOW[x.i]}</small><span class="wi">${x.tpl?I3('kb',22)||'🏋️':x.yoga?I3('yoga',22)||'🧘':x.cardio?I3('run',22)||'🚶':'<u></u>'}</span><i>${all?'✓':miss?'<u class="ms"></u>':x.tpl&&(x.yoga||x.cardio)?'+':''}</i></button>`}).join('');
+    return `<button class="wkd${x.date===sel.date?' sel':''}${x.date===td?' td':''}${all?' dn':''}" data-wksel="${x.date}" aria-pressed="${x.date===sel.date}" aria-label="${DOW[x.i]}"><small>${DOW[x.i]}</small><span class="wi${x.tpl?' wbs':x.yoga?' wby':x.cardio?' wbc':''}">${x.tpl?I3('kb',20)||'🏋️':x.yoga?I3('yoga',20)||'🧘':x.cardio?I3('run',20)||'🚶':'<u></u>'}</span><i>${all?'✓':miss?'<u class="ms"></u>':x.tpl&&(x.yoga||x.cardio)?'+':''}</i></button>`}).join('');
   const x=sel,day=`<span class="wd${isT0?' td':''}">${DOW[x.i]}</span>`,sub=first=>first?day:'<span class="wd"></span>';
   const tr=x.tpl?`<button class="wkr${x.tpl.id===g.id?' sel':''}${x.done?' dn':''}" ${locked?'disabled':`data-pick="${x.tpl.id}"`} aria-pressed="${x.tpl.id===g.id}">${day}<b>${esc(x.tpl.t)}</b><span class="ws">${x.done?'✓':x.tpl.id===g.id?'выбрана':isT0?'выбрать':x.date<td?'можно сегодня':'выбрать'}</span></button>`:'';
   const yg=x.yoga?`<button class="wkr yg${x.yogaDone?' dn':''}" ${x.date<=td?`data-yoga="${x.date}"`:'disabled'}>${sub(!x.tpl)}<b>${I3('yoga',20)||'🧘'} Хатха-йога</b><span class="ws">${x.yogaDone?'✓':x.date<=td?'отметить':''}</span></button>`:'';
   const cr=x.cardio?`<button class="wkr yg${x.cardioDone?' dn':''}" data-cardio="${x.date<=td?x.date:td}">${sub(!x.tpl&&!x.yoga)}<b>${I3('run',20)||'🚶'} Кардио 30–40 мин</b><span class="ws">${x.cardioDone?'✓':'записать'}</span></button>`:'';
-  return `<div class="card wkc"><div class="wks">${strip}</div>${tr+yg+cr||`<p class="s13 mute" style="padding:8px 14px 10px">${DOW[x.i]}: отдых по плану</p>`}</div>`}
+  return `<div class="card wkc"><div class="wks">${strip}</div><div class="wklg"><span style="--k:var(--orange)"><i></i>Силовая</span><span style="--k:var(--green)"><i></i>Кардио</span><span style="--k:var(--teal)"><i></i>Йога</span></div>${tr+yg+cr||`<p class="s13 mute" style="padding:8px 14px 10px">${DOW[x.i]}: отдых по плану</p>`}</div>`}
 function vTrain(){
   const p=P(),td=trainDays(p),doneW=[...p.workouts].filter(w=>w.d===today()&&w.type==='Силовая').pop();
   const nextDay=(()=>{for(let i=1;i<=7;i++){const d=(dow()+i)%7;if(td.includes(d))return ['воскресенье','понедельник','вторник','среду','четверг','пятницу','субботу'][d]}return ''})();
