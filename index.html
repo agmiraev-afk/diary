@@ -69,6 +69,7 @@ details .body{padding:0 0 14px;color:var(--gr2);font-size:15px}
 .tasks .taskw{border-top:.5px solid var(--sep)}.tasks .taskw:first-child{border-top:0}
 .goalopt.ph .gob{-webkit-mask-image:linear-gradient(#000 22%,transparent 72%);mask-image:linear-gradient(#000 22%,transparent 72%)}
 .libi{display:grid;place-items:center;height:88px;width:100%;margin-bottom:6px}.libt .libi img{height:56px;margin:0}
+.cofl{margin:10px 0 2px;flex-wrap:nowrap}.cofl .lnk{padding-left:12px;padding-right:12px;font-size:14px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1257,11 +1258,11 @@ const RECIPES=[
 function applyOpts(p){const rho=protShare(p);RECIPES.forEach(r=>{const o=r.opt;if(!r.base)r.base=r.ing.map(x=>[...x]);
   if(o){const v=o.l.find(x=>x[0]===(p.ropt||{})[r.id])||o.l[0];r.base[o.i]=[v[0],v[1]];r.st[2]=v[3];o.on=v[0]}
   r.ing=(r.m==='b'||r.m==='d')&&!r.cheat?protFit(r.base,rho):r.base})}
-/* состав под человека: на рельефе белка на калорию нужно больше, чем на поддержании. Меняется только главный постный продукт рецепта, от −25% до +50%;
+/* состав под человека: на рельефе белка на калорию нужно больше, чем на поддержании. Растёт только главный постный продукт рецепта, до +25%: дальше крупы становится меньше, чем у более лёгкого человека; убавлять его не стоит — вместо белка выросла бы крупа;
    остальное пересчитывает scaleFor по калориям. rho — граммы белка на ккал домашней еды: норма белка минус обед (20% его калорий) */
 function protShare(p){const T=targets(p),H=homeBudget(p),lk=Math.min(LUNCH.k,T.kcal*.3);return Math.min(.115,Math.max(.05,(T.protein-lk*.05)/H.k))}
 function protFit(base,rho){const n=nut(base),m=base.map(([id,g],i)=>({i,g,x:leanOf(id)})).filter(a=>a.x).sort((a,b)=>b.g*b.x.p-a.g*a.x.p)[0];if(!m)return base;
-  const pm=m.g*m.x.p/100,km=m.g*m.x.k/100,dn=pm-rho*km;if(dn<=0)return base;const q=Math.max(.75,Math.min(1.5,1+(rho*n.k-n.p)/dn));
+  const pm=m.g*m.x.p/100,km=m.g*m.x.k/100,dn=pm-rho*km;if(dn<=0)return base;const q=Math.max(1,Math.min(1.25,1+(rho*n.k-n.p)/dn));
   return Math.abs(q-1)<.08?base:base.map((a,i)=>i===m.i?[a[0],Math.round(a[1]*q/5)*5]:a)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ropt]');if(!b)return;const p=P(),[id,v]=b.dataset.ropt.split('|');p.ropt={...(p.ropt||{}),[id]:v};save();render()});
 const allRecipes=()=>[...RECIPES,...(P().customRecipes||[])];
@@ -1286,15 +1287,16 @@ const hssX=n=>n&&!n.unk?{sug:n.sug,salt:n.salt,sf:n.sf}:{};
 const hssLim=p=>{const k=targets(p).kcal;return {sug:Math.round(k*.1/4),sug5:Math.round(k*.05/4),salt:5,sf:Math.round(k*.1/9)}};
 function nut(ing,sc=1){const F=allFoods();const o={k:0,p:0,f:0,c:0,fb:0,veg:0,proc:0,sug:0,salt:0,sf:0};ing.forEach(([id,g])=>{const x=F[id];if(!x)return;const q=g*sc/100;o.k+=x.k*q;o.p+=x.p*q;o.f+=x.f*q;o.c+=x.c*q;o.fb+=x.fb*q;{const h=hssOf(id);if(h){o.sug+=h[0]*q;o.salt+=h[1]*q;o.sf+=h[2]*q}else o.unk=1}if(x.veg)o.veg+=g*sc/80;if(x.proc)o.proc=1});o.veg=Math.floor(o.veg);return o}
 const MEALS=[['Завтрак','b'],['Обед','l'],['Ужин','d'],['Перекус','s']];
-const COF={t:'Кофе в кафе на овсяном молоке',g:'капучино или флэт уайт, 160 мл молока',k:98,p:1.8,f:4.8,c:11.4,fb:1.3,sug:5.6,salt:.16,sf:.5},LUNCH={k:650,f:30},AMR={t:'Американо дома с овсяным молоком',g:'50 мл молока',k:31,p:.6,f:1.5,c:3.6,fb:.4};
+const COF={t:'Кофе в кафе на овсяном молоке',g:'капучино или флэт уайт, 160 мл молока',k:98,p:1.8,f:4.8,c:11.4,fb:1.3,sug:5.6,salt:.16,sf:.5},LUNCH={k:650,f:30},AMR={t:'Американо дома с овсяным молоком',g:'50 мл молока',k:31,p:.6,f:1.5,c:3.6,fb:.4,sug:1.8,salt:.05,sf:.2};
 /* На дом остаётся то, что не забрали обед в кафе и кофе: завтрак 38%, ужин 47%, перекус 15% этого остатка */
 /* обед вне дома: до 650 ккал, но не больше 30% дневной нормы, иначе при небольшой норме на завтрак и ужин почти ничего не остаётся (допущение) */
-function homeBudget(p){const T=targets(p),n=p.coffee||0,a=p.amer||0,lk=Math.min(LUNCH.k,T.kcal*.3),ok=lk+n*COF.k+a*AMR.k,of=LUNCH.f*lk/LUNCH.k+n*COF.f+a*AMR.f,k=Math.max(700,T.kcal-ok),f=Math.max(8,T.fat-of);return {n:n+a,k:Math.round(k/10)*10,f:Math.round(f),out:{k:Math.round(ok),f:Math.round(of)}}}
+function homeBudget(p){const T=targets(p),lk=Math.min(LUNCH.k,T.kcal*.3),ok=lk,of=LUNCH.f*lk/LUNCH.k,k=Math.max(700,T.kcal-ok),f=Math.max(8,T.fat-of);return {k:Math.round(k/10)*10,f:Math.round(f),out:{k:Math.round(ok),f:Math.round(of)}}}
+/* завтрак 38%, ужин 47%, остальное — перекусы и кофе; кофе заранее не вычитается, человек записывает его сам */
 function mealTarget(p,m){const H=homeBudget(p);return m==='b'?H.k*.38:m==='d'?H.k*.47:null}
-/* порция под человека: калории приёма пищи от его нормы, шаг 0,1. Больше базовой растёт, пока белок не дойдёт до 0,9 г на кг веса и не больше двух порций:
+/* порция под человека: калории приёма пищи от его нормы, шаг 0,05. Больше базовой растёт, пока белок не дойдёт до 0,9 г на кг веса и не больше двух порций:
    иначе у творога и белковых омлетов выходят порции по полкило. Потолок практический, а не медицинский (допущение) */
 const SCMAX=2,kgOf=p=>lastWeight(p)?.weight||((p.profile||{}).sex==='f'?65:80);
-function scaleFor(p,r){if(r.m==='s'||r.m==='g')return 1;const b=nut(r.ing),s=mealTarget(p,r.m)/b.k,cap=Math.max(1,b.p>0?kgOf(p)*.9/b.p:SCMAX);return Math.max(.5,Math.floor(Math.min(SCMAX,cap,Math.round(s*10)/10)*10+1e-6)/10)}
+function scaleFor(p,r){if(r.m==='s'||r.m==='g')return 1;const b=nut(r.ing),s=mealTarget(p,r.m)/b.k,cap=Math.max(1,b.p>0?kgOf(p)*.9/b.p:SCMAX);return Math.max(.5,Math.floor(Math.min(SCMAX,cap,Math.round(s*20)/20)*20+1e-6)/20)}
 const ingLabel=(id,g)=>{const x=allFoods()[id];if(!x)return id;if(x.u&&x.un){const n=Math.max(1,Math.round(g/x.u));if(id==='egg'||Math.abs(g/x.u-n)<=n*.15)return `${x.n} — ${n} ${x.un}`}return `${x.n} — ${g>=30?Math.round(g/5)*5:Math.round(g)} г`};
 function itemScore(x){if(!x.kcal)return null;const pd=(x.p||0)*4/x.kcal,fd=(x.fib||0)/x.kcal*100;let s=5+(pd>=.3?3:pd>=.2?2:pd>=.12?1:0)+(fd>=3?2:fd>=1.5?1:0)+((x.veg||0)>=1?1:0)-(x.proc?3:0)-(pd<.08&&fd<1?1:0);return Math.max(1,Math.min(10,s))}
 const scoreLbl=s=>s==null?['b-na','—']:s>=8?['b-ok','отлично']:s>=6?['b-ok','хорошо']:s>=4?['b-mid','нормально']:['b-no','изредка'];
@@ -1354,7 +1356,7 @@ const ELSEW={metro:{kings:['ma','Allatini Soft Kings Protein, 160 г',1.95],edam
 const MAINSHOP=p=>storeOf(p)==='wolt'?'Wolt Market':'METRO Mouttagiaka';
 function shopList(p){const W=p.week;if(!W)return [];const F=allFoods(),tot={},EL=ELSEW[storeOf(p)]||{};
   const add=(r,times=1)=>{if(!r)return;const sc=scaleFor(p,r);r.ing.forEach(([id,g])=>{tot[id]=(tot[id]||0)+g*sc*times})};
-  W.days.forEach(d=>{add(recipeById(d.b));add(recipeById(d.d))});if(p.amer)tot.oatm=(tot.oatm||0)+7*p.amer*50;Object.entries(p.weekSnacks||{}).forEach(([id,n])=>add(recipeById(id),n));
+  W.days.forEach(d=>{add(recipeById(d.b));add(recipeById(d.d))});{const na=p.meals.filter(m=>m.text===AMR.t&&m.d>ago(7)).length;if(na)tot.oatm=(tot.oatm||0)+na*50}Object.entries(p.weekSnacks||{}).forEach(([id,n])=>add(recipeById(id),n));
   const wh=tot.eggw>=1?Math.ceil(tot.eggw/33-.15):0;if(wh){tot.egg=(tot.egg||0)+wh*50;delete tot.eggw}
   return Object.entries(tot).filter(([id,g])=>g>=1).map(([id,g])=>{const x=F[id]||{n:id,sec:'Прочее'};let need,packs=null;
     if(x.u&&x.un){const pcs=Math.ceil(g/x.u-.15);need=`${pcs} ${x.un}`;if(x.pk&&x.pn&&/шт/.test(x.pn))packs=Math.ceil(pcs/x.pk)}else{{const lq=/молоко/i.test(x.n||'');need=g>=1000?`${n1(+(g/1000).toFixed(1))} ${lq?'л':'кг'}`:`${Math.ceil(g/10)*10} ${lq?'мл':'г'}`}if(x.pk)packs=Math.ceil(g/x.pk)}
@@ -2044,8 +2046,6 @@ function sheetSettings(){const p=P(),G=goalOf(p),td=trainDays(p),T=targets(p);
    <div class="setr"><span>${IE('📅',26)}</span><b>Дни тренировок</b><div class="chips d7" style="margin-top:6px">${[1,2,3,4,5,6,0].map(d=>`<button class="pchip" data-tday="${d}" aria-pressed="${td.includes(d)}">${DOW[(d+6)%7]}</button>`).join('')}</div></div>
    <div class="setr"><span>${IE('🧘',26)}</span><b>Йога</b><div class="chips d7" style="margin-top:6px">${[1,2,3,4,5,6,0].map(d=>`<button class="pchip" data-yday="${d}" aria-pressed="${yogaDays(p).includes(d)}">${DOW[(d+6)%7]}</button>`).join('')}</div></div>
    <div class="setr"><span>${IE('💼',26)}</span><b>Работа</b><div class="chips" style="margin-top:6px">${[['sit','Сидячая'],['feet','На ногах'],['phys','Физическая']].map(([k,t])=>`<button class="pchip" data-job="${k}" aria-pressed="${(p.job||'sit')===k}">${t}</button>`).join('')}</div><small>От неё зависит расчёт калорий ${R('fao')}</small></div>
-   <div class="setr"><span>${IE('🥤',26)}</span><b>Кофе в кафе в день</b><div class="chips" style="margin-top:6px">${[0,1,2,3,4].map(k=>`<button class="pchip" data-cofn="${k}" aria-pressed="${(p.coffee||0)===k}">${k}</button>`).join('')}</div><small>Капучино и флэт уайт в кафе. Эти калории и жир вычитаются из домашних порций</small></div>
-   <div class="setr"><span>${IE('🥤',26)}</span><b>Американо дома в день</b><div class="chips" style="margin-top:6px">${[0,1,2,3,4].map(k=>`<button class="pchip" data-amern="${k}" aria-pressed="${(p.amer||0)===k}">${k}</button>`).join('')}</div><small>По 50 мл молока в чашке. Молоко попадает в список покупок</small></div>
    <div class="setr"><span><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--red)"></i></span><b>Красные точки</b><div class="chips" style="margin-top:6px">${[['1','Только главное'],['0','Все дела']].map(([k,t])=>`<button class="pchip" data-minday="${k}" aria-pressed="${(p.minDay!==false)===(k==='1')}">${t}</button>`).join('')}</div><small>Главное: тренировка, еда и воскресный замер</small></div>
    <div class="setr"><span>${I3('tooth',26)}</span><b>Почистить зубы вечером</b><div class="chips" style="margin-top:6px">${[['off','Выкл'],['21:30','21:30'],['22:30','22:30'],['23:30','23:30']].map(([k,t])=>`<button class="pchip" data-teeth="${k}" aria-pressed="${teethAt(p)===k}">${t}</button>`).join('')}</div><small>Напоминание от бота и строка на главной после 20:00</small></div>
    <div class="setr"><span>${IE('🧩',26)}</span><b>Формат тренировок</b><div class="chips" style="margin-top:6px">${[['split','Сплит по группам мышц'],['full','Всё тело']].map(([k,t])=>`<button class="pchip" data-tstyle="${k}" aria-pressed="${styleOf(p)===k}">${t}</button>`).join('')}</div></div>
@@ -2058,7 +2058,7 @@ function sheetSettings(){const p=P(),G=goalOf(p),td=trainDays(p),T=targets(p);
    <button class="setr" data-sheet="usage"><span>${IE('📊',26)}</span><b>Что вы открываете</b><small>чтобы убрать лишнее</small></button>
   </div>
   <details style="margin-top:12px"><summary class="s15 mute">Данные</summary><div class="body"><button class="btn sec2" id="copy">Скопировать все данные</button><button class="btn sec2" id="reset" style="--c:var(--red)">Вернуть исходные данные</button></div></details>
-  <p class="note num" id="build" style="text-align:center">Версия от 22.12, 00:36</p>`}
+  <p class="note num" id="build" style="text-align:center">Версия от 22.12, 00:47</p>`}
 /* Легенда дизайн-системы: собрана из тех же классов, что и приложение, поэтому не расходится с ним */
 function sheetLegend(){const row=(a,t,d)=>`<div class="lgr"><div>${a}</div><div><b>${t}</b><small>${d}</small></div></div>`,sw=c=>`<i class="lgsw" style="--c:${c}"></i>`,bd=(c,t)=>`<span class="badge ${c}">${t}</span>`;
   return `<h2 id="sh-t">Обозначения</h2><p class="s15" style="margin:4px 0 0;color:var(--t2)">Один и тот же знак значит одно и то же на всех экранах.</p>
@@ -2403,6 +2403,7 @@ function vDiary(p){
   return `${isT?inspHtml(p,t):''}<div class="dnav"><button data-fday="-1" aria-label="Предыдущий день">‹</button><b>${isT?'Сегодня':D===ago(1)?'Вчера':fmt(D)}</b><button data-fday="1" aria-label="Следующий день" ${isT?'disabled':''}>›</button></div>
   <div class="card dayh fhero" style="--c:${s('kcal')>T.kcal*1.05?'var(--warn)':'var(--a-food)'}"><div class="hr">${(()=>{const C0=2*Math.PI*52,k=s('kcal'),pc=Math.min(1,k/T.kcal),left=Math.round(T.kcal-k);return `<div class="hring" role="img" aria-label="Калории: ${Math.round(k)} из ${T.kcal}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52" stroke-dasharray="${C0.toFixed(1)}" stroke-dashoffset="${(C0*(1-pc)).toFixed(1)}" transform="rotate(-90 60 60)"/></svg><div class="hn"><b class="num">${Math.round(k)}</b><small>из ${T.kcal} ккал</small></div></div>
     <div class="hl"><p class="ht0">Калории<small class="num">${left>=0?`осталось ${left}`:`сверх на ${-left}`}</small></p>${[['Белки',s('p'),T.protein,'var(--teal)'],['Жиры',s('f'),T.fat,'var(--yellow)'],['Углеводы',s('c'),T.carb,'var(--orange)']].map(([n,v,m,c])=>`<div class="mb" style="--c:${c}"><span>${n}</span><span class="num"><b>${Math.round(v)}</b> из ${m} г</span><i><u style="width:${Math.min(100,m?v/m*100:0).toFixed(0)}%"></u></i></div>`).join('')}</div>`})()}</div><p class="s13 mute" style="text-align:center;margin-top:10px">Клетчатка ${Math.round(s('fib'))} из 30 г · овощи ${s('veg')} из ${p.vegGoal||3}${ds!=null?` · оценка дня ${ds}/10`:''}</p>${hssDay(p,t)}${(()=>{const w=isT&&weekAvg(p);return w?`<p class="s13 mute" style="text-align:center;margin-top:2px">Среднее за ${w.n} дн.: ${w.kcal} ккал · белок ${w.p} г</p>`:''})()}</div>
+  <div class="links cofl">${[['','Кофе в кафе',COF],['a','Американо дома',AMR]].map(([k,n,C])=>{const c=t.filter(x=>x.text===C.t).length;return `<button class="lnk num" data-cof="1"${k?` data-ck="${k}"`:''}>+ ${n}${c?` · ${c}`:` · ${C.k} ккал`}</button>`}).join('')}</div>
   ${MEALS.map(([nm,m])=>{const e=t.filter(x=>x.meal===nm),k=e.reduce((a,x)=>a+(x.kcal||0),0);
     if(!e.length){const late={b:11,l:15,d:21}[m],dt=isT&&late&&hourNow()>=late;const lf=isT&&m==='d'&&t.some(x=>x.meal==='Обед')?dayLeft(p):null;return `<button class="card slim meal" data-addfood="${nm}">${head(m==='l'?'fork':m==='s'?'leaf':m==='d'?'moon':'sun',nm,`${dt?'<span class="s13 mute">не записан</span>':''}<span class="plus">+</span>`)}${lf?`<p class="s13 mute num" style="margin-top:4px">${lf.k>=0?`осталось ${lf.k} ккал`:`лимит превышен на ${-lf.k} ккал`}${lf.p>0?` · белка не хватает ${lf.p} г`:''}</p>`:''}</button>`}
     return `<div class="card meal"><div class="row" style="border:0;padding:0 0 4px"><span class="grow s15" style="font-weight:600;color:var(--green)">${nm}</span><span class="s13 mute num">${Math.round(k)} ккал · ${(()=>{const pp=Math.round(e.reduce((a,x)=>a+(x.p||0),0)),tp=Math.round(T.kg*.4/5)*5;return m!=='s'&&pp<tp*.75?`<span style="color:var(--orange)">белок ${pp} из ~${tp} г</span>`:`белок ${pp} г`})()}</span><button class="plusb" data-addfood="${nm}" aria-label="Добавить">+</button></div>${e.map(x=>entryRow(p,x)).join('')}</div>`}).join('')}`;
@@ -3696,7 +3697,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(b.id==='pmrbtn'){if(PMT){pmrStop();b.textContent='Начать';$('#pmr-a').textContent='Остановлено'}else pmrRun()}
   else if(d.parkres){const [r,i]=d.parkres.split(':'),c=cbtOf(p);if(c.park[+i]){c.park[+i].res=r;c.park[+i].rd=today();save();render()}}
   else if(d.cof){const C=d.ck==='a'?AMR:COF,day=fday(),mine=p.meals.filter(m=>m.d===day&&m.text===C.t);if(+d.cof>0)logEntry(p,'Перекус',{text:C.t,g:C.g,kcal:C.k,p:C.p,f:C.f,c:C.c,fib:C.fb,sug:C.sug,salt:C.salt,sf:C.sf});else if(mine.length)p.meals.splice(p.meals.lastIndexOf(mine[mine.length-1]),1);if(b.closest('#sheet'))closeSheet();go();if(+d.cof>0)toast(`${C===AMR?'Американо дома':'Кофе в кафе'}: ${C.k} ккал`)}
-  else if(d.cofn!=null){p.coffee=+d.cofn;go();openSheet('settings')}
 });
 document.addEventListener('submit',e=>{const f=e.target.id,p=P();
   if(f==='f-park'){e.preventDefault();const t=$('#pk-t').value.trim();if(!t){toast('Запишите одной строкой');return}cbtOf(p).park.push({d:today(),t});closeSheet();go();toast('Отложено. Вернитесь к делу')}
@@ -4005,7 +4005,6 @@ function homeExtra(p,task,isT){if(!isT)return '';let h='';
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,p=P();
   if(d.protok){p.protOk=p.protOk||{};p.protOk[d.protok]=!p.protOk[d.protok];tg?.HapticFeedback?.selectionChanged?.();go()}
   else if(d.focus){p.focus={d:today(),t:d.focus};save();document.querySelectorAll('.fopt').forEach(x=>x.setAttribute('aria-pressed',x===b));toast(d.focus===FOCUS_KEEP?'Оставляем как есть':'Фокус на неделю сохранён');render()}
-  else if(d.amern!=null){p.amer=+d.amern;go();openSheet('settings')}
   else if(d.chk){openSheet('chk',d.chk)}
   else if(d.chkskip){p.chkSkip=p.chkSkip||{};p.chkSkip[d.chkskip]=today();closeSheet();go();toast('Отложено на год')}
   else if(d.chkgo){ui.tab='health';ui.htab='labs';ui.open=ui.open||{};ui.open.chk=true;render();scrollTo(0,0)}
