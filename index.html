@@ -13,6 +13,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 -apple-system
 .num{font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 h1,h2,h3,p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:44px;line-height:22px;text-align:left}input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;margin:0}
 input,select,textarea{font-size:17px;width:100%;padding:11px 12px;border:0;border-radius:10px;background:var(--card2);min-height:44px;color:var(--ink)}
 input::placeholder,textarea::placeholder{color:#636366}
 :focus-visible{outline:2px solid var(--c);outline-offset:2px}
@@ -100,6 +101,7 @@ main.ro form,main.ro button:not([data-tab]):not([data-ftab]):not([data-htab]):no
 .sd.up .fbt b{color:var(--green)}.sd.same .fbt b{color:var(--gr2)}.sd.down .fbt b{color:var(--blue)}.sd.na .fbt b{color:var(--gr)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chips .chip{margin:0}.tagx{font-size:12px;color:var(--gr2);background:var(--card2);border-radius:999px;padding:3px 9px}
 .ing{margin:10px 0 0 18px;font-size:15px;line-height:1.6}.steps{margin:10px 0 0 18px;font-size:15px;line-height:1.5;color:var(--gr2)}.steps li{margin-top:4px}
+.fatlg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--gr2)}.fatlg span{display:inline-flex;align-items:center;gap:6px}.fatlg i{width:12px;height:12px;border-radius:4px;display:inline-block}.card.restd h2{font:600 28px/1.15 var(--fd);margin-top:2px}
 .fatsc{margin:12px 0 0}.fatsc i{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,#cca88f,#fadb6b 33%,#ff9e29 66%,#ed5c1a)}.fatsc span{display:flex;justify-content:space-between;font-size:12px;color:var(--gr);margin-top:4px}.fatsc em{font-style:normal}
 .fatg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:4px}.fatg>div{background:var(--card2);border-radius:14px;padding:10px 12px}.fatg small{display:block;font-size:12px;color:var(--gr)}.fatg b{display:block;font:600 20px/1.2 var(--fd);margin:2px 0}.fatg b i{font-style:normal;font-size:14px;color:var(--gr);margin-left:2px}
 .wdg{margin-top:16px}.wdg>p{margin:0 0 7px;font:600 14px/1.2 var(--fd);color:var(--ink)}.wdg>p span{color:var(--gr);font-weight:500}.wdg>p em{font-style:normal;font-size:12px;color:var(--green);margin-left:8px;font-weight:600}
@@ -1669,6 +1671,13 @@ const GP=(k,big)=>{const ph=PHOTO['g-'+k];return ph?(big?`<img class="gob" src="
 function pinHtml(p){const T=targets(p),st=streak(p);return `<button class="gpin" data-sheet="goal">${p.goal?`<span>${GP(p.goal)||G_ICON(p)}</span><span class="gt"><b>${esc(goalOf(p).t)}</b><small class="num">${T.kcal} ккал · белок ${T.protein} г</small></span>`:`<span class="gph ring"></span><span class="gt"><b>Выбрать цель ${DOT}</b><small>от неё строятся питание и тренировки</small></span>`}</button>${st>1?`<span class="spin num" aria-label="Серия ${st} дн.">${IE('🔥',16)} ${st}</span>`:''}${(n=>`<button class="achp num" data-sheet="ach" aria-label="Достижения: ${n} из ${ACH.length}">${medal('','',n>0,22)}<b>${n}</b></button>`)(ACH.filter(x=>(p.ach||{})[x[0]]).length)}<button class="gear" data-sheet="settings" aria-label="Настройки">⚙︎</button>`}
 const trainDays=p=>p.trainDays||DAYSETS[p.trainN||3];
 const plannedToday=p=>trainDays(p).includes(dow());
+/* следующий силовой день: «завтра», «в среду» */
+const DOWV=['в воскресенье','в понедельник','во вторник','в среду','в четверг','в пятницу','в субботу'];
+const nextTrain=p=>{const t=trainDays(p);for(let i=1;i<=7;i++){const d=(dow()+i)%7;if(t.includes(d))return i===1?'завтра':DOWV[d]}return ''};
+function restCard(p,g){const yo=yogaDays(p).includes(dow()),yd=p.workouts.some(w=>w.d===today()&&w.type==='Йога');
+  return `<div class="card restd"><p class="s13 mute">Сегодня по плану</p><h2>${yo?'Йога и отдых от силовых':'Отдых'}</h2><p class="s15" style="color:var(--gr2);margin-top:6px">Восстановление — часть программы. Следующая силовая ${nextTrain(p)}: ${esc(g.t.toLowerCase())}.</p>
+    ${yo?`<button class="btn" data-yoga="${today()}" style="--c:var(--teal)">${yd?'Йога отмечена':'Отметить йогу'}</button>`:''}<div class="links" style="justify-content:center;margin-top:10px">${link('data-restgo="1"','Всё равно потренироваться')}</div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-restgo]');if(b){ui.restGo=true;render()}});
 let GEN=null;
 function curDay(p){if(!GEN||GEN.d!==today()||GEN.k!==JSON.stringify([p.goal,p.trainN,styleOf(p),readiness(p).lv,p.workouts.length,trainDays(p),yogaDays(p),p.pick&&p.pick.d===today()?p.pick.tpl:0,liveOn(p)]))GEN={d:today(),k:JSON.stringify([p.goal,p.trainN,styleOf(p),readiness(p).lv,p.workouts.length,trainDays(p),yogaDays(p),p.pick&&p.pick.d===today()?p.pick.tpl:0,liveOn(p)]),g:genToday(p)};return GEN.g}
 function draftFor(p){const g=curDay(p),key='gen:'+g.id+':'+g.ex.map(e=>e.s).join('');
@@ -1708,7 +1717,7 @@ function vSum(){
   ${minCard(p,sd,isT)}
   <div class="card tasks" style="padding:4px 0">
     ${showMeas&&!(isT&&ms==='later')?task(!!meas,'⚖️',sunday?'Замер натощак':'Замер давно не обновлялся',meas?`${n1(meas.weight)} кг${meas.waist?`, талия ${n1(meas.waist)}`:''}`:'вес и талия, утром до еды',isT&&!meas?'data-sheet="weekly"':'data-go="health"',PD.meas):''}
-    ${task(!!wd,'🏋️','Тренировка',wd?esc(wd.title||wd.type):isT?(liveOn(p)?`идёт · ${p.draft.ex.flat().filter(x=>x.done).length} из ${p.draft.ex.flat().length} подходов`:plannedToday(p)?esc(curDay(p).t):'по плану отдых'):`${wn} из ${trainDays(p).length} на неделе`,'data-go="train"',PD.train)}
+    ${task(!!wd||(isT&&!plannedToday(p)&&!liveOn(p)),'🏋️',isT&&!wd&&!plannedToday(p)&&!liveOn(p)?'Отдых от силовых':'Тренировка',wd?esc(wd.title||wd.type):isT?(liveOn(p)?`идёт · ${p.draft.ex.flat().filter(x=>x.done).length} из ${p.draft.ex.flat().length} подходов`:plannedToday(p)?esc(curDay(p).t):`следующая ${nextTrain(p)}`):`${wn} из ${trainDays(p).length} на неделе`,'data-go="train"',PD.train)}
     ${cardioDays(p).includes(new Date(sd+'T12:00:00').getDay())||p.workouts.some(w=>w.d===sd&&CARDIO_T.includes(w.type))?task(p.workouts.some(w=>w.d===sd&&CARDIO_T.includes(w.type)),'🚶','Кардио','30–40 минут в спокойном темпе',`data-cardio="${sd}"`):''}
     ${yg||ygd?task(ygd,'🧘','Хатха-йога',ygd?'отмечено':'по плану сегодня',`data-yoga="${sd}"`):''}
     ${task(dm.length>=3,'🍽️','Питание',dm.length?`${Math.round(kc)} из ${T.kcal} ккал · белок ${Math.round(pr)} из ${T.protein}`:'ничего не записано','data-go="food"',PD.food)}
@@ -1724,7 +1733,7 @@ function vSum(){
 function sheetWhy(){const g=curDay(P()),W=g.W;return `<h2 id="sh-t">Почему такая тренировка</h2>${g.why.map(([e,tx,src])=>`<div class="wy"><span style="font-size:18px;min-width:24px">${IE(e,22)}</span><p>${tx}${src.length?' '+R(...src):''}</p></div>`).join('')}
   <details style="margin-top:12px"><summary class="s15 mute">Объём за неделю по мышцам</summary><div class="body">${MUSCLES.filter(m=>m!=='Пресс').map(m=>`<div class="vol"><span>${m}</span><div class="meter" style="--th:${W.TH/20*100}%"><i style="width:${Math.min(100,W.vol[m]/20*100)}%;background:${W.vol[m]<W.TH?'var(--red)':'var(--orange)'}"></i></div><b class="num">${n1(+W.vol[m].toFixed(1))}</b></div>`).join('')}</div></details>
   <button class="btn sec2" data-close="1">Понятно</button>`}
-function sheetCardio(){return `<h2 id="sh-t">Кардио</h2><form id="f-c"><div class="g3" style="margin-top:10px"><div><label for="c-t">Тип</label><select id="c-t"><option value="Зона 2">Спокойное</option><option value="Интенсив">Интервалы</option><option value="Прогулка">Прогулка</option></select></div><div><label for="c-min">Минут</label><input id="c-min" class="num" inputmode="numeric" value="40"></div><div><label for="c-d">Дата</label><input id="c-d" type="date" value="${ui.cdate||today()}" max="${today()}"></div></div><div style="margin-top:10px"><label for="c-hr">Средний пульс, если знаете</label><input id="c-hr" class="num" inputmode="numeric"></div><p class="note">${cardioHint(P())}</p><button class="btn">Записать</button></form>`}
+function sheetCardio(){return `<h2 id="sh-t">Кардио</h2><form id="f-c"><div class="g2" style="margin-top:10px"><div><label for="c-t">Тип</label><select id="c-t"><option value="Зона 2">Спокойное</option><option value="Интенсив">Интервалы</option><option value="Прогулка">Прогулка</option></select></div><div><label for="c-min">Минут</label><input id="c-min" class="num" inputmode="numeric" value="40"></div></div><div style="margin-top:10px"><label for="c-d">Дата</label><input id="c-d" type="date" value="${ui.cdate||today()}" max="${today()}"></div><div style="margin-top:10px"><label for="c-hr">Средний пульс, если знаете</label><input id="c-hr" class="num" inputmode="numeric"></div><p class="note">${cardioHint(P())}</p><button class="btn">Записать</button></form>`}
 /* Питание */
 function vFood(){
   const p=P(),sub={diary:'Дневник',rec:'Рецепты',week:'Неделя'};if(!sub[ui.ftab])ui.ftab='diary';
@@ -1796,7 +1805,7 @@ function sheetSettings(){const p=P(),G=goalOf(p),td=trainDays(p),T=targets(p);
    <button class="setr" data-sheet="usage"><span>${IE('📊',26)}</span><b>Что вы открываете</b><small>чтобы убрать лишнее</small></button>
   </div>
   <details style="margin-top:12px"><summary class="s15 mute">Данные</summary><div class="body"><button class="btn sec2" id="copy">Скопировать все данные</button><button class="btn sec2" id="reset" style="--c:var(--red)">Вернуть исходные данные</button></div></details>
-  <p class="note num" id="build" style="text-align:center">Версия от 21.12, 08:31</p>`}
+  <p class="note num" id="build" style="text-align:center">Версия от 21.12, 09:06</p>`}
 /* Легенда дизайн-системы: собрана из тех же классов, что и приложение, поэтому не расходится с ним */
 function sheetLegend(){const row=(a,t,d)=>`<div class="lgr"><div>${a}</div><div><b>${t}</b><small>${d}</small></div></div>`,sw=c=>`<i class="lgsw" style="--c:${c}"></i>`,bd=(c,t)=>`<span class="badge ${c}">${t}</span>`;
   return `<h2 id="sh-t">Обозначения</h2><p class="s15" style="margin:4px 0 0;color:var(--t2)">Один и тот же знак значит одно и то же на всех экранах.</p>
@@ -1970,8 +1979,8 @@ function vTrain(){
     ${adviceCard('train')}
     ${weekCard(p,false)}
     ${g.R.lv==='low'?`<p class="hint" style="color:var(--yellow);margin-top:10px">${IE('🌙',16)} Облегчённый день: ${g.R.why}</p>`:''}
-    <div class="card hero"><p class="s13 mute">${plannedToday(p)?'Сегодня по плану':yogaDays(p).includes(dow())?'Сегодня по плану йога, но можно и силовую':'Сегодня по плану отдых, но можно и сейчас'}</p><h2>${esc(g.t)}</h2><p class="meta num">${g.ex.length} упражнений · ${all.length} подходов · ~${Math.round(leftSec(p,true)/300)*5} мин</p><div class="hm">${[...new Set(g.ex.map(e=>e.m))].slice(0,5).map(m=>`<span>${esc(m)}</span>`).join('')}</div>${ssPairs(g,ord(p)).length||dr.ss?`<button class="sstog" id="ss-tog" role="switch" aria-checked="${!!dr.ss}"><i></i><span>Мало времени: суперсеты<small>${dr.ss?dr.ss.map(([a,b])=>`${esc(g.ex[a].n)} + ${esc(g.ex[b].n)}`).join('; '):'Тренировка короче, результат тот же'}</small></span></button>`:''}<button class="btn" id="lv-start">Начать тренировку</button>${dr.ss?`<p class="note" style="text-align:center">Каждый подход отмечается отдельно. Тяжёлые упражнения со штангой и на ноги идут без пары. ${R('zhang')}</p>`:''}</div>
-    ${fold('exlist','var(--orange)','train','Упражнения',`${g.ex.length}`,`<div class="exfold">${exRows(p,false)}</div><p class="s13 mute" style="text-align:center;margin:8px 0 0">Нажмите на упражнение: техника, мышцы, видео и замена. Потяните за ≡, чтобы переставить.</p>`)}
+    ${!plannedToday(p)&&!ui.restGo?restCard(p,g):''}<div class="card hero"${!plannedToday(p)&&!ui.restGo?' hidden':''}><p class="s13 mute">${plannedToday(p)?'Сегодня по плану':yogaDays(p).includes(dow())?'Сегодня по плану йога, но можно и силовую':'Сегодня по плану отдых, но можно и сейчас'}</p><h2>${esc(g.t)}</h2><p class="meta num">${g.ex.length} упражнений · ${all.length} подходов · ~${Math.round(leftSec(p,true)/300)*5} мин</p><div class="hm">${[...new Set(g.ex.map(e=>e.m))].slice(0,5).map(m=>`<span>${esc(m)}</span>`).join('')}</div>${ssPairs(g,ord(p)).length||dr.ss?`<button class="sstog" id="ss-tog" role="switch" aria-checked="${!!dr.ss}"><i></i><span>Мало времени: суперсеты<small>${dr.ss?dr.ss.map(([a,b])=>`${esc(g.ex[a].n)} + ${esc(g.ex[b].n)}`).join('; '):'Тренировка короче, результат тот же'}</small></span></button>`:''}<button class="btn" id="lv-start">Начать тренировку</button>${dr.ss?`<p class="note" style="text-align:center">Каждый подход отмечается отдельно. Тяжёлые упражнения со штангой и на ноги идут без пары. ${R('zhang')}</p>`:''}</div>
+    ${!plannedToday(p)&&!ui.restGo?'':fold('exlist','var(--orange)','train','Упражнения',`${g.ex.length}`,`<div class="exfold">${exRows(p,false)}</div><p class="s13 mute" style="text-align:center;margin:8px 0 0">Нажмите на упражнение: техника, мышцы, видео и замена. Потяните за ≡, чтобы переставить.</p>`)}
     ${links}</div>`;
   const exDone=o.filter(i=>!exOpen(dr,i)).length;
   return `<div class="wrap" style="--c:var(--orange)">
@@ -2633,8 +2642,9 @@ function armIK(J,M2,sd,W,pole,proF,u3,f3,curl){const g=sd==='R'?-1:1,S=p=>sd==='
   return armOut(J,sd,Sh,E,W,v=>v,d,f,u2,fF,V3.nrm(u3),V3.orth(f3,V3.nrm(u3)),curl)}
 /* рука к рукояти G с прямым запястьем: кисть продолжает предплечье, tilt — небольшое разгибание к тыльной стороне */
 function armGrip(J,M2,sd,G,pole,proF,palm,tilt,u0,curl){let u3=V3.nrm(u0||[0,1,0]),a=null;
-  for(let i=0;i<16;i++){const f3=V3.orth(palm,u3);a=armIK(J,M2,sd,wristFor(G,u3,f3),pole,proF,u3,f3,curl);const uF=V3.nrm(V3.sub(a.W,a.E)),fF=V3.orth(palm,uF),t=tilt||0,un=V3.nrm(V3.sub(V3.mul(uF,Math.cos(t)),V3.mul(fF,Math.sin(t))));u3=V3.nrm(V3.add(u3,V3.mul(V3.sub(un,u3),.6)))}
-  {const f3=V3.orth(palm,u3);a=armIK(J,M2,sd,wristFor(G,u3,f3),pole,proF,u3,f3,curl)}
+  const P=u=>typeof palm==='function'?palm(u):palm;
+  for(let i=0;i<16;i++){const f3=V3.orth(P(u3),u3);a=armIK(J,M2,sd,wristFor(G,u3,f3),pole,proF,u3,f3,curl);const uF=V3.nrm(V3.sub(a.W,a.E)),fF=V3.orth(P(uF),uF),t=tilt||0,un=V3.nrm(V3.sub(V3.mul(uF,Math.cos(t)),V3.mul(fF,Math.sin(t))));u3=V3.nrm(V3.add(u3,V3.mul(V3.sub(un,u3),.6)))}
+  {const f3=V3.orth(P(u3),u3);a=armIK(J,M2,sd,wristFor(G,u3,f3),pole,proF,u3,f3,curl)}
   return a}
 const once={};const solveOnce=(k,f)=>k in once?once[k]:(once[k]=f());
 /* запястье, при котором центр рукояти окажется в точке G */
@@ -2851,6 +2861,85 @@ function posePushdownBar(J,s){const e=ease(s),D=RAD,hz=hinge(J,2*D,6*D,12*D,[.7,
 function poseCableCurl(J,s){const e=ease(s),D=RAD,lr=legRest(J),hz=hinge(J,lr.th,lr.ft,-3*D,[.6,.3,.1,0]),PUL=[0,14,50];
   const arms=armsBoth((sd,g)=>armFK(J,hz.M[2],sd,{flex:(5+12*e)*D,abd:7*D,elb:(10+122*e)*D,pro:90*D}));
   const out=pack(hz.M,hz.legs,arms);out.props=[PB([-6,0,46],[6,200,56],STN.frame),PC(-1.6,1.6,4.5,STN.metal,M4.T(PUL)),...ropeP(arms.R.grip,arms.L.grip,PUL)];return out}
+/* ---------- последние упражнения библиотеки ---------- */
+/* снаряды: перекладина брусьев, короткий гриф с малыми блинами */
+const barShortP=c=>[PC(-60,60,1.4,STN.metal,M4.T(c)),...[-1,1].flatMap(g=>[PC(g*46,g*50,11.5,STN.pad,M4.T(c)),PC(g*50,g*52,2.4,STN.metal,M4.T(c))])];
+/* отжимания на брусьях: корпус почти вертикален, локти назад, внизу плечо параллельно полу */
+function poseDips(J,s){const e=ease(s),D=RAD,[a1,a2]=armLen(J),BY=124,gx=23,lean=(4+14*e)*D,Rot=M4.Rx(lean),sh0=M4.pt(Rot,J.sho);
+  const G=g=>[g*gx,BY+1.5,3],u0=[0,-1,0],top=BY+1.5+GRIP[0]+a1+a2-3,bot=BY+1.5+GRIP[0]+a2+2,ty=top+(bot-top)*e-sh0[1],tz=3-sh0[2]+(a1-6)*e;
+  const M0=M4.mul(M4.T([0,ty,tz]),Rot),M=spineM(J,M0,0,0,-lean*.8),legs=legsBoth((sd,g)=>legRot(J,M0,sd,22*D,70*D,25*D));
+  const arms=armsBoth((sd,g)=>armGrip(J,M[2],sd,G(g),[g*.25,.1,-1],60*D,[-g,-.4,0],0,u0));
+  const out=pack(M,legs,arms);out.props=[-1,1].flatMap(g=>[segP([g*gx,BY,-35],[g*gx,BY,40],2.2,STN.metal),segP([g*gx,0,-30],[g*gx,BY,-30],2.6,STN.frame),segP([g*gx,0,35],[g*gx,BY,35],2.6,STN.frame)]);return out}
+/* тяга гантели одной рукой: левое колено и левая кисть на скамье, правая рука тянет гантель к поясу */
+function poseOneArmRow(J,s){const e=ease(s),D=RAD,BT=38,tau=82*D,M0=M4.mul(M4.T([0,BT+4.6+42.3,4]),M4.mul(M4.Rx(tau*.95),M4.T([0,-J.hip[1],-J.hip[2]]))),M=spineM(J,M0,tau*.03,tau*.02,-tau*.5),M2=M[2];
+  const legs={L:legRot(J,M0,'L',tau*.95,92*D,62*D),R:legIK(J,M0,'R',[-24,J.ankle[1],-3],[-.2,0,1])};
+  const sh=M4.pt(M2,mirX(J.sho)),L=armIK(J,M2,'L',[sh[0]+2,Math.max(BT+4.5,sh[1]-armLen(J)[0]-armLen(J)[1]+1.5),sh[2]+1],[.4,0,-1],60*D,[0,0,1],[0,-1,0],8*D);
+  const [a1,a2]=armLen(J),ShR=M4.pt(M2,J.sho),u3=[0,-1,0],f3=[1,0,0],W0=[ShR[0]-1,ShR[1]-(a1+a2-1.5),ShR[2]],G0=V3.add(W0,V3.add(V3.mul(u3,GRIP[0]),V3.mul(f3,GRIP[1]))),G1=M4.pt(M[1],[-24.5,99,1]);
+  const R=armIK(J,M2,'R',wristFor(V3.add(V3.mul(G0,1-e),V3.mul(G1,e)),u3,f3),[-.15,.55,-.85],55*D,u3,f3);
+  const out=pack(M,legs,{R,L});out.props=[PB([-2,0,-40],[30,BT,62],STN.frame),PB([-1,BT-6,-42],[31,BT,64],STN.pad),['db',dbOn(R)]];return out}
+/* тренажёрные жимы: рукояти на рычагах, траектория задана тренажёром */
+function machineHandles(arms,piv){return ['R','L'].flatMap(sd=>{const a=arms[sd],h=V3.nrm(V3.cross(a.u3,a.f3)),g=sd==='R'?-1:1,o=V3.add(a.grip,V3.mul(h,h[0]*g>0?7:-7)),i=V3.sub(a.grip,V3.mul(h,h[0]*g>0?7:-7));
+  return [segP(i,o,1.7,STN.pad),segP(o,V3.add(o,[g*6,0,0]),1.5,STN.metal),segP(V3.add(o,[g*6,0,0]),[g*piv[0],piv[1],piv[2]],1.8,STN.metal)]})}
+/* жим в тренажёре на плечи: от уровня ушей вверх, спина у спинки */
+function poseMachineShoulder(J,s){const e=ease(s),D=RAD,B=benchBody(J,84*D,[0,46,0]),M=spineM(J,B.M0,0,0,0),M2=M[2],[a1,a2]=armLen(J);
+  const legs=legsBoth((sd,g)=>legIK(J,B.M0,sd,[g*25,J.ankle[1],47],[g*.3,1,.5]));
+  const arms=armsBoth((sd,g)=>{const Sh=M4.pt(M2,sd==='R'?J.sho:mirX(J.sho)),R=a1+a2-2,Gt=[g*19,Sh[1]+Math.sqrt(R*R-9-49)+GRIP[0],Sh[2]+7],Gb=[g*28,Sh[1]+6,Sh[2]+8],G=V3.add(V3.mul(Gb,1-e),V3.mul(Gt,e));
+    return armGrip(J,M2,sd,G,[g,-.35,.25],95*D,[0,0,1],5*D)});
+  const out=pack(M,legs,arms);out.props=[...B.props,PB([-17,35,0],[17,42.4,34],STN.pad),PB([-6,0,4],[6,35,28],STN.metal),PB([-38,0,-24],[-32,160,-16],STN.frame),PB([32,0,-24],[38,160,-16],STN.frame),...machineHandles(arms,[35,150,-20])];return out}
+/* жим в тренажёре на грудь: рукояти на уровне середины груди, до почти прямых рук */
+function poseMachineChest(J,s){const e=ease(s),D=RAD,B=benchBody(J,84*D,[0,46,0]),M=spineM(J,B.M0,0,0,0),M2=M[2],[a1,a2]=armLen(J);
+  const legs=legsBoth((sd,g)=>legIK(J,B.M0,sd,[g*25,J.ankle[1],44],[g*.3,1,.5]));
+  const arms=armsBoth((sd,g)=>{const c=M4.pt(M2,[g*24,118,14]),Gb=[g*27,c[1],c[2]+4],Sh=M4.pt(M2,sd==='R'?J.sho:mirX(J.sho)),R=a1+a2+GRIP[0]-1.5,Gt=[g*20,c[1]+1,Sh[2]+Math.sqrt(Math.max(1,R*R-Math.pow(c[1]-Sh[1],2)-16))],G=V3.add(V3.mul(Gb,1-e),V3.mul(Gt,e));
+    return armGrip(J,M2,sd,G,[g*.8,-.55,-.2],100*D,[0,-1,0],6*D,[0,0,1])});
+  const out=pack(M,legs,arms);out.props=[...B.props,PB([-17,35,0],[17,42.4,34],STN.pad),PB([-6,0,4],[6,35,28],STN.metal),PB([-40,0,-24],[-34,165,-16],STN.frame),PB([34,0,-24],[40,165,-16],STN.frame),...machineHandles(arms,[37,160,-20])];return out}
+/* разведения на наклонной скамье: локти слегка согнуты и не меняются, дуга от верха груди в стороны */
+let FLY_HZ=null;
+function poseInclineFly(J,s){const e=ease(s),D=RAD,B=benchBody(J,35*D,[0,48,0]),M=spineM(J,B.M0,0,0,-4*D),M2=M[2],o=(h,a)=>({abd:a*D,hz:h*D,elb:22*D,pro:90*D,proF:45*D});
+  const legs=legsBoth((sd,g)=>legIK(J,B.M0,sd,[g*23,J.ankle[1],50],[g*.3,1,.6]));
+  if(FLY_HZ==null){let lo=50,hi=110;for(let i=0;i<30;i++){const m=(lo+hi)/2,x=armFK(J,M2,'R',o(m,88)).grip[0];if(x<-13)lo=m;else hi=m}FLY_HZ=(lo+hi)/2}
+  const arms=armsBoth((sd,g)=>armFK(J,M2,sd,o(FLY_HZ+(-6-FLY_HZ)*e,88-6*e)));
+  const out=pack(M,legs,arms);out.props=[...B.props,PB([-17,34,0],[17,41.4,33],STN.pad),PB([-6,0,4],[6,34,28],STN.metal),['db',dbOn(arms.R)],['db',dbOn(arms.L)]];return out}
+/* разгибания из-за головы сидя: локти вверх, гантель уходит за голову; хват двумя руками за рукоять */
+function poseOverheadExt(J,s){const e=ease(s),D=RAD,B=benchBody(J,84*D,[0,46,0]),M=spineM(J,B.M0,0,0,4*D),M2=M[2],M3=M[3],[a1,a2]=armLen(J);
+  const legs=legsBoth((sd,g)=>legIK(J,B.M0,sd,[g*25,J.ankle[1],47],[g*.3,1,.5]));
+  const Sh=M4.pt(M2,J.sho),top=[0,Sh[1]+a1+a2+GRIP[0]-3,Sh[2]+4],bot=M4.pt(M3,[0,152,-22]),D0=V3.add(V3.mul(top,e),V3.mul(bot,1-e));
+  const arms=armsBoth((sd,g)=>armGrip(J,M2,sd,V3.add(D0,[g*3.5,0,0]),[g*.05,.35,1],60*D,u=>V3.cross(u,[1,0,0]),0,[0,1,0],95*D));
+  const out=pack(M,legs,arms);out.props=[PB([-17,35,0],[17,42.4,34],STN.pad),PB([-6,0,4],[6,35,28],STN.metal),['db',M4.T(D0)]];return out}
+/* отжимания от пола: тело прямое от пяток до макушки, локти ~45° к корпусу, грудь почти до пола */
+function pushBody(J,th,MpZ){const R=M4.Rx(Math.PI/2-th),Mp=[0,.8,MpZ];return M4.mul(M4.T([0,.8,0]),M4.mul(R,M4.T(V3.mul(Mp,-1))))}
+function posePushup(J,s){const e=ease(s),D=RAD,[a1,a2]=armLen(J),MpZ=8,shY=th=>M4.pt(pushBody(J,th,MpZ),J.sho)[1];
+  const top=solveOnce('puTop',()=>{let lo=0,hi=50*D;for(let i=0;i<40;i++){const m=(lo+hi)/2;shY(m)<2.8+a1+a2-1?lo=m:hi=m}return (lo+hi)/2});
+  const bot=solveOnce('puBot',()=>{let lo=0,hi=50*D;for(let i=0;i<40;i++){const m=(lo+hi)/2;M4.pt(pushBody(J,m,MpZ),[0,118,12.2])[1]<5.5?lo=m:hi=m}return (lo+hi)/2});
+  const th=top+(bot-top)*e,M0=pushBody(J,th,MpZ),M=spineM(J,M0,0,0,-6*D),T0=pushBody(J,top,MpZ),toe=M4.mul(M0,M4.about(M4.Rx(-62*D),[0,.8,MpZ]));
+  const legs=legsBoth((sd,g)=>legRot(J,M0,sd,0,2*D,0));
+  const arms=armsBoth((sd,g)=>{const S=p=>sd==='R'?p:mirX(p),sh=M4.pt(T0,S(J.sho));return armIK(J,M[2],sd,[sh[0]+g*7,2.8,sh[2]-3],[g*.55,.15,-1],105*D,[g*.3,0,1],[0,-1,0],4*D)});
+  const out=pack(M,legs,arms,{R:toe,L:toe});out.props=[PB([-45,-1,-20],[45,0,190],STN.frame)];return out}
+/* тяга горизонтального блока: спина ровная, рукоять к животу, локти вдоль корпуса */
+function poseSeatedRow(J,s){const e=ease(s),D=RAD,lean=(16-22*e)*D,M0=rootM(M4.Rx(lean*.9),[0,J.hip[1],J.hip[2]],[0,52,0]),M=spineM(J,M0,lean*.05,lean*.05,-lean*.4),M2=M[2],[a1,a2]=armLen(J),PUL=[0,46,112];
+  const legs=legsBoth((sd,g)=>legIK(J,M0,sd,[g*14,30,76],[g*.2,1,.3],M4.mul(M4.T([g*14,30,76]),M4.mul(M4.Rx(-28*D),M4.T(V3.mul(sd==='R'?J.ankle:mirX(J.ankle),-1))))));
+  const Sh=M4.pt(M2,J.sho),u3=[0,0,1],f0=(g)=>[-g,0,0],c=M4.pt(M[1],[0,100,12]),G1=[0,c[1]+1,c[2]+5],G0=[0,Sh[1]-14,Sh[2]+Math.sqrt(Math.pow(a1+a2+GRIP[0]-3,2)-196-225)],G=V3.add(V3.mul(G0,1-e),V3.mul(G1,e));
+  const arms=armsBoth((sd,g)=>armGrip(J,M2,sd,V3.add(G,[g*4.2,0,0]),[g*.25,-.4,-1],60*D,f0(g),0,u3));
+  const ring=V3.add(G,[0,0,9]);
+  const out=pack(M,legs,arms);out.props=[PB([-16,31,-30],[16,38.2,40],STN.pad),PB([-8,0,-20],[8,31,96],STN.frame),PB([-30,-4,-14],[30,.5,22],STN.metal,legs.R[2]),
+    segP(V3.add(G,[-4.2,-1,0]),V3.add(G,[-4.2,1.5,0]),1.6,STN.metal),segP(V3.add(G,[4.2,-1,0]),V3.add(G,[4.2,1.5,0]),1.6,STN.metal),segP(V3.add(G,[-4.2,0,1.6]),ring,.9,STN.metal),segP(V3.add(G,[4.2,0,1.6]),ring,.9,STN.metal),segP(ring,PUL,.35,STN.pad),
+    PC(-1.6,1.6,4.5,STN.metal,M4.T(PUL)),PB([-10,0,108],[10,60,122],STN.frame)];return out}
+/* гиперэкстензия 45°: упор на уровне сгиба бёдер, спина ровная, вверху тело — прямая линия */
+function poseHyperext(J,s){const e=ease(s),D=RAD,Bm=M4.mul(M4.T([0,24,-20]),M4.Rx(45*D)),fl=(80-80*e)*D,M0=M4.mul(Bm,M4.about(M4.Rx(fl*.92),J.hip.map((v,i)=>i?v:0))),M=spineM(J,M0,fl*.05,fl*.03,-fl*.15);
+  const legs=legsBoth((sd,g)=>legRot(J,Bm,sd,0,4*D,0));
+  const arms=armsBoth((sd,g)=>armGrip(J,M[2],sd,M4.pt(M[2],[-g*7,g<0?126:121,16.5]),M4.dir(M[2],[g,-.6,-.2]),60*D,M4.dir(M[2],[0,0,-1]),0,M4.dir(M[2],[-g,.3,0]),30*D));
+  const out=pack(M,legs,arms);out.props=[PB([-18,52,8.6],[18,77,16],STN.pad,Bm),PC(-16,16,4.5,STN.pad,M4.mul(Bm,M4.T([0,13,-14.6]))),PB([-20,-3,-12],[20,.7,20],STN.frame,Bm),segP(M4.pt(Bm,[0,70,15]),[0,0,M4.pt(Bm,[0,70,15])[2]],2.6,STN.frame),segP(M4.pt(Bm,[0,-2,4]),[0,0,M4.pt(Bm,[0,-2,4])[2]],2.6,STN.frame)];return out}
+/* ягодичный мост со штангой: лопатки на краю скамьи, стопы под коленями, вверху прямая линия плечи-колени */
+function poseHipThrust(J,s){const e=ease(s),D=RAD,EDGE=[0,32,0],beta=(38-38*e)*D,M0=rootM(M4.Rx(-Math.PI/2+beta),[0,128,-12.4],EDGE),M=spineM(J,M0,0,0,(8+10*e)*D);
+  const topHip=M4.pt(rootM(M4.Rx(-Math.PI/2),[0,128,-12.4],EDGE),J.hip),az=topHip[2]+V3.len(V3.sub(J.knee,J.hip))+1;
+  const legs=legsBoth((sd,g)=>legIK(J,M0,sd,[g*16,J.ankle[1],az],[g*.2,1,.2]));
+  const bar=V3.add(M4.pt(M0,[0,90,12]),M4.dir(M0,[0,0,5.2+1.8*(1-e)]));
+  const arms=armsBoth((sd,g)=>armGrip(J,M[2],sd,[g*30,bar[1],bar[2]],[g,-.4,-.1],110*D,[0,-1,0],0,[0,0,1]));
+  const out=pack(M,legs,arms);out.props=[PB([-30,0,-46],[30,30,0],STN.pad),['bar',barAt(bar)],PC(-22,22,3,STN.pad,barAt(bar))];return out}
+/* французский жим лёжа: плечи почти вертикально с наклоном к голове, сгибаются только локти */
+function poseSkull(J,s){const e=ease(s),D=RAD,M0=rootM(M4.Rx(-Math.PI/2),[0,130,-12.4],[0,45.7,-45]),M=spineM(J,M0,0,0,0),M2=M[2];
+  const legs=legsBoth((sd,g)=>legIK(J,M0,sd,[g*24,J.ankle[1],40],[g*.35,1,.5]));
+  const arms=armsBoth((sd,g)=>armFK(J,M2,sd,{flex:(104+16*e)*D,abd:-7*D,elb:(6+106*e)*D,pro:172*D,proF:105*D,wfl:-6*D}));
+  const out=pack(M,legs,arms);out.props=[PB([-14,39,-82],[14,45,24],STN.pad),PB([-8,0,-72],[8,39,-66],STN.metal),PB([-8,0,10],[8,39,16],STN.metal),...barShortP([0,arms.R.grip[1],arms.R.grip[2]])];return out}
 /* пальцы стопы: при загрузке вершины переднего отдела стопы получают отдельную кость 10 (без пересборки body.bin), граница — линия плюснефаланговых суставов */
 function toeSkin(pos,skin,mn,sz,J){const out=new Uint8Array(skin),A=J.ankle,T=J.toe,ax=V3.nrm([T[0]-A[0],0,T[2]-A[2]]),L=Math.hypot(T[0]-A[0],T[2]-A[2])*.66,M=[A[0]+ax[0]*L,0,A[2]+ax[2]*L];
   for(let i=0;i<out.length/4;i++){const i0=out[i*4],i1=out[i*4+1],w=out[i*4+2]/255,w6=(i0===6?w:0)+(i1===6?1-w:0);if(w6<.99)continue;
@@ -2992,6 +3081,12 @@ const T3D={'Приседания со штангой':{f:poseSquat,yaw:.66},'Р�
   'Жим ногами':{f:poseLegPress,yaw:-1.15,pitch:.3,cy:.42,fit:.66,cz:8},'Икры в жиме ногами':{f:poseLegPressCalf,yaw:-1.15,pitch:.3,cy:.42,fit:.66,cz:8},
   'Разгибания ног в тренажёре':{f:poseLegExt,yaw:.95,cy:.38,fit:.56,cz:10},'Махи в сторону одной рукой на блоке':{f:poseCableLat,yaw:-.35,cy:.56,fit:.62},
   'Разгибания на трицепс с прямой рукоятью':{f:posePushdownBar,yaw:2.25,cy:.54,fit:.62},'Сгибания рук с нижнего блока с канатом':{f:poseCableCurl,yaw:-.7,cy:.5,fit:.62,cz:10},
+  'Отжимания от брусьев узким хватом':{f:poseDips,yaw:-.7,cy:.62,fit:.64},'Тяга гантели одной рукой в наклоне':{f:poseOneArmRow,yaw:-1.9,pitch:.32,cy:.45,fit:.6,cz:10},
+  'Жим в тренажёре на плечи':{f:poseMachineShoulder,yaw:.55,cy:.5,fit:.64},'Жим в тренажёре на грудь':{f:poseMachineChest,yaw:.75,cy:.45,fit:.62,cz:10},
+  'Разведение с гантелями на наклонной скамье':{f:poseInclineFly,yaw:-.3,pitch:.35,cy:.42,fit:.64},'Разгибания двумя руками с гантелью из-за головы':{f:poseOverheadExt,yaw:2.3,cy:.52,fit:.64},
+  'Отжимания от пола':{f:posePushup,yaw:-1.2,pitch:.28,cy:.14,fit:.56,cz:82},'Тяга горизонтального блока':{f:poseSeatedRow,yaw:-1.9,pitch:.3,cy:.36,fit:.62,cz:30},
+  'Гиперэкстензия':{f:poseHyperext,yaw:-1.35,pitch:.25,cy:.42,fit:.6,cz:15},'Ягодичный мост со штангой':{f:poseHipThrust,yaw:-1.1,pitch:.3,cy:.22,fit:.55,cz:10},
+  'Французский жим лёжа':{f:poseSkull,yaw:-1.,pitch:.42,cy:.36,fit:.6,cz:-8},
   'Скручивания корпуса лёжа на полу':{f:poseCrunch,yaw:1.1,pitch:.38,cy:.1,fit:.5,cz:-8}},T3={api:null};
 const t3dOk=n=>!!(T3D[n]&&B3D.api&&B3D.api.skin&&B3D.buf);
 function t3dKill(){if(T3.api){try{T3.api.destroy()}catch(e){}T3.api=null}}
@@ -3031,11 +3126,14 @@ function fatView(p){const B=bench(p);if(B.missing||B.bf==null)return {B,ok:false
 const fatZones=V=>{const z=V.fat.zone,c=V.fat.cm;return [['живот',z[1]*1.45],['таз и бёдра сверху',z[0]],['поясница и бока',z[1]],['бёдра',z[4]],['грудь и спина',z[2]],['плечи',z[7]]].map(([n,k])=>[n,k*c]).sort((a,b)=>b[1]-a[1]).slice(0,3)};
 function fatInfo(p){const V=fatView(p);if(!V.ok)return `<p class="s15" style="margin:6px 0 4px;color:var(--gr2)">${!V.B.h?'Укажите рост в профиле':'Добавьте замер талии'} — и модель покажет примерный слой жира, телосложение и риск по талии.</p><button class="btn sec2" data-sheet="${!V.B.h?'profile':'body'}">${!V.B.h?'Указать рост':'Добавить замер'}</button>`;
   const B=V.B,wr=B.whtr,rk=wr<.5?['var(--green)','ниже 0,5 — риск не повышен']:wr<.6?['var(--orange)','0,5–0,6 — риск для сердца и обмена веществ повышен']:['var(--red)','0,6 и выше — риск высокий'];
-  return `<div class="fatg"><div><small>Жир, оценка</small><b class="num">${n1(B.bf.toFixed(1))}<i>%</i></b><span class="s13 mute">норма ${V.lo}–${n1(V.hi-.1)}%</span></div><div><small>Телосложение</small><b>${V.type[0]}</b><span class="s13 mute">${V.type[1]}</span></div></div>
-    <div class="fatsc" aria-hidden="true"><i></i><span><em>0</em><em>1,5</em><em>3</em><em>4,5+ см</em></span></div>
-    <p class="s15" style="margin:10px 0 0">Толще всего слой: ${fatZones(V).map(z=>`${z[0]} ≈ ${n1(z[1].toFixed(1))} см`).join(' · ')}.</p>
-    <p class="s15" style="margin:8px 0 0"><span style="color:${rk[0]}">●</span> Талия / рост <b class="num">${n1(wr.toFixed(2))}</b>: ${rk[1]}${wr>=.5?'. Подсвечена зона живота':''}.</p>
-    <p class="note" style="margin-top:8px">Цвет слоя — примерная толщина подкожного жира по зонам, красным — живот, если талия больше половины роста. В самой модели только мышцы и кости, слой достроен по оценке. Процент жира считается по росту и талии, погрешность несколько процентов. Телосложение — сочетание этой оценки и индекса мышечной массы, не диагноз.</p><div style="margin-top:4px">${R('woolcott','gallagher','schutz','ashwell')}</div>`}
+  const ob=V.B.gal?V.B.gal[4]:(B.sex==='m'?25:39),bst=V.band==='low'?['b-mid','ниже нормы']:V.band==='ok'?['b-ok','в норме']:V.band==='up'?['b-mid','выше нормы']:['b-no','намного выше нормы'],
+    wst=wr<.5?['b-ok','в норме']:wr<.6?['b-mid','риск повышен']:['b-no','риск высокий'],row=(t,v,u,st,bar,d)=>`<div class="bm"><div class="top"><span class="s15">${t}</span><span class="num v">${v}<small> ${u}</small></span></div>${bar}<div class="row" style="border:0;padding:6px 0 0;gap:8px;align-items:flex-start"><span class="badge ${st[0]}">${st[1]}</span><span class="s13 mute" style="padding-top:3px">${d}</span></div></div>`;
+  return row('Жир, оценка',n1(B.bf.toFixed(1)),'%',bst,zbar(B.bf,[[V.lo,B_],[V.hi,G_],[ob,Y_],[60,R_]],0,40),`норма для возраста ${V.lo}–${n1(V.hi-.1)}%`)+
+    row('Талия / рост',n1(wr.toFixed(2)),'',wst,zbar(wr,[[.5,G_],[.6,Y_],[1,R_]],.35,.75),wr<.5?'граница 0,5':`талия больше половины роста на ${n1((B.wa.waist-B.h/2).toFixed(1))} см`)+
+    `<div class="bm"><div class="top"><span class="s15">Телосложение</span><b class="s15">${V.type[0]}</b></div><p class="s13 mute" style="margin-top:4px">${V.type[1][0].toUpperCase()+V.type[1].slice(1)}.</p></div>
+    <p class="s13 mute" style="margin:12px 0 6px">На модели — толщина подкожного жира:</p><div class="fatlg">${[['#cca88f','до 1 см'],['#fadb6b','1,5'],['#ff9e29','3'],['#ed5c1a','4,5+'],[wr>=.6?'#d61f1f':'#ff8a1f','зона риска']].filter((x,i)=>i<4||wr>=.5).map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>
+    <p class="s13" style="margin-top:8px;color:var(--gr2)">Толще всего: ${fatZones(V).map(z=>`${z[0]} ≈ ${n1(z[1].toFixed(1))} см`).join(', ')}.</p>
+    <details class="fold2" style="margin-top:10px"><summary class="s13" style="color:var(--gr2)">Как это считается</summary><p class="note" style="margin-top:6px">Процент жира — по росту и талии (RFM), погрешность несколько процентов. Норма — по возрасту и полу. Талия больше половины роста связана с риском для сердца и обмена веществ. Телосложение — сочетание процента жира и индекса мышечной массы, не диагноз. В модели только мышцы и кости, слой жира достроен по оценке.</p><div style="margin-top:4px">${R('woolcott','gallagher','schutz','ashwell')}</div></details>`}
 function bodyMapCard(p){if(!SKIN)return '';const Z=zoneStatus(p),W=MUSCLES.filter(m=>Z[m].s==='work'),G=MUSCLES.filter(m=>Z[m].s==='ok'),fm=ui.b3dm==='fat'&&B3D.st!=='fail';
   return `<div class="card" style="--c:var(--purple)">${head('ruler','Карта тела')}<div class="b3d${B3D.st==='fail'?'':' on'}" id="b3d-slot">${B3D.st==='fail'?bodyMapSvg(Z):B3D.api?'':'<p class="s13 mute b3dw">Загружаю модель…</p>'}</div>
   ${B3D.api?`<p class="s13 b3dl" id="b3d-l"></p><div class="links" style="justify-content:center;margin:8px 0 10px">${link('data-b3d="f"','Спереди')}${link('data-b3d="b"','Сзади')}</div>`:''}
