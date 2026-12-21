@@ -468,6 +468,9 @@ nav .i3.ln .f{fill-opacity:.14}
 .cxt.yx[aria-pressed="true"]{border-color:color-mix(in srgb,var(--teal) 70%,transparent);background:color-mix(in srgb,var(--teal) 14%,transparent);color:var(--ink);font-weight:600}.cxt[aria-pressed="true"]{border-color:color-mix(in srgb,var(--green) 70%,transparent);background:color-mix(in srgb,var(--green) 14%,transparent);color:var(--ink);font-weight:600}
 .cxt:active{transform:scale(.97)}
 .cxi{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05)}.cxi b{display:block;font-size:15px}.cxi small{display:block;margin-top:2px;font-size:13px;color:var(--gr2)}
+
+.hello{margin:2px 4px 10px;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.seg2 button{min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:var(--gr2);font:inherit;font-size:15px;cursor:pointer}.seg2 button[aria-pressed="true"]{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--ink);font-weight:600}
 </style>
 <div id="timer" role="timer" aria-live="polite"><b class="num" id="tm">0:00</b><span class="lbl" id="tl">Отдых</span><button type="button" id="t15">+15 с</button><button type="button" id="tskip">Готово</button></div>
 <div id="sheet" aria-hidden="true"><div class="bd" data-close="1"></div><div class="pn" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="grab"></div><div id="sh"></div></div></div>
@@ -840,7 +843,18 @@ function benchCard(p,full=true){
     <p class="note">По весу от ${fmt(B.w.d)}${B.wa?` и талии от ${fmt(B.wa.d)}`:''}. Точнее процент жира покажет DXA-сканирование.</p>
   </div>`;
 }
-function sheetProfile(){const pr=P().profile||{};return `<h2 id="sh-t">Профиль</h2><p class="s15 mute" style="margin:4px 0 10px">Нужен для сравнения с нормами по возрасту и полу.</p><form id="f-pr" style="--c:var(--teal)"><div class="g3"><div><label for="pr-h">Рост, см</label><input id="pr-h" class="num" inputmode="decimal" value="${pr.height??''}"></div><div><label for="pr-b">Дата рождения</label><input id="pr-b" type="date" value="${pr.birth??''}"></div><div><label for="pr-s">Пол</label><select id="pr-s"><option value="m" ${pr.sex!=='f'?'selected':''}>Мужской</option><option value="f" ${pr.sex==='f'?'selected':''}>Женский</option></select></div></div><button class="btn">Сохранить</button></form>`}
+/* знакомство: имя, пол, возраст, рост, вес — при первом запуске, пока профиль пустой */
+const NONAME=['','Я','Жена'];
+const needIntro=p=>!p.intro&&!readOnly()&&(NONAME.includes((p.name||'').trim())||!(p.profile||{}).birth||!(p.profile||{}).height);
+function sheetIntro(){const p=P(),pr=p.profile||{},w=lastWeight(p)?.weight,nm=NONAME.includes((p.name||'').trim())?'':p.name;
+  return `<h2 id="sh-t">Давайте знакомиться</h2><p class="s15 mute" style="margin:4px 0 12px">От этого зависят калории, нормы и подсказки. Данные видите только вы.</p>
+  <form id="f-in" style="--c:var(--teal)"><label for="in-n">Как к вам обращаться</label><input id="in-n" autocomplete="given-name" value="${esc(nm||'')}" placeholder="Имя">
+  <label style="margin-top:12px">Пол</label><div class="seg2" role="group" aria-label="Пол"><button type="button" data-insex="f" aria-pressed="${pr.sex==='f'}">Женский</button><button type="button" data-insex="m" aria-pressed="${pr.sex!=='f'}">Мужской</button></div><input type="hidden" id="in-s" value="${pr.sex==='f'?'f':'m'}">
+  <div class="g3" style="margin-top:12px"><div><label for="in-b">Дата рождения</label><input id="in-b" type="date" value="${pr.birth??''}"></div><div><label for="in-h">Рост, см</label><input id="in-h" class="num" inputmode="decimal" value="${pr.height??''}"></div><div><label for="in-w">Вес, кг</label><input id="in-w" class="num" inputmode="decimal" value="${w??''}"></div></div>
+  <button class="btn" style="margin-top:14px">Дальше</button><button type="button" class="lnk" data-close="1" style="display:block;margin:10px auto 0">Позже</button></form>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-insex]');if(!b)return;document.getElementById('in-s').value=b.dataset.insex;document.querySelectorAll('[data-insex]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const hello=p=>{const n=(p.name||'').trim();if(NONAME.includes(n))return '';const h=new Date().getHours();return `<p class="hello">${h>=5&&h<12?'Доброе утро':h<18?'Добрый день':h<23?'Добрый вечер':'Доброй ночи'}, ${esc(n)}</p>`};
+function sheetProfile(){const pr=P().profile||{};return `<h2 id="sh-t">Профиль</h2><p class="s15 mute" style="margin:4px 0 10px">Нужен для сравнения с нормами по возрасту и полу.</p><form id="f-pr" style="--c:var(--teal)"><label for="pr-n">Имя</label><input id="pr-n" value="${esc(NONAME.includes((P().name||'').trim())?'':P().name)}" placeholder="Как к вам обращаться"><div class="g3" style="margin-top:10px"><div><label for="pr-h">Рост, см</label><input id="pr-h" class="num" inputmode="decimal" value="${pr.height??''}"></div><div><label for="pr-b">Дата рождения</label><input id="pr-b" type="date" value="${pr.birth??''}"></div><div><label for="pr-s">Пол</label><select id="pr-s"><option value="m" ${pr.sex!=='f'?'selected':''}>Мужской</option><option value="f" ${pr.sex==='f'?'selected':''}>Женский</option></select></div></div><button class="btn">Сохранить</button></form>`}
 
 /* ============ прогресс и гипотезы ============ */
 const PM=t=>'https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(t);
@@ -983,7 +997,7 @@ async function boot(start){
     const L=loc&&loc[myRole];if(L&&typeof L==='object'&&L._ts&&L._ts>((j[myRole]||{})._ts||0)){db[myRole]=fill(L,myRole);newer=true}
     migrate();ui.who=myRole;setSync('ok');try{localStorage.setItem(K,JSON.stringify(db))}catch(e){}if(newer)pushSoon()}
   catch(e){window.__e=e.stack;const inf=e.info||{};
-    if(inf.error==='not_allowed')$('#main').innerHTML=`<div class="wrap"><h1 class="title">Почти готово</h1><div class="card" style="--c:var(--blue)">${head('people','Ваш Telegram ID')}<div class="big num">${esc(inf.tg_id)}</div><p class="s15" style="margin-top:8px;color:var(--gr2)">Добавьте этот номер в секрет ALLOWED в Supabase — по инструкции, шаг 5. Потом закройте и откройте приложение.</p><button class="btn sec2" id="copyid">Скопировать ID</button></div></div>`;
+    if(inf.error==='not_allowed')$('#main').innerHTML=`<div class="wrap"><h1 class="title">Почти готово</h1><div class="card" style="--c:var(--blue)">${head('people','Ваш Telegram ID')}<div class="big num">${esc(inf.tg_id)}</div><p class="s15" style="margin-top:8px;color:var(--gr2)">Отправьте этот номер тому, кто вас пригласил. Когда он добавит вас, закройте и снова откройте приложение.</p><button class="btn sec2" id="copyid">Скопировать ID</button></div></div>`;
     else $('#main').innerHTML=`<div class="wrap"><h1 class="title">Нет связи с базой</h1><p class="lead">${esc(inf.error||e.message)}. Покажу то, что сохранено на этом устройстве.</p><button class="btn" id="offline">Открыть офлайн</button></div>`;
     document.getElementById('copyid')?.addEventListener('click',()=>navigator.clipboard?.writeText(String(inf.tg_id)).then(()=>toast('Скопировано')));
     document.getElementById('offline')?.addEventListener('click',()=>start());
@@ -1778,7 +1792,7 @@ function vSum(){
   const st=streak(p),a=p.ach||{},earned=ACH.filter(x=>a[x[0]]).sort((x,y)=>a[y[0]].localeCompare(a[x[0]])),PD=isT?pending(p):{};
   const task=(ok,emo,t,sub,attr,dot)=>`<button class="task${ok?' ok':''}" ${attr}><span class="tk">${ok?'✓':''}</span><span class="te">${I3(EK[emo],30)||emo}</span><span class="tt"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span><span class="chev">${dot&&!ok?DOT:'›'}</span></button>`;
   const d=new Date(sd+'T12:00:00'),M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-  return `<div class="wrap">
+  return `<div class="wrap">${hello(p)}
   <div class="card cal">${days.map((x,i)=>{const pc=x<=td?dayPct(p,x):0,fut=x>td,w=p.workouts.some(z=>z.d===x&&z.type!=='Йога'),yo=p.workouts.some(z=>z.d===x&&z.type==='Йога'),m=p.body.some(b=>b.d===x&&b.weight);return `<button class="cd${x===sd?' sel':''}${x===td?' td':''}" ${fut?'disabled':''} data-sday="${x}" aria-label="${DOW[i]} ${+x.slice(8)}"><small>${DOW[i]}</small><span class="cr" style="--p:${pc*100}"><u class="rg"></u><b class="num">${+x.slice(8)}</b></span><i>${w?I3('kb',15)||'💪':yo?I3('yoga',15)||'🧘':m?I3('scale',14)||'⚖️':minState(p,x).n>=3?'<u class="okd"></u>':''}</i></button>`}).join('')}</div>
   ${minCard(p,sd,isT)}
   <div class="card tasks" style="padding:4px 0">
@@ -1881,7 +1895,7 @@ function sheetSettings(){const p=P(),G=goalOf(p),td=trainDays(p),T=targets(p);
    <button class="setr" data-sheet="usage"><span>${IE('📊',26)}</span><b>Что вы открываете</b><small>чтобы убрать лишнее</small></button>
   </div>
   <details style="margin-top:12px"><summary class="s15 mute">Данные</summary><div class="body"><button class="btn sec2" id="copy">Скопировать все данные</button><button class="btn sec2" id="reset" style="--c:var(--red)">Вернуть исходные данные</button></div></details>
-  <p class="note num" id="build" style="text-align:center">Версия от 21.12, 12:14</p>`}
+  <p class="note num" id="build" style="text-align:center">Версия от 21.12, 12:29</p>`}
 /* Легенда дизайн-системы: собрана из тех же классов, что и приложение, поэтому не расходится с ним */
 function sheetLegend(){const row=(a,t,d)=>`<div class="lgr"><div>${a}</div><div><b>${t}</b><small>${d}</small></div></div>`,sw=c=>`<i class="lgsw" style="--c:${c}"></i>`,bd=(c,t)=>`<span class="badge ${c}">${t}</span>`;
   return `<h2 id="sh-t">Обозначения</h2><p class="s15" style="margin:4px 0 0;color:var(--t2)">Один и тот же знак значит одно и то же на всех экранах.</p>
@@ -3505,6 +3519,13 @@ const CHK=[
  {id:'hiv',t:'ВИЧ',s:'один раз, дальше по ситуации',en:'HIV test',m:0,rx:/(^|[^а-я])вич([^а-я]|$)|hiv/,why:'Тест хотя бы раз рекомендован всем в 15–65 лет.',src:'uspstf'},
  {id:'hcv',t:'Гепатит C',s:'один раз',en:'Hepatitis C antibody (anti-HCV)',m:0,rx:/гепатит\s*[cс]|hcv/,why:'Однократный тест рекомендован всем взрослым: инфекция годами идёт без симптомов и лечится.',src:'uspstf'}
 ];
+/* пункты только для женщин, по возрасту (USPSTF 2018 — шейка матки, USPSTF 2024 — грудь) */
+const CHKF=[
+ {id:'cerv',sex:'f',age:[21,65],t:'Скрининг шейки матки',s:'до 30 лет — цитология раз в 3 года; с 30 — ВПЧ-тест раз в 5 лет',en:'Cervical cancer screening: cytology (21–29) or primary HPV test (30–65)',m:36,m30:60,rx:/цитолог|(^|[^а-я])пап|впч|hpv|pap|шейк/,why:'Рак шейки матки годами развивается без симптомов, а скрининг находит изменения до рака. С 30 лет ВПЧ-тест надёжнее, поэтому его можно сдавать реже.',src:'uspstfCerv'},
+ {id:'mammo',sex:'f',age:[40,74],t:'Маммография',s:'раз в 2 года',en:'Screening mammography, biennial',m:24,rx:/маммограф|mammogra/,why:'Раз в два года с 40 до 74 лет: так рак груди находят на ранней стадии, когда он лучше лечится.',src:'uspstfBreast'}];
+const chkList=p=>{const pr=p.profile||{},a=ageOf(pr.birth);return [...CHK,...CHKF.filter(it=>it.sex===pr.sex&&(a==null||(a>=it.age[0]&&a<=it.age[1]))).map(it=>it.m30&&a!=null&&a>=30?{...it,m:it.m30,s:'ВПЧ-тест раз в 5 лет или цитология раз в 3 года'}:it)]};
+SRC.uspstfCerv=['US Preventive Services Task Force','Screening for Cervical Cancer: Recommendation Statement','JAMA, 2018','USPSTF','https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/cervical-cancer-screening'];
+SRC.uspstfBreast=['US Preventive Services Task Force','Screening for Breast Cancer: Recommendation Statement','JAMA, 2024','USPSTF','https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/breast-cancer-screening'];
 const addMon=(d,m)=>{const x=new Date(d+'T12:00:00');x.setMonth(x.getMonth()+m);return x.toISOString().slice(0,10)};
 function chkLast(p,it){let d=(p.checkup||{})[it.id]||null;
   if(it.bp){const b=(p.body||[]).filter(r=>r.sys!=null).map(r=>r.d).sort().pop();if(b&&(!d||b>d))d=b}
@@ -3515,21 +3536,21 @@ function chkState(p,it){const sk=(p.chkSkip||{})[it.id],last=chkLast(p,it);
   if(!last)return {last:null,due:true,next:'2000-01-01'};
   if(!it.m)return {last,due:false,next:null};
   const next=addMon(last,it.m);return {last,due:next<=today(),next}}
-const chkDue=p=>CHK.filter(it=>chkState(p,it).due);
-function chkNextDate(p){let n=null;CHK.forEach(it=>{const s=chkState(p,it);if(s.next&&(!n||s.next<n))n=s.next});return n}
+const chkDue=p=>chkList(p).filter(it=>chkState(p,it).due);
+function chkNextDate(p){let n=null;chkList(p).forEach(it=>{const s=chkState(p,it);if(s.next&&(!n||s.next<n))n=s.next});return n}
 const GESY_NOTE='По GESY: направление выписывает личный врач, визит к нему бесплатный. Доплата 1 € за анализ и не больше 10 € за одно направление, годовой потолок доплат 150 €. Что включить, решает врач: у него есть лимит направлений, и часть списка он может счесть необоснованной. Остальное можно сдать платно в любой лаборатории. Сверено по публикациям о GESY на декабрь 2026, актуальные правила — на gesy.org.cy.';
 function chkCard(p){const due=chkDue(p);
   return fold('chk','var(--pink)','drop','Чекап',due.length?`пора: ${due.length}`:'в срок',
-   `${CHK.map(it=>{const s=chkState(p,it);return `<button class="chkr" data-chk="${it.id}"><span class="grow"><b>${it.t}</b><small>${s.last?`последний раз: ${fmtY(s.last)}`:'нет данных'} · ${it.s}</small></span><span class="badge ${s.due?'b-mid':'b-ok'}">${s.due?(s.last?'пора':'не отмечено'):s.skip?'отложено':it.m?'в срок':'сделано'}</span></button>`}).join('')}
+   `${chkList(p).map(it=>{const s=chkState(p,it);return `<button class="chkr" data-chk="${it.id}"><span class="grow"><b>${it.t}</b><small>${s.last?`последний раз: ${fmtY(s.last)}`:'нет данных'} · ${it.s}</small></span><span class="badge ${s.due?'b-mid':'b-ok'}">${s.due?(s.last?'пора':'не отмечено'):s.skip?'отложено':it.m?'в срок':'сделано'}</span></button>`}).join('')}
    <p class="note">Список собран по рекомендациям для взрослых без жалоб. Анализы из ваших результатов учитываются сами.</p>
    <button class="btn sec2" data-sheet="chkdoc">Текст для личного врача</button>`,due.length>0)}
-function sheetChk(id){const p=P(),it=CHK.find(x=>x.id===id);if(!it)return '';const s=chkState(p,it);ui.chk=id;
+function sheetChk(id){const p=P(),it=chkList(p).find(x=>x.id===id);if(!it)return '';const s=chkState(p,it);ui.chk=id;
   return `<h2 id="sh-t">${it.t}</h2><p class="s15" style="margin:6px 0 4px;color:var(--gr2)">${it.why} ${it.src?R(it.src):''}</p>
   <p class="s13 mute" style="margin-top:8px">${s.last?`Последний раз: ${fmtY(s.last)}.`:'В дневнике данных нет.'} ${it.m?`Повтор раз в ${it.m} мес.${s.next&&s.last?` Следующий срок: ${fmtY(s.next)}.`:''}`:'Повторять не нужно, если врач не скажет иначе.'}</p>
   <form id="f-chk" style="--c:var(--pink);margin-top:12px"><label for="chk-d">Когда сдали</label><input id="chk-d" type="date" value="${today()}" max="${today()}"><button class="btn">Отметить сданным</button></form>
   <button class="lnk" data-chkskip="${it.id}" style="margin-top:6px">Не актуально в этом году</button>
   <p class="note">${GESY_NOTE}</p>`}
-function chkDocText(p){const due=chkDue(p),pr=p.profile||{},w=lastWeight(p),list=(due.length?due:CHK).filter(it=>!it.bp);
+function chkDocText(p){const due=chkDue(p),pr=p.profile||{},w=lastWeight(p),list=(due.length?due:chkList(p)).filter(it=>!it.bp);
   const who=[pr.sex==='f'?'Female':'Male',pr.birth?`${ageOf(pr.birth)} y.o.`:'',pr.height?`${pr.height} cm`:'',w?`${w.weight} kg`:''].filter(Boolean).join(', ');
   return `Hello doctor,\n\nI would like a routine preventive check-up. No current complaints. ${who}. Strength training ${trainDays(p).length} times a week, high-protein diet.\n\nCould you please consider a referral for:\n${list.map(it=>'- '+it.en).join('\n')}\n\nI am also happy to have my blood pressure checked at the visit.\n\nThank you.`}
 function sheetChkDoc(){const p=P();ui.chkText=chkDocText(p);
@@ -3596,7 +3617,7 @@ function v31Report(p,ln){const T=targets(p),S=streakInfo(p);let md=0;for(let i=0
   ln('## Ритм');ln(`Минимум дня (самочувствие, белок, движение): ${md} из 28 дн. Серия: ${S.n} дн., прощённых одиночных пропусков в ней: ${S.miss}.`);
   if(p.focus)ln(`Фокус недели с ${p.focus.d}: ${p.focus.t}.`);
   const lz=p.meals.filter(m=>m.d>=ago(27)&&DLV.some(x=>x.n===m.text)).length;if(lz)ln(`Ужинов из доставки за 28 дн.: ${lz}.`);ln('');
-  ln('## Чекап');CHK.forEach(it=>{const s=chkState(p,it);ln(`- ${it.t}: ${s.last?'последний раз '+s.last:'нет данных'}${s.due?' — пора':s.skip?' — отложено':''}`)});ln('');
+  ln('## Чекап');chkList(p).forEach(it=>{const s=chkState(p,it);ln(`- ${it.t}: ${s.last?'последний раз '+s.last:'нет данных'}${s.due?' — пора':s.skip?' — отложено':''}`)});ln('');
   const U=useRows(p);if(U.span>=7){ln(`## Чем пользуюсь (дней из последних ${Math.min(28,U.span)})`);U.rows.forEach(([k,t,c])=>ln(`- ${t}: ${c}`));ln('Предложи, что убрать из приложения, если раздел почти не открывается.');ln('')}}
 
 /* ---------- задачи на главной ---------- */
@@ -3744,6 +3765,7 @@ function openSheet(kind,arg){
   else if(kind==='goal'){ui.goalPick=P().goal;h=sheetGoal()}
   else if(kind==='weekly')h=sheetWeekly();
   else if(kind==='profile')h=sheetProfile();
+  else if(kind==='intro')h=sheetIntro();
   else if(kind==='review')h=sheetReview(arg)+wrevBlock(P());
   else if(kind==='progress')h=sheetProgress();
   else if(kind==='food')h=sheetFood(arg||'Перекус');
@@ -3894,14 +3916,17 @@ document.addEventListener('submit',e=>{
   if(f==='f-c'){const m=num(v('c-min'));if(!m){toast('Укажите минуты');return}const ty=v('c-t');p.workouts.push({d:v('c-d')||today(),type:ty,title:{'Зона 2':'Спокойное кардио','Интенсив':'Интервалы','Прогулка':'Прогулка'}[ty],dur:m,hr:num(v('c-hr')),ex:[]});ui.cdate=null;const z=cardioZone(p),hr=num(v('c-hr'));go();closeSheet();award(ty==='Зона 2'&&z&&hr?(hr>z[1]?'Пульс выше спокойной зоны: в следующий раз чуть медленнее':hr<z[0]?'Пульс ниже зоны: можно чуть быстрее':'Кардио записано, пульс в спокойной зоне'):'Кардио записано')}
   if(f==='f-m'){if(!v('m-text').trim()&&!v('m-kcal')){toast('Напишите, что ели');return}const e2={d:fday(),meal:ui.fadd?.meal||'Перекус',text:v('m-text').trim(),g:'',kcal:num(v('m-kcal')),p:num(v('m-p')),f:num(v('m-f')),c:num(v('m-c')),fib:num(v('m-fib')),veg:num(v('m-veg'))};e2.score=itemScore(e2);p.meals.push(e2);closeSheet();go();toast('Записано')}
   if(f==='f-l'){const val=num(v('l-val'));if(!v('l-name').trim()||val==null){toast('Нужны показатель и значение');return}const d=v('l-d')||today();p.labs.push({d,g:v('l-g'),name:v('l-name').trim(),val,unit:v('l-unit').trim(),lo:num(v('l-lo')),hi:num(v('l-hi'))});ui.labDate=d;closeSheet();go();toast('Результат сохранён')}
-  if(f==='f-pr'){p.profile={height:num(v('pr-h')),birth:v('pr-b')||null,sex:v('pr-s')};closeSheet();go();toast('Профиль сохранён')}
+  if(f==='f-in'){const nm=v('in-n').trim();if(!nm){toast('Как к вам обращаться?');return}p.name=nm.slice(0,40);p.profile={...(p.profile||{}),sex:v('in-s'),birth:v('in-b')||null,height:num(v('in-h'))};
+    const w=num(v('in-w'));if(w){const i=p.body.findIndex(x=>x.d===today());if(i>=0)p.body[i].weight=w;else p.body.push({d:today(),weight:w})}
+    p.intro=1;GEN=null;{const e=estMaint(p);if(e&&!p.goal)p.maint=e.m}save();render();if(!p.goal){openSheet('goal')}else{closeSheet();toast('Приятно познакомиться, '+p.name)}return}
+  if(f==='f-pr'){if(v('pr-n').trim())p.name=v('pr-n').trim().slice(0,40);p.profile={height:num(v('pr-h')),birth:v('pr-b')||null,sex:v('pr-s')};closeSheet();go();toast('Профиль сохранён')}
   if(f==='f-wk'){const w=num(v('wk-w'));if(w==null){toast('Введите вес');return}const r={d:today(),weight:w,waist:num(v('wk-waist')),shoulders:num(v('wk-sh')),chest:num(v('wk-ch')),arm:num(v('wk-arm')),hips:num(v('wk-hips')),thigh:num(v('wk-thigh')),calf:num(v('wk-calf'))};const i=p.body.findIndex(x=>x.d===r.d);if(i>=0)p.body.splice(i,1);p.body.push(r);const rv=weeklyReview(p,r);save();render();award('Замер сохранён');openSheet('review',rv)}
   if(f==='f-b'){const r={d:v('b-d')||today(),weight:num(v('b-w')),waist:num(v('b-waist')),shoulders:num(v('b-sh')),chest:num(v('b-ch')),arm:num(v('b-arm')),hips:num(v('b-hips')),thigh:num(v('b-thigh')),calf:num(v('b-calf')),sys:num(v('b-sys')),dia:num(v('b-dia')),rhr:num(v('b-rhr'))};if(![...BM,...VM].some(([k])=>r[k]!=null)){toast('Введите хотя бы одно значение');return}p.body.push(r);closeSheet();go();award('Замер записан')}
 });
 
 lastXp=null;setTimeout(()=>{lastXp=xpOf(P())},0);
 window.claude?.hot?.snapshot?.(()=>({...ui,ci:null}));
-const start=d=>{if(d&&d.tab&&TABS.some(t=>t[0]===d.tab))ui={...ui,...d};render();
+const start=d=>{if(d&&d.tab&&TABS.some(t=>t[0]===d.tab))ui={...ui,...d};render();if(needIntro(P()))setTimeout(()=>openSheet('intro'),350);
   try{const k=Object.keys(ICN).find(k=>typeof ICN[k]==='string'&&ICN[k].startsWith('data:image'));if(k){const u=toBlobUrl(ICN[k]);if(u.startsWith('blob:')){const im=new Image();im.onload=()=>{BLOBS.on=true;render()};im.src=u}}}catch(e){}};
 boot(()=>{window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{})});
 }
