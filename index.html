@@ -1895,7 +1895,7 @@ function sheetSettings(){const p=P(),G=goalOf(p),td=trainDays(p),T=targets(p);
    <button class="setr" data-sheet="usage"><span>${IE('📊',26)}</span><b>Что вы открываете</b><small>чтобы убрать лишнее</small></button>
   </div>
   <details style="margin-top:12px"><summary class="s15 mute">Данные</summary><div class="body"><button class="btn sec2" id="copy">Скопировать все данные</button><button class="btn sec2" id="reset" style="--c:var(--red)">Вернуть исходные данные</button></div></details>
-  <p class="note num" id="build" style="text-align:center">Версия от 21.12, 12:29</p>`}
+  <p class="note num" id="build" style="text-align:center">Версия от 21.12, 13:02</p>`}
 /* Легенда дизайн-системы: собрана из тех же классов, что и приложение, поэтому не расходится с ним */
 function sheetLegend(){const row=(a,t,d)=>`<div class="lgr"><div>${a}</div><div><b>${t}</b><small>${d}</small></div></div>`,sw=c=>`<i class="lgsw" style="--c:${c}"></i>`,bd=(c,t)=>`<span class="badge ${c}">${t}</span>`;
   return `<h2 id="sh-t">Обозначения</h2><p class="s15" style="margin:4px 0 0;color:var(--t2)">Один и тот же знак значит одно и то же на всех экранах.</p>
@@ -2147,7 +2147,7 @@ function autoMaint(p){if(p.maintSrc==='user')return;const e=estMaint(p);if(!e)re
   if(p.maintF!==e.m){p.maint+=e.m-p.maintF;p.maintF=e.m;p.reviews.push({d:today(),goal:p.goal,note:`Поддержание обновлено по весу и активности: ${p.maint} ккал`})}}
 
 /* ---------- кардио в плане ---------- */
-const cardioDays=p=>p.cardioDays||WK.filter(d=>!trainDays(p).includes(d)&&!yogaDays(p).includes(d)).slice(0,2);
+const cardioDays=p=>p.cardioDays?p.cardioDays.filter(d=>!trainDays(p).includes(d)&&!yogaDays(p).includes(d)):WK.filter(d=>!trainDays(p).includes(d)&&!yogaDays(p).includes(d)).slice(0,2);
 const CARDIO_T=['Зона 2','Интенсив','Прогулка'];
 
 /* ---------- упражнения: запасные варианты и замены ---------- */
