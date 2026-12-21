@@ -100,6 +100,7 @@ main.ro form,main.ro button:not([data-tab]):not([data-ftab]):not([data-htab]):no
 .sd.up .fbt b{color:var(--green)}.sd.same .fbt b{color:var(--gr2)}.sd.down .fbt b{color:var(--blue)}.sd.na .fbt b{color:var(--gr)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chips .chip{margin:0}.tagx{font-size:12px;color:var(--gr2);background:var(--card2);border-radius:999px;padding:3px 9px}
 .ing{margin:10px 0 0 18px;font-size:15px;line-height:1.6}.steps{margin:10px 0 0 18px;font-size:15px;line-height:1.5;color:var(--gr2)}.steps li{margin-top:4px}
+.fatsc{margin:12px 0 0}.fatsc i{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,#cca88f,#fadb6b 33%,#ff9e29 66%,#ed5c1a)}.fatsc span{display:flex;justify-content:space-between;font-size:12px;color:var(--gr);margin-top:4px}.fatsc em{font-style:normal}
 .fatg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:4px}.fatg>div{background:var(--card2);border-radius:14px;padding:10px 12px}.fatg small{display:block;font-size:12px;color:var(--gr)}.fatg b{display:block;font:600 20px/1.2 var(--fd);margin:2px 0}.fatg b i{font-style:normal;font-size:14px;color:var(--gr);margin-left:2px}
 .wdg{margin-top:16px}.wdg>p{margin:0 0 7px;font:600 14px/1.2 var(--fd);color:var(--ink)}.wdg>p span{color:var(--gr);font-weight:500}.wdg>p em{font-style:normal;font-size:12px;color:var(--green);margin-left:8px;font-weight:600}
 .wdt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
@@ -1795,7 +1796,7 @@ function sheetSettings(){const p=P(),G=goalOf(p),td=trainDays(p),T=targets(p);
    <button class="setr" data-sheet="usage"><span>${IE('📊',26)}</span><b>Что вы открываете</b><small>чтобы убрать лишнее</small></button>
   </div>
   <details style="margin-top:12px"><summary class="s15 mute">Данные</summary><div class="body"><button class="btn sec2" id="copy">Скопировать все данные</button><button class="btn sec2" id="reset" style="--c:var(--red)">Вернуть исходные данные</button></div></details>
-  <p class="note num" id="build" style="text-align:center">Версия от 21.12, 01:02</p>`}
+  <p class="note num" id="build" style="text-align:center">Версия от 21.12, 08:31</p>`}
 /* Легенда дизайн-системы: собрана из тех же классов, что и приложение, поэтому не расходится с ним */
 function sheetLegend(){const row=(a,t,d)=>`<div class="lgr"><div>${a}</div><div><b>${t}</b><small>${d}</small></div></div>`,sw=c=>`<i class="lgsw" style="--c:${c}"></i>`,bd=(c,t)=>`<span class="badge ${c}">${t}</span>`;
   return `<h2 id="sh-t">Обозначения</h2><p class="s15" style="margin:4px 0 0;color:var(--t2)">Один и тот же знак значит одно и то же на всех экранах.</p>
@@ -2577,7 +2578,7 @@ function ik2(a,c,l1,l2,pole){let d=V3.len(V3.sub(c,a));d=Math.min(d,l1+l2-.01);c
 function poseSquat(J,s){const D=Math.PI/180,mir=p=>[-p[0],p[1],p[2]],e=s*s*(3-2*s);
   const l1=V3.len(V3.sub(J.knee,J.hip)),l2=V3.len(V3.sub(J.ankle,J.knee)),sx=Math.abs(J.ankle[0])+10.5,psi=24*D;
   const top=J.ankle[1]+Math.sqrt(Math.pow(l1+l2-.6,2)-Math.pow(sx-Math.abs(J.hip[0]),2)),hc1=[0,top+(J.knee[1]-9-top)*e,J.ankle[2]+1.5-21*e];
-  const lean=(3+37*e)*D,M0=M4.mul(M4.T(hc1),M4.mul(M4.Rx(lean*.7),M4.T([-J.hc[0],-J.hc[1],-J.hc[2]]))),M1=M4.mul(M0,M4.about(M4.Rx(lean*.2),J.ls)),M2=M4.mul(M1,M4.about(M4.Rx(lean*.06),J.tl)),M3=M4.mul(M2,M4.about(M4.Rx(-lean*.62),J.c7));
+  const lean=(3+37*e)*D,M0=M4.mul(M4.T(hc1),M4.mul(M4.Rx(lean*.78),M4.T([-J.hc[0],-J.hc[1],-J.hc[2]]))),M1=M4.mul(M0,M4.about(M4.Rx(lean*.12),J.ls)),M2=M4.mul(M1,M4.about(M4.Rx(lean*.06),J.tl)),M3=M4.mul(M2,M4.about(M4.Rx(-lean*.62),J.c7));
   const bar=M4.pt(M2,[0,J.c7[1]-4.5,J.c7[2]-7.5]),out={bar};
   for(const sd of ['R','L']){const g=sd==='R'?-1:1,S=p=>sd==='R'?p:mir(p),hip=S(J.hip),knee=S(J.knee),ank=S(J.ankle),sho=S(J.sho),elb=S(J.elb),wri=S(J.wri);
     const H=M4.pt(M0,hip),A=[g*sx,J.ankle[1],J.ankle[2]],toeF=[g*Math.sin(psi),0,Math.cos(psi)],K=ik2(H,A,l1,l2,toeF);
@@ -2630,6 +2631,12 @@ function armFK(J,M2,sd,o){const g=sd==='R'?-1:1,S=p=>sd==='R'?p:mirX(p),[a1,a2]=
 function armIK(J,M2,sd,W,pole,proF,u3,f3,curl){const g=sd==='R'?-1:1,S=p=>sd==='R'?p:mirX(p),[a1,a2]=armLen(J),Sh=M4.pt(M2,S(J.sho)),E=ik2(Sh,W,a1,a2,pole);
   const d=V3.nrm(V3.sub(E,Sh)),u2=V3.nrm(V3.sub(W,E)),ax=V3.nrm(V3.cross(V3.sub(W,Sh),pole)),f=V3.cross(d,ax),fF=rotV(V3.cross(u2,ax),u2,g*proF);
   return armOut(J,sd,Sh,E,W,v=>v,d,f,u2,fF,V3.nrm(u3),V3.orth(f3,V3.nrm(u3)),curl)}
+/* рука к рукояти G с прямым запястьем: кисть продолжает предплечье, tilt — небольшое разгибание к тыльной стороне */
+function armGrip(J,M2,sd,G,pole,proF,palm,tilt,u0,curl){let u3=V3.nrm(u0||[0,1,0]),a=null;
+  for(let i=0;i<16;i++){const f3=V3.orth(palm,u3);a=armIK(J,M2,sd,wristFor(G,u3,f3),pole,proF,u3,f3,curl);const uF=V3.nrm(V3.sub(a.W,a.E)),fF=V3.orth(palm,uF),t=tilt||0,un=V3.nrm(V3.sub(V3.mul(uF,Math.cos(t)),V3.mul(fF,Math.sin(t))));u3=V3.nrm(V3.add(u3,V3.mul(V3.sub(un,u3),.6)))}
+  {const f3=V3.orth(palm,u3);a=armIK(J,M2,sd,wristFor(G,u3,f3),pole,proF,u3,f3,curl)}
+  return a}
+const once={};const solveOnce=(k,f)=>k in once?once[k]:(once[k]=f());
 /* запястье, при котором центр рукояти окажется в точке G */
 const wristFor=(G,u3,f3)=>V3.sub(G,V3.add(V3.mul(V3.nrm(u3),GRIP[0]),V3.mul(V3.orth(f3,V3.nrm(u3)),GRIP[1])));
 /* снаряды: гантель берёт ориентацию кисти (рукоять поперёк ладони), гриф всегда вдоль X */
@@ -2638,7 +2645,7 @@ const barAt=p=>M4.T([0,p[1],p[2]]);
 const pack=(M,legs,arms,toe)=>{const o={};for(const sd of ['R','L'])o[sd]=[...M,...legs[sd],...arms[sd].M,toe?toe[sd]:legs[sd][2],arms[sd].fing||arms[sd].M[2]];return o};
 
 /* румынская тяга: s от 0 (стоя) до 1 (внизу). Колени почти не сгибаются, таз уходит назад, гриф скользит по передней поверхности ног */
-function poseRDL(J,s){const e=ease(s),D=RAD,hz=hinge(J,(1+3*e)*D,(-.5+19.5*e)*D,(3+66*e)*D),{H0,K0,A0}=hz,M2=hz.M[2],[a1,a2]=armLen(J);
+function poseRDL(J,s){const e=ease(s),D=RAD,hz=hinge(J,(1+3*e)*D,(-.5+19.5*e)*D,(3+66*e)*D,[.94,.04,.02,-.24]),{H0,K0,A0}=hz,M2=hz.M[2],[a1,a2]=armLen(J);
   let bar=null;const arms={};
   for(const sd of ['R','L']){const g=sd==='R'?-1:1,Sh=M4.pt(M2,sd==='R'?J.sho:mirX(J.sho)),R=a1+a2-.8,gx=g*19.5;let by=Sh[1]-R-6.8,bz=0,Wt;
     for(let i=0;i<8;i++){bz=legFront(by,H0,K0,A0)+3;Wt=[gx,by+6.6,bz+4.2];const dx=Wt[0]-Sh[0],dz=Wt[2]-Sh[2];by=Sh[1]-Math.sqrt(Math.max(1,R*R-dx*dx-dz*dz))-6.6}
@@ -2658,7 +2665,7 @@ function poseLatRaise(J,s){const e=ease(s),D=RAD,hz=hinge(J,2.5*D,1.5*D,8*D,[.7,
   for(const sd of ['R','L'])arms[sd]=armFK(J,hz.M[2],sd,{abd:(14+72*e)*D,hz:(22-4*e)*D,elb:(14+4*e)*D,pro:90*D,proF:40*D,rot:6*e*D});
   const out=pack(hz.M,hz.legs,arms);out.props=[['db',dbOn(arms.R)],['db',dbOn(arms.L)]];return out}
 /* тяга в наклоне: корпус около 60° от вертикали, колени согнуты, снаряд по прямой от висящих рук к поясу */
-function rowPose(J,s,o){const e=ease(s),D=RAD,hz=hinge(J,4*D,17*D,58*D,[.82,.12,.06,-.42]),[a1,a2]=armLen(J),M1=hz.M[1],M2=hz.M[2],arms={},props=[];let bar=null;
+function rowPose(J,s,o){const e=ease(s),D=RAD,hz=hinge(J,4*D,17*D,58*D,[.93,.05,.02,-.42]),[a1,a2]=armLen(J),M1=hz.M[1],M2=hz.M[2],arms={},props=[];let bar=null;
   for(const sd of ['R','L']){const g=sd==='R'?-1:1,S=p=>sd==='R'?p:mirX(p),Sh=M4.pt(M2,S(J.sho)),u3=[0,-1,0],f3=o.db?[-g,0,0]:[0,0,-1];
     const gx=g*o.gx,reach=a1+a2-1.2,W0=[gx+(o.db?g*GRIP[1]:0),0,Sh[2]+(o.db?0:GRIP[1])];W0[1]=Sh[1]-Math.sqrt(Math.max(1,reach*reach-Math.pow(W0[0]-Sh[0],2)-Math.pow(W0[2]-Sh[2],2)));
     const G0g=V3.add(W0,V3.add(V3.mul(u3,GRIP[0]),V3.mul(V3.orth(f3,u3),GRIP[1])));
@@ -2701,26 +2708,27 @@ function benchBody(J,th,B0,lift){const R=M4.Rx(-(Math.PI/2-th)),U=M4.dir(R,[0,1,
   return {M0,U,N,props:[PB([-15,-2,-7],[15,84,0],STN.pad,back),PB([-17,-1,-9],[17,80,-7],STN.frame,back)]}}
 
 /* жим штанги лёжа: s от 0 (руки прямые) до 1 (гриф у нижней части груди) */
-function poseBench(J,s){const e=ease(s),D=RAD,M0=rootM(M4.Rx(-Math.PI/2),[0,130,-12.4],[0,45.7,-45]),M=spineM(J,M0,0,0,0),M2=M[2],[a1,a2]=armLen(J);
+const benchFA=(J,P)=>{const E=M4.pt(P.R[7],J.elb),W=M4.pt(P.R[8],J.wri);return Math.abs(V3.dot(V3.nrm(V3.sub(W,E)),[1,0,0]))*90+Math.abs(V3.dot(V3.nrm(V3.sub(W,E)),[0,0,1]))*90};
+function poseBench(J,s,gxOv){const e=ease(s),D=RAD,M0=rootM(M4.Rx(-Math.PI/2),[0,130,-12.4],[0,45.7,-45]),M=spineM(J,M0,0,0,0),M2=M[2],[a1,a2]=armLen(J);
   const legs=legsBoth((sd,g)=>legIK(J,M0,sd,[g*24,J.ankle[1],40],[g*.35,1,.5]));
-  const u3=[0,.85,-.5],f3=[0,.5,.85],gx=30,Sh=M4.pt(M2,J.sho),R=a1+a2-1.5,dx=gx-Math.abs(Sh[0]);
+  const u3=[0,1,0],f3=[0,0,1],gw=gxOv||solveOnce('benchgx',()=>{let b=30,bv=1e9;for(let x=26;x<=42;x+=.5){const fa=benchFA(J,poseBench(J,1,x));if(fa<bv){bv=fa;b=x}}return b}),Sh=M4.pt(M2,J.sho),R=a1+a2-1.5,dx=gw-Math.abs(Sh[0]);
   const Wt=[0,Sh[1]+Math.sqrt(R*R-dx*dx),Sh[2]+1],Gt=V3.add(Wt,V3.add(V3.mul(V3.nrm(u3),GRIP[0]),V3.mul(V3.orth(f3,V3.nrm(u3)),GRIP[1]))),ch=M4.pt(M2,[0,114,12.2]),Gb=[0,ch[1]+2.1,ch[2]];
   const zf=1-Math.pow(1-e,1.6),bar=[0,Gt[1]+(Gb[1]-Gt[1])*e,Gt[2]+(Gb[2]-Gt[2])*zf];
-  const arms=armsBoth((sd,g)=>armIK(J,M2,sd,wristFor([g*gx,bar[1],bar[2]],u3,f3),[g*.75,-.55,.45],110*D,u3,f3));
+  const arms=armsBoth((sd,g)=>armGrip(J,M2,sd,[g*gw,bar[1],bar[2]],[g*.62,-.6,.55],110*D,[0,.15,1],12*D,[0,1,0]));
   const out=pack(M,legs,arms);out.props=[PB([-14,39,-82],[14,45,24],STN.pad),PB([-8,0,-72],[8,39,-66],STN.metal),PB([-8,0,10],[8,39,16],STN.metal),['bar',barAt(bar)]];return out}
 /* жим гантелей на наклонной скамье 35°: гантели от верха груди вверх, предплечья вертикально */
 function poseInclineDb(J,s){const e=ease(s),D=RAD,B=benchBody(J,35*D,[0,48,0]),M=spineM(J,B.M0,0,0,-4*D),M2=M[2],[a1,a2]=armLen(J);
   const legs=legsBoth((sd,g)=>legIK(J,B.M0,sd,[g*23,J.ankle[1],50],[g*.3,1,.6]));
-  const u3=[0,1,0],f3=[0,0,1],arms=armsBoth((sd,g)=>{const S=p=>sd==='R'?p:mirX(p),Sh=M4.pt(M2,S(J.sho)),R=a1+a2-2.2,dx=16-Math.abs(Sh[0]);
-    const Gt=[g*16,Sh[1]+Math.sqrt(R*R-dx*dx)+GRIP[0],Sh[2]+GRIP[1]],c=M4.pt(M2,S([-21,126,9])),Gb=[g*29,c[1]+5,c[2]+1],G=V3.add(V3.mul(Gt,e),V3.mul(Gb,1-e));
-    return armIK(J,M2,sd,wristFor(G,u3,f3),[g*.85,-.55,.15],110*D,u3,f3)});
+  const u3=[0,1,0],f3=[0,0,1],arms=armsBoth((sd,g)=>{const S=p=>sd==='R'?p:mirX(p),Sh=M4.pt(M2,S(J.sho)),R=a1+a2-2.2,dx=19-Math.abs(Sh[0]);
+    const Gt=[g*19,Sh[1]+Math.sqrt(R*R-dx*dx)+GRIP[0],Sh[2]+GRIP[1]],c=M4.pt(M2,S([-21,126,9])),[bx,by,pz]=solveOnce('incbx',()=>{let b=[29,5,.15],bv=1e9;for(let x=24;x<=46;x+=1)for(let y=-2;y<=10;y+=2)for(const z of [-.3,0,.15,.4,.7]){const a=armGrip(J,M2,'R',[-x,c[1]+y,c[2]+1],[-.85,-.55,z],110*D,[0,0,1],0);const v=1-Math.abs(V3.nrm(V3.sub(a.W,a.E))[1]);if(v<bv){bv=v;b=[x,y,z]}}return b}),Gb=[g*bx,c[1]+by,c[2]+1],G=V3.add(V3.mul(Gt,e),V3.mul(Gb,1-e));
+    return armGrip(J,M2,sd,G,[g*.85,-.55,pz],110*D,[0,0,1],0)});
   const out=pack(M,legs,arms);out.props=[...B.props,PB([-17,34,0],[17,41.4,33],STN.pad),PB([-6,0,4],[6,34,28],STN.metal),['db',dbOn(arms.R)],['db',dbOn(arms.L)]];return out}
 /* жим гантелей сидя, спинка почти вертикальна: от уровня ушей до почти прямых рук */
 function poseSeatedDb(J,s){const e=ease(s),D=RAD,B=benchBody(J,82*D,[0,46,0]),M=spineM(J,B.M0,0,0,0),M2=M[2],[a1,a2]=armLen(J);
   const legs=legsBoth((sd,g)=>legIK(J,B.M0,sd,[g*25,J.ankle[1],47],[g*.3,1,.5]));
   const u3=[0,1,0],f3=[0,0,1],arms=armsBoth((sd,g)=>{const S=p=>sd==='R'?p:mirX(p),Sh=M4.pt(M2,S(J.sho)),R=a1+a2-2.4,dx=Math.abs(15)-Math.abs(Sh[0]),dz=4;
     const Gt=[g*15,Sh[1]+Math.sqrt(R*R-dx*dx-dz*dz)+GRIP[0],Sh[2]+dz+GRIP[1]],Gb=[g*29,Sh[1]+7,Sh[2]+5+GRIP[1]],G=V3.add(V3.mul(Gb,e),V3.mul(Gt,1-e));
-    return armIK(J,M2,sd,wristFor(G,u3,f3),[g,-.35,.3],110*D,u3,f3)});
+    return armGrip(J,M2,sd,G,[g,-.35,.3],110*D,[0,0,1],0)});
   const out=pack(M,legs,arms);out.props=[...B.props,PB([-17,35,0],[17,42.4,34],STN.pad),PB([-6,0,4],[6,35,28],STN.metal),['db',dbOn(arms.R)],['db',dbOn(arms.L)]];return out}
 /* болгарские выпады: правая нога впереди, левая стопа подъёмом на скамье позади; s=1 — внизу */
 function poseBulgarian(J,s){const e=ease(s),D=RAD,hc=[0,74-27*e,-4-2*e],lean=(10+10*e)*D,M0=rootM(M4.Rx(lean*.75),J.hc,hc),M=spineM(J,M0,lean*.15,lean*.1,-lean*.6);
@@ -2754,7 +2762,7 @@ function posePullup(J,s){const e=ease(s),D=RAD,[a1,a2]=armLen(J),u3=[0,1,0],f3=[
   const hang=W(-1)[1]-Math.sqrt(R*R-dx*dx-Math.pow(BAR_Z-9-sh0[2],2))-sh0[1],chin=M4.pt(Rot,[0,151,8]),top=BAR_Y+3-chin[1],ty=hang+(top-hang)*e,tz=BAR_Z-9-sh0[2]+(-2)*e;
   const M0=M4.mul(M4.T([0,ty,tz]),Rot),M=spineM(J,M0,-3*e*D,-7*e*D,-12*e*D);
   const legs=legsBoth((sd,g)=>legRot(J,M0,sd,(14+6*e)*D,(48+10*e)*D,25*D));
-  const arms=armsBoth((sd,g)=>armIK(J,M[2],sd,W(g),[g,-.55,-.35],110*D,u3,f3));
+  const arms=armsBoth((sd,g)=>armGrip(J,M[2],sd,[g*gx,BAR_Y,BAR_Z],[g,-.55,-.35],110*D,[0,0,1],8*D));
   const out=pack(M,legs,arms);out.props=[PC(-70,70,1.6,STN.metal,M4.T([0,BAR_Y,BAR_Z])),PB([-74,BAR_Y-3,BAR_Z-3],[-68,BAR_Y+30,BAR_Z+3],STN.frame),PB([68,BAR_Y-3,BAR_Z-3],[74,BAR_Y+30,BAR_Z+3],STN.frame)];return out}
 /* тяга верхнего блока к груди: сидя, бёдра под валиками, корпус отклонён на 12–16° */
 function posePulldown(J,s){const e=ease(s),D=RAD,M0=rootM(M4.Rx(-(12+4*e)*D),[0,J.hip[1],J.hip[2]],[0,55,0]),M=spineM(J,M0,0,-4*e*D,6*D),M2=M[2],[a1,a2]=armLen(J);
@@ -2762,7 +2770,7 @@ function posePulldown(J,s){const e=ease(s),D=RAD,M0=rootM(M4.Rx(-(12+4*e)*D),[0,
   const u3=[0,1,.12],f3=[0,-.12,1],gx=36,Sh=M4.pt(M2,J.sho),R=a1+a2-1.5,dx=gx-Math.abs(Sh[0]),dz=12;
   const Gt=V3.add([0,Sh[1]+Math.sqrt(R*R-dx*dx-dz*dz),Sh[2]+dz],V3.add(V3.mul(V3.nrm(u3),GRIP[0]),V3.mul(V3.orth(f3,V3.nrm(u3)),GRIP[1]))),c=M4.pt(M2,[0,131,12.3]),Gb=[0,c[1]+1,c[2]+3];
   const bar=V3.add(V3.mul(Gt,1-e),V3.mul(Gb,e)),PUL=[0,240,22];
-  const arms=armsBoth((sd,g)=>armIK(J,M2,sd,wristFor([g*gx,bar[1],bar[2]],u3,f3),[g,-.45,-.45],110*D,u3,f3));
+  const arms=armsBoth((sd,g)=>armGrip(J,M2,sd,[g*gx,bar[1],bar[2]],[g*.8,-1,-.12],110*D,[0,0,1],8*D));
   const kp=M4.pt(legs.R[0],[-7.3,52,7]);
   const out=pack(M,legs,arms);out.props=[PB([-18,34.5,-14],[18,42,28],STN.pad),PB([-6,0,-8],[6,34.5,22],STN.metal),PC(-24,24,4.8,STN.pad,M4.T([0,kp[1]+5,kp[2]-2])),segP([0,kp[1]+5,kp[2]-2],[0,0,kp[2]+6],2,STN.frame),
     PC(-60,60,1.4,STN.metal,M4.T(bar)),segP([-60,bar[1],bar[2]],[-68,bar[1]-9,bar[2]],1.4,STN.metal),segP([60,bar[1],bar[2]],[68,bar[1]-9,bar[2]],1.4,STN.metal),
@@ -2799,8 +2807,50 @@ function poseKneeRaise(J,s){const e=ease(s),D=RAD,tilt=14*e*D,H=[0,98,0],M0=M4.m
 /* скручивания на полу: поясница прижата, поднимаются только лопатки, кисти у висков */
 function poseCrunch(J,s){const e=ease(s),D=RAD,M0=rootM(M4.Rx(-Math.PI/2),[0,130,-12.4],[0,1.6,-36]),M=spineM(J,M0,6*e*D,30*e*D,6*e*D+4*D);
   const legs=legsBoth((sd,g)=>legIK(J,M0,sd,[g*13,J.ankle[1]+.9,45],[g*.15,1,.25],M4.T(V3.sub([g*13,J.ankle[1]+.9,45],sd==='R'?J.ankle:mirX(J.ankle)))));
-  const M3=M[3],arms=armsBoth((sd,g)=>{const u3=V3.nrm(M4.dir(M3,[0,1,.15])),f3=M4.dir(M3,[-g,0,0]),W=M4.pt(M3,[g*10.6,149,-1.5]);return armIK(J,M[2],sd,W,V3.add(V3.mul(M4.dir(M3,[g,0,0]),1),M4.dir(M3,[0,-.4,.3])),80*D,u3,f3,25*D)});
+  const M3=M[3],arms=armsBoth((sd,g)=>armGrip(J,M[2],sd,M4.pt(M3,[g*10.4,156,3]),V3.add(M4.dir(M3,[g,0,0]),M4.dir(M3,[0,-.3,.2])),80*D,M4.dir(M3,[-g,0,0]),0,M4.dir(M3,[0,1,0]),15*D));
   const out=pack(M,legs,arms);out.props=[PB([-32,0,-100],[32,1.5,28],STN.frame)];return out}
+/* ---------- тренажёры и блоки вне программы ---------- */
+/* жим ногами 45°: спинка 38° к полу, платформа ходит по рельсам под 45°; стопы плоско на платформе */
+const LP={d:[0,Math.SQRT1_2,Math.SQRT1_2],n:[0,Math.SQRT1_2,-Math.SQRT1_2]};
+function legPressBase(J){const B=benchBody(J,34*RAD,[0,42,0]),M=spineM(J,B.M0,0,0,-6*RAD),hc=M4.pt(B.M0,[0,J.hip[1],J.hip[2]]);return {B,M,hc}}
+const lpFoot=(A,ank,extra)=>M4.mul(M4.T(A),M4.mul(M4.Rx(-135*RAD),M4.mul(extra||M4.I(),M4.T(V3.mul(ank,-1)))));
+function lpProps(B,hc,L,arms,nOff){const D=LP.d,N=LP.n,pc=V3.add(hc,V3.add(V3.mul(D,L),V3.mul(N,nOff==null?10:nOff))),pl=frameAt(pc,[1,0,0],N,V3.mul(D,-1)),o=[...B.props,PB([-18,34,-4],[18,42,30],STN.pad)];
+  o.push(PB([-30,-28,-7],[30,28,-3],STN.frame,pl),PB([-30,-28,-3],[30,28,0],STN.metal,pl));
+  for(const x of [-34,34]){const a=[x,hc[1]-6,hc[2]+12];o.push(segP(a,V3.add(a,V3.mul(D,125)),2.2,STN.metal),segP([x,0,hc[2]+12],a,2.6,STN.frame))}
+  for(const sd of ['R','L'])o.push(segP(V3.add(arms[sd].grip,[0,-6,0]),V3.add(arms[sd].grip,[0,6,0]),1.6,STN.metal),segP(V3.add(arms[sd].grip,[0,-6,0]),[arms[sd].grip[0],34,arms[sd].grip[2]],1.4,STN.metal));return o}
+const lpArms=(J,M)=>armsBoth((sd,g)=>{const u3=[0,0,1],f3=[-g,0,0],sh=M4.pt(M[2],sd==='R'?J.sho:mirX(J.sho));return armIK(J,M[2],sd,wristFor([g*27,sh[1]-40,sh[2]+30],u3,f3),[g*.6,.4,-.7],50*RAD,u3,f3)});
+/* жим ногами: s=1 — платформа внизу, колени ~95° */
+function poseLegPress(J,s){const e=ease(s),{B,M,hc}=legPressBase(J),L=84-25*e,arms=lpArms(J,M),legs={};
+  for(const sd of ['R','L']){const g=sd==='R'?-1:1,ank=sd==='R'?J.ankle:mirX(J.ankle),A=V3.add([g*14,hc[1],hc[2]],V3.add(V3.mul(LP.d,L-5.95),V3.mul(LP.n,2)));legs[sd]=legIK(J,B.M0,sd,A,[g*.25,.75,-.6],lpFoot(A,ank))}
+  const out=pack(M,legs,arms);out.props=lpProps(B,hc,L,arms,2);return out}
+/* икры в жиме ногами: ноги почти прямые, стопа поворачивается вокруг подушечки, платформа уходит */
+function poseLegPressCalf(J,s){const e=ease(s),D=RAD,{B,M,hc}=legPressBase(J),L=71,arms=lpArms(J,M),legs={},toe={},ph=(-12+36*e)*D,MpR=[0,.8,7.2];let plate=0,nOff=0;
+  for(const sd of ['R','L']){const g=sd==='R'?-1:1,ank=sd==='R'?J.ankle:mirX(J.ankle),A=V3.add([g*14,hc[1],hc[2]],V3.add(V3.mul(LP.d,78.4),V3.mul(LP.n,-3)));
+    const ft=lpFoot(A,ank,M4.Rx(ph)),Mr=[ank[0],MpR[1],MpR[2]],Mw=M4.pt(ft,Mr);
+    legs[sd]=legIK(J,B.M0,sd,A,[g*.25,.75,-.6],ft);toe[sd]=M4.mul(M4.T(Mw),M4.mul(M4.Rx(-135*D),M4.T(V3.mul(Mr,-1))));plate=V3.dot(V3.sub(Mw,[0,hc[1],hc[2]]),LP.d);nOff=V3.dot(V3.sub(Mw,[0,hc[1],hc[2]]),LP.n)}
+  /* подушечки на нижнем крае платформы, пятки свисают */
+  const out=pack(M,legs,arms,toe);out.props=lpProps(B,hc,plate,arms,nOff+25.5);return out}
+/* разгибания ног: сидя, ось тренажёра напротив колена, валик над стопой */
+function poseLegExt(J,s){const e=ease(s),D=RAD,M0=rootM(M4.Rx(-10*D),[0,J.hip[1],J.hip[2]],[0,58,0]),M=spineM(J,M0,0,0,4*D),kn=(92-88*e)*D;
+  const legs=legsBoth((sd,g)=>legRot(J,M0,sd,82*D,kn,-8*D));
+  const rl=M4.pt(legs.R[1],[-7.3,17,8.2]),rr=M4.pt(legs.L[1],[7.3,17,8.2]),rc=V3.mul(V3.add(rl,rr),.5),K=M4.pt(legs.R[0],J.knee),u3=[0,-1,.15],f3=[0,.15,1];
+  const arms=armsBoth((sd,g)=>armIK(J,M[2],sd,wristFor([g*24,57,6],u3,f3),[g*.6,.2,-.8],40*D,u3,f3));
+  const back=frameAt([0,49,-14],[1,0,0],M4.dir(M4.Rx(-10*D),[0,1,0]),M4.dir(M4.Rx(-10*D),[0,0,1]));
+  const out=pack(M,legs,arms);out.props=[PB([-18,41,-14],[18,49,K[2]-10],STN.pad),PB([-16,0,-6],[-6,41,K[2]-8],STN.frame),PB([-17,0,-8],[17,72,0],STN.pad,back),
+    PC(-20,20,4.6,STN.pad,M4.T(rc)),segP([-30,K[1],K[2]],[-30,rc[1],rc[2]],1.6,STN.metal),segP([-30,rc[1],rc[2]],[-20,rc[1],rc[2]],1.4,STN.metal),PB([-33,K[1]-4,K[2]-4],[-28,K[1]+4,K[2]+4],STN.frame),
+    PC(-31,-19,1.6,STN.metal,M4.T([0,57,6])),PC(19,31,1.6,STN.metal,M4.T([0,57,6]))];return out}
+/* махи одной рукой на блоке: блок слева внизу, правая рука поднимается в сторону, левая держит стойку */
+function poseCableLat(J,s){const e=ease(s),D=RAD,hz=hinge(J,2*D,2*D,4*D,[.6,.3,.1,0]),M2=hz.M[2],PUL=[46,16,6];
+  const R=armFK(J,M2,'R',{abd:(-6+90*e)*D,hz:(26-12*e)*D,elb:14*D,pro:90*D,proF:40*D}),post=[40,116,14],u3=[0,1,0],f3=[0,0,1],Lh=armIK(J,M2,'L',wristFor(post,u3,f3),[.6,-1,-.2],60*D,u3,f3);
+  const out=pack(hz.M,hz.legs,{R,L:Lh});out.props=[PB([43,0,-6],[55,190,6],STN.frame),PC(-1.6,1.6,4.5,STN.metal,M4.T(PUL)),segP([40,106,14],[40,126,14],1.6,STN.metal),segP([40,106,14],[44,106,4],1.4,STN.metal),segP([40,126,14],[44,126,4],1.4,STN.metal),...dhP(R,PUL)];return out}
+/* разгибания на трицепс с прямой рукоятью: хват сверху, локти у боков */
+function posePushdownBar(J,s){const e=ease(s),D=RAD,hz=hinge(J,2*D,6*D,12*D,[.7,.2,.1,-.5]),M2=hz.M[2],PUL=[0,205,36];
+  const arms=armsBoth((sd,g)=>armFK(J,M2,sd,{flex:(4+5*e)*D,abd:-3*D,elb:(102-88*e)*D,pro:168*D,proF:100*D}));
+  const c=arms.R.grip,out=pack(hz.M,hz.legs,arms);out.props=[...towerP(PUL),PC(-22,22,1.5,STN.metal,barAt(c)),segP([0,c[1],c[2]],PUL,.35,STN.pad)];return out}
+/* сгибания с нижнего блока с канатом: нейтральный хват, локти у корпуса */
+function poseCableCurl(J,s){const e=ease(s),D=RAD,lr=legRest(J),hz=hinge(J,lr.th,lr.ft,-3*D,[.6,.3,.1,0]),PUL=[0,14,50];
+  const arms=armsBoth((sd,g)=>armFK(J,hz.M[2],sd,{flex:(5+12*e)*D,abd:7*D,elb:(10+122*e)*D,pro:90*D}));
+  const out=pack(hz.M,hz.legs,arms);out.props=[PB([-6,0,46],[6,200,56],STN.frame),PC(-1.6,1.6,4.5,STN.metal,M4.T(PUL)),...ropeP(arms.R.grip,arms.L.grip,PUL)];return out}
 /* пальцы стопы: при загрузке вершины переднего отдела стопы получают отдельную кость 10 (без пересборки body.bin), граница — линия плюснефаланговых суставов */
 function toeSkin(pos,skin,mn,sz,J){const out=new Uint8Array(skin),A=J.ankle,T=J.toe,ax=V3.nrm([T[0]-A[0],0,T[2]-A[2]]),L=Math.hypot(T[0]-A[0],T[2]-A[2])*.66,M=[A[0]+ax[0]*L,0,A[2]+ax[2]*L];
   for(let i=0;i<out.length/4;i++){const i0=out[i*4],i1=out[i*4+1],w=out[i*4+2]/255,w6=(i0===6?w:0)+(i1===6?1-w:0);if(w6<.99)continue;
@@ -2850,11 +2900,11 @@ function body3d(cv,buf,opt){opt=opt||{};
     void main(){vec3 p=uMn+aP*uSz;p.x*=uMir;vec2 e=aA.xy*2.-1.;vec3 n=vec3(e,1.-abs(e.x)-abs(e.y));if(n.z<0.){n.xy=(1.-abs(n.yx))*vec2(n.x>=0.?1.:-1.,n.y>=0.?1.:-1.);}n=normalize(n);n.x*=uMir;
       int i0=int(aS.x*255.+.5),i1=int(aS.y*255.+.5);float w=aS.z;float gg=floor(aA.z*255.+.5),bel=0.;
       /* оболочка жира: смещение по нормали в позе покоя, толщина по зонам тела; живот толще */
-      if(uSh>0.){bel=(i0<=1&&n.z>.25&&p.y>86.&&p.y<116.)||gg==6.?1.:0.;p+=n*(uFat[i0]*w+uFat[i1]*(1.-w))*(1.+.45*bel)*uSh;}
+      float tf=0.;if(uSh>0.){bel=(i0<=1&&n.z>.25&&p.y>86.&&p.y<116.)||gg==6.?1.:0.;tf=(uFat[i0]*w+uFat[i1]*(1.-w))*(1.+.45*bel)*uSh;p+=n*tf;}
       vec4 P4=vec4(p,1.),N4=vec4(n,0.);
       p=(uB[i0]*P4).xyz*w+(uB[i1]*P4).xyz*(1.-w);n=normalize((uB[i0]*N4).xyz*w+(uB[i1]*N4).xyz*(1.-w));
       float g=floor(aA.z*255.+.5),k=floor(aA.w*255.+.5);vK=k;vN=uR*n;
-      vec3 c=k>4.5?vec3(.25,.25,.27):k>3.5?vec3(.13,.13,.14):k>2.5?vec3(.62,.63,.66):k>1.5?vec3(.80,.77,.70):k>.5?vec3(.86,.82,.74):uPal[int(g)];if(uId>.5)c=vec3(g/255.,k/255.,0.);vA=0.;if(uSh>0.){c=mix(uFc,uRc,bel*uRk);vA=1.;}vC=c;gl_Position=uM*vec4(p,1.);}`;
+      vec3 c=k>4.5?vec3(.25,.25,.27):k>3.5?vec3(.13,.13,.14):k>2.5?vec3(.62,.63,.66):k>1.5?vec3(.80,.77,.70):k>.5?vec3(.86,.82,.74):uPal[int(g)];if(uId>.5)c=vec3(g/255.,k/255.,0.);vA=0.;if(uSh>0.){vec3 c0=vec3(.80,.66,.56),c1=vec3(.98,.86,.42),c2=vec3(1.,.62,.16),c3=vec3(.93,.36,.10);float q=tf/1.5;c=q<1.?mix(c0,c1,q):q<2.?mix(c1,c2,q-1.):mix(c2,c3,clamp(q-2.,0.,1.));c=mix(c,uRc,bel*uRk*.85);vA=1.;}vC=c;gl_Position=uM*vec4(p,1.);}`;
   const FS=`precision mediump float;varying vec3 vN;varying vec3 vC;varying float vK;varying float vA;uniform mediump float uId;
     void main(){if(uId>.5){gl_FragColor=vec4(vC,1.);return;}
       vec3 n=normalize(vN);if(n.z<0.)n=-n;
@@ -2862,7 +2912,7 @@ function body3d(cv,buf,opt){opt=opt||{};
       float d1=max(dot(n,L1),0.),d2=max(dot(n,L2),0.),wrap=dot(n,L1)*.5+.5,rim=pow(1.-n.z,2.6);
       vec3 h=normalize(L1+vec3(0.,0.,1.));float sp=pow(max(dot(n,h),0.),vK>2.5?60.:vK>.5?38.:22.)*(vK>4.5?.05:vK>2.5?.55:vK>.5?.22:.16);
       vec3 c=vC*(.20+.62*d1+.16*d2+.12*wrap*wrap)+sp;c+=vC*rim*.35;c*=.86+.14*smoothstep(-.3,.6,n.y);
-      float al=1.;if(vA>.5){float fr=pow(1.-abs(normalize(vN).z),1.6);c=vC*(.42+.5*d1+.12*d2)+sp*.6+fr*.12;al=.42+.45*fr;}
+      float al=1.;if(vA>.5){float fr=pow(1.-abs(normalize(vN).z),1.6);c=vC*(.48+.5*d1+.1*d2)+sp*.35;al=.9+.1*fr;}
       gl_FragColor=vec4(pow(c,vec3(.92)),al);}`;
   const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x};
   const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.bindAttribLocation(pr,0,'aP');gl.bindAttribLocation(pr,1,'aA');gl.bindAttribLocation(pr,2,'aS');gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
@@ -2939,7 +2989,10 @@ const T3D={'Приседания со штангой':{f:poseSquat,yaw:.66},'Р�
   'Подтягивания широким хватом':{f:posePullup,yaw:2.65,cy:.78,fit:.66},'Тяга верхнего блока широким хватом к груди':{f:posePulldown,yaw:2.55,cy:.62,fit:.68},
   'Сведения рук в кроссовере':{f:poseCrossover,yaw:.3,cy:.56,fit:.66},'Разгибания рук с канатом с верхнего блока':{f:posePushdown,yaw:2.25,cy:.54,fit:.62},
   'Задняя дельта на верхнем блоке с канатом':{f:poseFacePull,yaw:2.45,cy:.56,fit:.62},'Подъём коленей к груди в упоре':{f:poseKneeRaise,yaw:.75,cy:.5,fit:.62},
-  'Скручивания корпуса лёжа на полу':{f:poseCrunch,yaw:1.1,pitch:.38,cy:.1,fit:.42,cz:-8}},T3={api:null};
+  'Жим ногами':{f:poseLegPress,yaw:-1.15,pitch:.3,cy:.42,fit:.66,cz:8},'Икры в жиме ногами':{f:poseLegPressCalf,yaw:-1.15,pitch:.3,cy:.42,fit:.66,cz:8},
+  'Разгибания ног в тренажёре':{f:poseLegExt,yaw:.95,cy:.38,fit:.56,cz:10},'Махи в сторону одной рукой на блоке':{f:poseCableLat,yaw:-.35,cy:.56,fit:.62},
+  'Разгибания на трицепс с прямой рукоятью':{f:posePushdownBar,yaw:2.25,cy:.54,fit:.62},'Сгибания рук с нижнего блока с канатом':{f:poseCableCurl,yaw:-.7,cy:.5,fit:.62,cz:10},
+  'Скручивания корпуса лёжа на полу':{f:poseCrunch,yaw:1.1,pitch:.38,cy:.1,fit:.5,cz:-8}},T3={api:null};
 const t3dOk=n=>!!(T3D[n]&&B3D.api&&B3D.api.skin&&B3D.buf);
 function t3dKill(){if(T3.api){try{T3.api.destroy()}catch(e){}T3.api=null}}
 function t3dMount(){t3dKill();const slot=document.getElementById('t3d-slot');if(!slot)return;const n=slot.dataset.n,e=LIB[n]||{};if(!t3dOk(n))return;
@@ -2974,11 +3027,15 @@ function fatView(p){const B=bench(p);if(B.missing||B.bf==null)return {B,ok:false
     ob:{hi:['Полное, сильное','жира много, мышц тоже много'],mid:['Полное','жира намного выше нормы'],lo:['Полное','жира намного выше нормы, мышц мало']}}[band][mus];
   const r=B.whtr==null?0:B.whtr<.5?0:B.whtr<.6?.85:1,rc=B.whtr!=null&&B.whtr>=.6?[1,.27,.23]:[1,.62,.12];
   return {B,ok:true,type:T,band,lo,hi,fat:{cm:Math.max(0,B.bf-(B.sex==='m'?6:13))*.12,zone:FATZ[B.sex==='f'?'f':'m'],col:[.98,.86,.64],rcol:rc,risk:r}}}
+/* оценка толщины по зонам — те же доли, что рисует модель */
+const fatZones=V=>{const z=V.fat.zone,c=V.fat.cm;return [['живот',z[1]*1.45],['таз и бёдра сверху',z[0]],['поясница и бока',z[1]],['бёдра',z[4]],['грудь и спина',z[2]],['плечи',z[7]]].map(([n,k])=>[n,k*c]).sort((a,b)=>b[1]-a[1]).slice(0,3)};
 function fatInfo(p){const V=fatView(p);if(!V.ok)return `<p class="s15" style="margin:6px 0 4px;color:var(--gr2)">${!V.B.h?'Укажите рост в профиле':'Добавьте замер талии'} — и модель покажет примерный слой жира, телосложение и риск по талии.</p><button class="btn sec2" data-sheet="${!V.B.h?'profile':'body'}">${!V.B.h?'Указать рост':'Добавить замер'}</button>`;
   const B=V.B,wr=B.whtr,rk=wr<.5?['var(--green)','ниже 0,5 — риск не повышен']:wr<.6?['var(--orange)','0,5–0,6 — риск для сердца и обмена веществ повышен']:['var(--red)','0,6 и выше — риск высокий'];
   return `<div class="fatg"><div><small>Жир, оценка</small><b class="num">${n1(B.bf.toFixed(1))}<i>%</i></b><span class="s13 mute">норма ${V.lo}–${n1(V.hi-.1)}%</span></div><div><small>Телосложение</small><b>${V.type[0]}</b><span class="s13 mute">${V.type[1]}</span></div></div>
-    <p class="s15" style="margin:10px 0 0"><span style="color:${rk[0]}">●</span> Талия / рост <b class="num">${n1(wr.toFixed(2))}</b>: ${rk[1]}${wr>=.5?'. Подсвечена зона живота':''}.</p>
-    <p class="note" style="margin-top:8px">Полупрозрачный слой — примерная толщина подкожного жира по зонам: в самой модели только мышцы и кости. Процент жира считается по росту и талии, погрешность несколько процентов. Телосложение — сочетание этой оценки и индекса мышечной массы, не диагноз.</p><div style="margin-top:4px">${R('woolcott','gallagher','schutz','ashwell')}</div>`}
+    <div class="fatsc" aria-hidden="true"><i></i><span><em>0</em><em>1,5</em><em>3</em><em>4,5+ см</em></span></div>
+    <p class="s15" style="margin:10px 0 0">Толще всего слой: ${fatZones(V).map(z=>`${z[0]} ≈ ${n1(z[1].toFixed(1))} см`).join(' · ')}.</p>
+    <p class="s15" style="margin:8px 0 0"><span style="color:${rk[0]}">●</span> Талия / рост <b class="num">${n1(wr.toFixed(2))}</b>: ${rk[1]}${wr>=.5?'. Подсвечена зона живота':''}.</p>
+    <p class="note" style="margin-top:8px">Цвет слоя — примерная толщина подкожного жира по зонам, красным — живот, если талия больше половины роста. В самой модели только мышцы и кости, слой достроен по оценке. Процент жира считается по росту и талии, погрешность несколько процентов. Телосложение — сочетание этой оценки и индекса мышечной массы, не диагноз.</p><div style="margin-top:4px">${R('woolcott','gallagher','schutz','ashwell')}</div>`}
 function bodyMapCard(p){if(!SKIN)return '';const Z=zoneStatus(p),W=MUSCLES.filter(m=>Z[m].s==='work'),G=MUSCLES.filter(m=>Z[m].s==='ok'),fm=ui.b3dm==='fat'&&B3D.st!=='fail';
   return `<div class="card" style="--c:var(--purple)">${head('ruler','Карта тела')}<div class="b3d${B3D.st==='fail'?'':' on'}" id="b3d-slot">${B3D.st==='fail'?bodyMapSvg(Z):B3D.api?'':'<p class="s13 mute b3dw">Загружаю модель…</p>'}</div>
   ${B3D.api?`<p class="s13 b3dl" id="b3d-l"></p><div class="links" style="justify-content:center;margin:8px 0 10px">${link('data-b3d="f"','Спереди')}${link('data-b3d="b"','Сзади')}</div>`:''}
