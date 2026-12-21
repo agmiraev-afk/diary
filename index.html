@@ -471,6 +471,13 @@ nav .i3.ln .f{fill-opacity:.14}
 
 .hello{margin:2px 4px 10px;font-size:22px;font-weight:700;letter-spacing:-.01em}
 .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.seg2 button{min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:var(--gr2);font:inherit;font-size:15px;cursor:pointer}.seg2 button[aria-pressed="true"]{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--ink);font-weight:600}
+
+/* кардио дома */
+.hih{display:flex;justify-content:space-between;align-items:center}
+.hip{margin:8px 0 0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}.hip.rest,.hip.prep{color:var(--blue)}
+.t3d.hi3{height:min(46vh,340px)}
+.hit{display:flex;align-items:center;gap:12px;margin-top:6px}.hit b{font-size:44px;line-height:1;min-width:64px;text-align:right;font-weight:700}.hit .meter{flex:1}
+.hil{display:flex;flex-direction:column;gap:0}
 </style>
 <div id="timer" role="timer" aria-live="polite"><b class="num" id="tm">0:00</b><span class="lbl" id="tl">Отдых</span><button type="button" id="t15">+15 с</button><button type="button" id="tskip">Готово</button></div>
 <div id="sheet" aria-hidden="true"><div class="bd" data-close="1"></div><div class="pn" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="grab"></div><div id="sh"></div></div></div>
@@ -1657,6 +1664,8 @@ SRC.refalo=['Refalo MC и др.','Influence of resistance training proximity-to-
 /* библиотека упражнений из программ тренера: знакомые движения и история сохраняются */
 const LIB=(()=>{const m={};Object.values(PROGS).forEach(pr=>pr.days.forEach(d=>d.ex.forEach(e=>{if(!m[e.n])m[e.n]={...e}})));return m})();
 LIB['Бег']={n:'Бег',m:'Икры',sec:['Ягодицы','Квадрицепс','Бицепс бедра']};
+LIB['Прыжки «звёздочка»']={n:'Прыжки «звёздочка»',m:'Икры',sec:['Квадрицепс','Плечи']};LIB['Высокие колени на месте']={n:'Высокие колени на месте',m:'Квадрицепс',sec:['Икры','Пресс']};
+LIB['Приседания без веса']={n:'Приседания без веса',m:'Квадрицепс',sec:['Ягодицы']};LIB['Выпады назад попеременно']={n:'Выпады назад попеременно',m:'Ягодицы',sec:['Квадрицепс']};LIB['Бой с тенью']={n:'Бой с тенью',m:'Плечи',sec:['Грудь','Пресс']};
 const X=(n,s,extra={})=>{const e={...LIB[n],n,s,...extra};if(e.note==='суперсет')e.note='';return e};
 /* шаблоны: всё тело 2–3 раза в неделю или верх/низ при 4 днях — каждая мышца получает нагрузку 2 раза в неделю */
 const TPL={
@@ -1758,7 +1767,7 @@ function restCard(p,g,x){const day=x?x.date:today(),dw=new Date(day+'T12:00:00')
       <p class="s13 mute" style="margin-top:4px">${cw.length?`Записано ${mins} мин.`:`Выберите, чем заняться.`}${isT?` Силовая ${nextTrain(p)}.`:''}</p>
       <div class="cxg">${CEX.map(([ic,t],i)=>`<button class="cxt" data-cxsel="${i}" aria-pressed="${i===k}">${I3(ic,34)}<span>${t}</span></button>`).join('')}</div>
       <div class="cxi"><b>${c[1]} · ${c[3]} мин</b><small>${c[4]}</small></div>
-      ${fut?later:`<button class="btn${cw.length?' sec2':''}" data-cxrec="${k}" data-day="${day}" style="--c:var(--green);margin-top:10px">Записать ${c[3]} мин</button>`}
+      ${fut?later:c[5]==='hiit'?`<button class="btn${cw.length?' sec2':''}" data-hiit="1" style="--c:var(--green);margin-top:10px">Начать тренировку</button>`:`<button class="btn${cw.length?' sec2':''}" data-cxrec="${k}" data-day="${day}" style="--c:var(--green);margin-top:10px">Записать ${c[3]} мин</button>`}
       <div class="links" style="justify-content:center;margin-top:10px">${k===0?link('data-tech="Бег" data-from="cardio"','Техника бега в 3D'):''}${isT?link('data-restgo="1"','Всё равно силовая'):back}</div></div>`}
   return `<div class="card restd"><p class="s13 mute">${head}</p><h2>Отдых</h2><p class="s15" style="color:var(--gr2);margin-top:6px">Восстановление — часть программы. ${isT?`Следующая силовая ${nextTrain(p)}: ${esc(g.t.toLowerCase())}.`:''}</p>
     <div class="links" style="justify-content:center;margin-top:10px">${isT?link('data-restgo="1"','Всё равно потренироваться'):back}</div></div>`}
@@ -1826,13 +1835,54 @@ function sheetWhy(){const g=curDay(P()),W=g.W;return `<h2 id="sh-t">Почему
   <button class="btn sec2" data-close="1">Понятно</button>`}
 const YEX=[['yoga','В студии',75,'хатха, как обычно; плотно не есть за 2 часа'],['nmind','Дома по видео',30,'спокойный темп, без поз через боль'],
   ['wind','Растяжка',15,'основные группы мышц, по 30–60 секунд на позу'],['moon','Перед сном',10,'мягкая растяжка и медленное дыхание']];
-const CEX=[['run','Лёгкий бег','Зона 2',25,'медленно, чтобы можно было говорить'],['walk','Быстрая ходьба','Зона 2',40,'от 100 шагов в минуту, дыхание учащено'],
+/* ---------- кардио дома: 4 круга × 5 упражнений, 40 с работы и 20 с отдыха = 20 минут (Klika, Jordan 2013) ---------- */
+const HEX=['Прыжки «звёздочка»','Приседания без веса','Высокие колени на месте','Выпады назад попеременно','Бой с тенью'],HR=4,HW=40,HRs=20,HPREP=10;
+const hiN=i=>HEX[i%HEX.length],hiTotal=HR*HEX.length;
+let HT=null;
+function hiStart(){ui.hi={i:0,ph:'prep',end:Date.now()+HPREP*1000,left:null,t0:Date.now(),easy:!!ui.hiEasy,work:0};hiArm();hiPaint(true);hap('medium')}
+function hiArm(){clearInterval(HT);HT=setInterval(hiTick,250)}
+function hiLeft(){const h=ui.hi;return h.left!=null?h.left:Math.max(0,(h.end-Date.now())/1000)}
+function hiNext(){const h=ui.hi;if(h.ph==='work'){h.work+=HW-hiLeft();if(h.i>=hiTotal-1)return hiDone();h.ph='rest';h.end=Date.now()+HRs*1000}else{if(h.ph==='rest')h.i++;h.ph='work';h.end=Date.now()+HW*1000}
+  beep();hap('heavy');hiPaint(h.ph==='work'?false:true)}
+function hiTick(){const h=ui.hi;if(!h||h.ph==='done'||h.left!=null)return;const l=hiLeft();if(l<=0)return hiNext();
+  const el=document.getElementById('hi-t');if(el)el.textContent=Math.ceil(l);const bar=document.getElementById('hi-b');if(bar){const per=h.ph==='work'?HW:h.ph==='rest'?HRs:HPREP;bar.style.width=(100-l/per*100)+'%'}
+  if(l<=3.05&&Math.ceil(l)!==h._b){h._b=Math.ceil(l);hap('light')}}
+function hiDone(){const h=ui.hi;clearInterval(HT);h.ph='done';const min=Math.max(1,Math.round((Date.now()-h.t0)/60000)),p=P();
+  if(h.work>=120){p.workouts.push({d:today(),type:'Интенсив',title:'Кардио дома',dur:min,ex:[]});h.saved=min;save();go()}
+  beep();hap('heavy');hiPaint(true)}
+function hiPaint(){if(ui.sheetKind!=='hiit')return;const pn=$('#sh');if(!pn)return;const old=document.getElementById('t3d-slot');if(old)old.remove();pn.innerHTML=sheetHiit();const nw=document.getElementById('t3d-slot');
+  if(nw&&old&&T3.api&&old.dataset.n===nw.dataset.n)nw.replaceWith(old);else if(nw)t3dMount();else t3dKill()}
+function sheetHiit(){const h=ui.hi;
+  if(!h)return `<h2 id="sh-t">Кардио дома · 20 минут</h2><p class="s13 mute" style="margin:4px 0 10px">${HR} круга по ${HEX.length} упражнений: ${HW} секунд работы, ${HRs} отдыха. Темп такой, чтобы говорить можно было только короткими фразами. Нужен коврик и 2 метра места.</p>
+    <div class="hil">${HEX.map((n,i)=>`<button class="hrow2 cex" data-tech="${esc(n)}" data-from="hiit"><span class="cexi num">${i+1}</span><span><b>${esc(n)}</b><small class="mute">${esc(TECH[n].note)}</small></span></button>`).join('')}</div>
+    <button class="sstog" id="hi-easy" role="switch" aria-checked="${!!ui.hiEasy}" style="margin-top:10px"><i></i><span>Без прыжков<small>Для соседей снизу и коленей: прыжки заменяются шагами</small></span></button>
+    <button class="btn" id="hi-go" style="--c:var(--green);margin-top:12px">Начать</button>
+    <p class="note">Перед началом 10 секунд, чтобы встать. Если закружится голова или появится боль в груди — остановитесь. ${R('klika')}</p>`;
+  if(h.ph==='done')return `<h2 id="sh-t">Готово ✓</h2><p class="s15" style="margin:6px 0 12px;color:var(--gr2)">${h.saved?`Записал в кардио: ${h.saved} мин.`:'Тренировка была короче двух минут работы, поэтому в дневник не записана.'}</p><button class="btn" data-close="1" style="--c:var(--green)">Закрыть</button><div class="links" style="justify-content:center;margin-top:10px">${link('id="hi-again"','Ещё раз')}</div>`;
+  const n=h.ph==='work'?hiN(h.i):hiN(h.ph==='prep'?0:h.i+1),E=TECH[n],l=hiLeft(),per=h.ph==='work'?HW:h.ph==='rest'?HRs:HPREP,rd=Math.floor((h.ph==='rest'?h.i+1:h.i)/HEX.length)+1,k=((h.ph==='rest'?h.i+1:h.i)%HEX.length)+1;
+  const lbl=h.ph==='work'?'Работа':h.ph==='rest'?'Отдых · дальше':'Приготовьтесь';
+  return `<div class="hih"><span class="s13 mute">Круг ${Math.min(rd,HR)} из ${HR} · ${k} из ${HEX.length}</span><span class="s13 mute num">${Math.round((h.ph==='prep'?0:h.i+(h.ph==='rest'?1:0))/hiTotal*100)}%</span></div>
+    <p class="hip ${h.ph}">${lbl}</p><h2 id="sh-t" style="margin-top:2px">${esc(n)}</h2>
+    <div class="t3d hi3" id="t3d-slot" data-n="${esc(n)}"></div>
+    <div class="hit"><b id="hi-t" class="num">${Math.ceil(l)}</b><div class="meter"><i id="hi-b" style="width:${100-l/per*100}%"></i></div></div>
+    <p class="s13" style="text-align:center;color:var(--gr2);margin:6px 0 0">${esc(h.easy&&E.note?E.note:E.cues[0])}</p>
+    <div class="g2" style="margin-top:12px"><button class="btn sec2" id="hi-pause">${h.left!=null?'Продолжить':'Пауза'}</button><button class="btn sec2" id="hi-skip">Пропустить</button></div>
+    <div class="links" style="justify-content:center;margin-top:8px">${link('id="hi-stop"','Завершить')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#hi-go,#hi-easy,#hi-pause,#hi-skip,#hi-stop,#hi-again,[data-hiit]');if(!b)return;const h=ui.hi;
+  if(b.dataset.hiit!=null){ui.hi=null;openSheet('hiit');return}
+  if(b.id==='hi-easy'){ui.hiEasy=!ui.hiEasy;b.setAttribute('aria-checked',ui.hiEasy);return}
+  if(b.id==='hi-go'||b.id==='hi-again'){try{T.ctx=T.ctx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}hiStart();return}
+  if(!h)return;
+  if(b.id==='hi-pause'){if(h.left!=null){h.end=Date.now()+h.left*1000;h.left=null;hiArm()}else{h.left=hiLeft();clearInterval(HT)}hiPaint(false);return}
+  if(b.id==='hi-skip'){h.left=null;hiNext();hiArm();return}
+  if(b.id==='hi-stop'){hiDone();return}});
+const CEX=[['run','Лёгкий бег','Зона 2',25,'медленно, чтобы можно было говорить'],['bolt','Кардио дома','Интенсив',20,'5 упражнений по кругу с 3D-подсказками, таймер ведёт сам','hiit'],['walk','Быстрая ходьба','Зона 2',40,'от 100 шагов в минуту, дыхание учащено'],
   ['hill','Ходьба в горку','Зона 2',35,'дорожка, наклон 8–12%, 5–6 км/ч, без опоры на поручни'],['bike','Велосипед','Зона 2',40,'сопротивление среднее, 80–90 оборотов в минуту'],
   ['swim','Плавание','Зона 2',30,'любым стилем, без ударной нагрузки на колени'],['row','Гребля или эллипс','Зона 2',30,'ровный темп, спина прямая'],
   ['flame','Интервалы 4×4','Интенсив',35,'4 мин тяжело, 3 мин легко, 4 раза; разминка 10 мин']];
 function sheetCardio(){return `<h2 id="sh-t">Кардио</h2>
   <p class="s13 mute" style="margin:2px 0 4px">Подойдёт любое занятие, после которого вы дышите чаще, но можете говорить. Нажмите пример, чтобы заполнить запись.</p>
-  ${CEX.map(([ic,t,ty,m,h])=>`<button class="hrow2 cex" data-cex="${ty}|${m}"><span class="cexi">${I3(ic,26)}</span><span><b>${t}</b><small class="mute">${m} мин · ${h}</small></span></button>`).join('')}
+  ${CEX.map(([ic,t,ty,m,h,x])=>`<button class="hrow2 cex" ${x==='hiit'?'data-hiit="1"':`data-cex="${ty}|${m}"`}><span class="cexi">${I3(ic,26)}</span><span><b>${t}</b><small class="mute">${m} мин · ${h}</small></span></button>`).join('')}
   <button class="btn sec2" style="margin:10px 0 4px;--c:var(--orange)" data-tech="Бег" data-from="cardio">Техника бега в 3D</button>
   <p class="note">Прогулки с собакой и дорога пешком тоже подходят как кардио, если идти быстро: от 100 шагов в минуту. Запишите их здесь. Интервалы — не чаще 1–2 раз в неделю. ${R('tudor','helgerud')}</p><form id="f-c" style="margin-top:6px;border-top:.5px solid var(--sep);padding-top:6px"><div class="g2" style="margin-top:10px"><div><label for="c-t">Тип</label><select id="c-t">${[['Зона 2','Спокойное'],['Интенсив','Интервалы'],['Прогулка','Прогулка']].map(([v,t])=>`<option value="${v}"${ui.cexPre&&ui.cexPre.t===v?' selected':''}>${t}</option>`).join('')}</select></div><div><label for="c-min">Минут</label><input id="c-min" class="num" inputmode="numeric" value="${ui.cexPre?ui.cexPre.m:40}"></div></div><div style="margin-top:10px"><label for="c-d">Дата</label><input id="c-d" type="date" value="${ui.cdate||today()}" max="${today()}"></div><div style="margin-top:10px"><label for="c-hr">Средний пульс, если знаете</label><input id="c-hr" class="num" inputmode="numeric"></div><p class="note">${cardioHint(P())}</p><button class="btn">Записать</button></form>`}
 /* Питание */
@@ -1906,7 +1956,7 @@ function sheetSettings(){const p=P(),G=goalOf(p),td=trainDays(p),T=targets(p);
    <button class="setr" data-sheet="usage"><span>${IE('📊',26)}</span><b>Что вы открываете</b><small>чтобы убрать лишнее</small></button>
   </div>
   <details style="margin-top:12px"><summary class="s15 mute">Данные</summary><div class="body"><button class="btn sec2" id="copy">Скопировать все данные</button><button class="btn sec2" id="reset" style="--c:var(--red)">Вернуть исходные данные</button></div></details>
-  <p class="note num" id="build" style="text-align:center">Версия от 21.12, 13:19</p>`}
+  <p class="note num" id="build" style="text-align:center">Версия от 21.12, 21:20</p>`}
 /* Легенда дизайн-системы: собрана из тех же классов, что и приложение, поэтому не расходится с ним */
 function sheetLegend(){const row=(a,t,d)=>`<div class="lgr"><div>${a}</div><div><b>${t}</b><small>${d}</small></div></div>`,sw=c=>`<i class="lgsw" style="--c:${c}"></i>`,bd=(c,t)=>`<span class="badge ${c}">${t}</span>`;
   return `<h2 id="sh-t">Обозначения</h2><p class="s15" style="margin:4px 0 0;color:var(--t2)">Один и тот же знак значит одно и то же на всех экранах.</p>
@@ -2331,7 +2381,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(d.exinfo!=null){ui.infoI=+d.exinfo;ui.fromLib=false;ui.fromCardio=false;openSheet('tech',curDay(p).ex[+d.exinfo].n)}
   else if(d.ext){try{tg&&tg.openLink?tg.openLink(d.ext):window.open(d.ext,'_blank','noopener')}catch(e){location.href=d.ext}}
   else if('techv' in d){const sv=document.querySelector('#sheet svg.tech');if(sv){if(d.techv)sv.dataset.view=d.techv;else delete sv.dataset.view;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const E=techOf(sv.dataset.tech,sv.dataset.view);if(E)sv.innerHTML=techFrame(E,sv.dataset.tech,0);techKick()}}
-  else if(d.tech){ui.infoI=null;ui.fromLib=d.from==='lib';ui.fromCardio=d.from==='cardio';openSheet('tech',d.tech)}
+  else if(d.tech){ui.infoI=null;ui.fromLib=d.from==='lib';ui.fromCardio=d.from==='cardio';ui.fromHiit=d.from==='hiit';openSheet('tech',d.tech)}
   else if(d.pain!=null){openSheet('pain',+d.pain)}
   else if(d.pickw){pickWorkout(p,d.pickw)}
   else if(d.fm){ui.fm=ui.fm||[];const k=ui.fm.indexOf(d.fm);if(k>=0)ui.fm.splice(k,1);else if(ui.fm.length<4)ui.fm.push(d.fm);openSheet('pickw')}
@@ -2393,6 +2443,7 @@ setInterval(()=>{const el=document.querySelector('.insp-t'),x=ui.insp;
 /* ============ техника: анимированная схема упражнения ============
    Скелет считается по углам суставов (0° — вверх, 90° — вперёд, 180° — вниз), «кожа» рисуется отдельно.
    v: s — вид сбоку, f — спереди. an — опорная точка. a/b — начальная и конечная поза, c — общее для обеих. */
+SRC.klika=['Klika B, Jordan C','High-intensity circuit training using body weight: maximum results with minimal investment',"ACSM's Health & Fitness Journal, 2013",'','https://journals.lww.com/acsm-healthfitness/fulltext/2013/05000/high_intensity_circuit_training_using_body_weight_.5.aspx'];
 SRC.heider=['Heiderscheit BC, Chumanov ES, Michalski MP и др.','Effects of step rate manipulation on joint mechanics during running','Medicine & Science in Sports & Exercise, 2011','','https://pubmed.ncbi.nlm.nih.gov/?term=Effects+of+step+rate+manipulation+on+joint+mechanics+during+running'];
 SRC.dorn=['Dorn TW, Schache AG, Pandy MG','Muscular strategy shift in human running: dependence of running speed on hip and ankle muscle performance','Journal of Experimental Biology, 2012','','https://pubmed.ncbi.nlm.nih.gov/?term=Muscular+strategy+shift+in+human+running'];
 SRC.anderson=['Anderson LM, Bonanno DR, Hart HF, Barton CJ','What are the benefits and risks associated with changing foot strike pattern during running? A systematic review and meta-analysis','Sports Medicine, 2020','','https://pubmed.ncbi.nlm.nih.gov/?term=benefits+and+risks+associated+with+changing+foot+strike+pattern+during+running'];
@@ -2405,6 +2456,11 @@ const tdir=a=>[Math.sin(a*TR),Math.cos(a*TR)],tadd=(p,a,l)=>{const d=tdir(a);ret
 const tang=(a,b)=>Math.atan2(b[0]-a[0],b[1]-a[1])/TR,tmix=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
 const tik=(R,T,a,b,s)=>{const dx=T[0]-R[0],dy=T[1]-R[1],d=Math.max(Math.abs(a-b)+.1,Math.min(a+b-.05,Math.hypot(dx,dy))),A=Math.acos((a*a+d*d-b*b)/(2*a*d)),f=Math.atan2(dy,dx)+s*A;return [R[0]+a*Math.cos(f),R[1]+a*Math.sin(f)]};
 const TECH={
+ 'Прыжки «звёздочка»':{cardio:1,note:'Без прыжков: по очереди шаг в сторону, руки так же',cues:['Приземляйтесь мягко на носки, колени чуть согнуты','Руки через стороны над головой и обратно','Дышите ровно, не задерживайте дыхание']},
+ 'Высокие колени на месте':{cardio:1,note:'Тише: марш на месте, колено так же высоко',cues:['Колено до уровня таза','Приземление на переднюю часть стопы, под себя','Корпус прямой, руки работают как в беге']},
+ 'Приседания без веса':{cardio:1,note:'Легче: присед до стула и вставать',cues:['Стопы на ширине плеч, носки чуть врозь','Таз назад и вниз, колени идут по направлению носков','Пятки на полу, спина ровная, руки вперёд для равновесия']},
+ 'Выпады назад попеременно':{cardio:1,note:'Легче: меньше глубина, рукой держаться за стену',cues:['Большой шаг назад, оба колена около 90°','Заднее колено не касается пола','Корпус прямой, отталкивайтесь передней пяткой']},
+ 'Бой с тенью':{cardio:1,note:'Без прыжков, ноги пружинят на месте',cues:['Левая нога впереди, колени мягкие, руки у подбородка','Удар прямой, рука сразу возвращается к лицу','Поворачивайте корпус вместе с ударом, локоть не разгибайте до щелчка']},
  'Бег':{cardio:1,note:'Замедлено примерно в 1,5 раза, чтобы было видно фазы шага',
   cues:['Шаги чуть чаще привычного, на 5–10%: это снижает нагрузку на колени и тазобедренные суставы','Стопа встаёт почти под тазом, а не далеко впереди; голень в момент касания близка к вертикали','Корпус прямой, лёгкий наклон вперёд всем телом, взгляд вперёд','Руки согнуты примерно под 90°, ходят вперёд-назад, а не поперёк тела; плечи и кисти расслаблены','Темп спокойный: вы можете говорить полными фразами'],
   err:'Длинный шаг, когда нога приземляется далеко впереди таза на прямое колено'},
@@ -2632,7 +2688,7 @@ function sheetTech(n){const E=techOf(n),e=LIB[n]||{},p=P(),ii=ui.infoI,canSwap=i
   ${vid}${sw}
   ${E.cardio?`<p class="note" style="margin-top:10px">Оранжевым подсвечены мышцы, которые больше всего работают в беге: икры дают основную часть толчка. Пяткой или серединой стопы ставить ногу, решайте по ощущениям: данных, что один способ снижает травмы, нет. ${R('heider','dorn','anderson')}</p>`:`<p class="note" style="margin-top:10px">Анимация показывает траекторию и углы, оранжевым подсвечена работающая мышца. Видео открывает поиск YouTube по названию упражнения. Большие веса — после проверки техники тренером или по видео сбоку. ${R('nsca')}</p>`}
   ${techNav()}`}
-const techNav=()=>ui.fromCardio&&ui.sheetArg==='Бег'?`<div class="libnav"><button class="btn sec2" data-sheet="cardio">‹ Кардио</button><button class="libx" data-close="1" aria-label="Закрыть">×</button></div>`:ui.fromLib?`<div class="libnav"><button class="btn sec2" data-sheet="lib">‹ ${esc(ui.libM||'Все группы')}</button><button class="libx" data-close="1" aria-label="Закрыть">×</button></div>`:`<div class="libnav"><button class="btn sec2" data-close="1">Закрыть</button></div>`;
+const techNav=()=>ui.fromHiit?`<div class="libnav"><button class="btn sec2" data-sheet="hiit">‹ Кардио дома</button><button class="libx" data-close="1" aria-label="Закрыть">×</button></div>`:ui.fromCardio&&ui.sheetArg==='Бег'?`<div class="libnav"><button class="btn sec2" data-sheet="cardio">‹ Кардио</button><button class="libx" data-close="1" aria-label="Закрыть">×</button></div>`:ui.fromLib?`<div class="libnav"><button class="btn sec2" data-sheet="lib">‹ ${esc(ui.libM||'Все группы')}</button><button class="libx" data-close="1" aria-label="Закрыть">×</button></div>`:`<div class="libnav"><button class="btn sec2" data-close="1">Закрыть</button></div>`;
 
 /* ============ боль, сердце, сон, «только главное» ============ */
 SRC.esc24=['McEvoy JW, McCarthy CP, Bruno RM и др.','2024 ESC Guidelines for the management of elevated blood pressure and hypertension','European Heart Journal, 2024','European Society of Cardiology','https://www.escardio.org/news/press/press-releases/New-ESC-Hypertension-Guidelines-recommend-intensified-BP-targets-and-introduce-a-novel-elevated-blood-pressure-category-to-better-identify-people-at-risk-for-heart-attack-and-stroke/'];
@@ -2956,6 +3012,53 @@ function poseRun(J,ph){const D=RAD,lean=7*D,tw=5*D*Math.cos(2*Math.PI*ph),R=M4.m
   const arms=armsBoth((sd,g)=>{const hipO=kfC(RUNK.hip,sd==='R'?ph+.5:ph),fl=(-2+1.35*(hipO-11))*D;return armFK(J,M2,sd,{flex:fl,abd:8*D,elb:(88+.55*(hipO-11))*D,pro:90*D,proF:50*D,curl:115*D})});
   return pack(M,legs,arms)}
 poseRun.cyc=1;
+/* ---------- домашнее кардио: циклические позы (ph — фаза цикла 0..1) ---------- */
+/* общая ходьба/бег на месте: K — ключевые углы бедра, колена, стопы по фазе; опора до ST, затем полёт */
+function gaitLegs(J,M0,ph,K){const D=RAD;return legsBoth((sd,g)=>{const q=sd==='R'?ph:ph+.5;return legRot(J,M0,sd,kfC(K.hip,q)*D,kfC(K.knee,q)*D,kfC(K.ank,q)*D)})}
+function gaitPose(J,ph,K,o){const D=RAD,lean=o.lean*D,tw=(o.tw||0)*D*Math.cos(2*Math.PI*ph),R=M4.mul(M4.Rx(lean),M4.Ry(tw));
+  const at=y=>rootM(R,J.hc,[0,y,0]),y0=J.hc[1],ST=o.ST,base=x=>{x=((x%1)+1)%1;const sd=x<.5?'R':'L',lg=gaitLegs(J,at(y0),x,K);return y0+1-runLow(J,lg,sd)};
+  const p=((ph%1)+1)%1,q=p%.5;let y;if(q<=ST)y=base(p);else{const a=base(p-q+ST),b=base(p-q+.5),u=(q-ST)/(.5-ST);y=a+(b-a)*u+4*(o.lift||0)*u*(1-u)}
+  const M0=at(y),rl=(r,c)=>M4.about(r,c);
+  const M1=M4.mul(M0,rl(M4.mul(M4.Rx(-2*D),M4.Ry(-tw*.5)),J.ls)),M2=M4.mul(M1,rl(M4.mul(M4.Rx(1*D),M4.Ry(-tw*.6)),J.tl)),M3=M4.mul(M2,rl(M4.mul(M4.Rx(-lean*.9),M4.Ry(tw*.1)),J.c7)),M=[M0,M1,M2,M3];
+  const legs=gaitLegs(J,M0,ph,K),mid=o.mid||11;
+  const arms=armsBoth((sd,g)=>{const hipO=kfC(K.hip,sd==='R'?ph+.5:ph),fl=(o.arm[0]+o.arm[1]*(hipO-mid))*D;return armFK(J,M2,sd,{flex:fl,abd:8*D,elb:(o.arm[2]+o.arm[3]*(hipO-mid))*D,pro:90*D,proF:50*D,curl:115*D})});
+  return pack(M,legs,arms)}
+/* высокие колени на месте: бедро до горизонтали, приземление на переднюю часть стопы под тазом */
+const HKK={hip:[[0,0],[.3,-3],[.45,32],[.62,82],[.76,52],[.9,8],[1,0]],knee:[[0,12],[.3,16],[.45,82],[.62,104],[.76,80],[.9,22],[1,12]],ank:[[0,14],[.3,26],[.45,12],[.62,8],[.76,10],[.9,14],[1,14]]};
+function poseHighKnees(J,ph){return gaitPose(J,ph,HKK,{lean:2,tw:3,ST:.36,lift:1.5,mid:35,arm:[8,.55,95,.2]})}
+poseHighKnees.cyc=1;
+/* «звёздочка»: ноги шире плеч и руки над головой на счёт «раз», вместе — на «два»; мягкие колени, приземление на носки */
+function poseJack(J,ph){const D=RAD,c=Math.cos(2*Math.PI*ph),u=.5-.5*c,hop=4.5*Math.pow(Math.sin(2*Math.PI*ph),2),L=V3.len(V3.sub(J.knee,J.hip))+V3.len(V3.sub(J.ankle,J.knee)),r=L*.982;
+  const dx=Math.abs(J.ankle[0])+21*u-Math.abs(J.hip[0]),fy=J.ankle[1]+hop+3*hop/4.5,hipY=fy+Math.sqrt(r*r-dx*dx),M0=rootM(M4.Rx(0),J.hc,[0,hipY,J.hc[2]]),M=spineM(J,M0,0,0,0);
+  const legs=legsBoth((sd,g)=>{const S=p=>sd==='R'?p:mirX(p),A=[g*(Math.abs(J.ankle[0])+21*u),fy,J.ankle[2]],pf=(6+20*hop/4.5)*D;
+    return legIK(J,M0,sd,A,[g*.15*u,0,1],M4.mul(M4.T(A),M4.mul(M4.mul(M4.Ry(g*(6+8*u)*D),M4.Rx(pf)),M4.T(V3.mul(S(J.ankle),-1)))))});
+  const arms=armsBoth((sd,g)=>armFK(J,M[2],sd,{abd:(12+150*u)*D,flex:(4-2*u)*D,elb:(14-6*u)*D,pro:(90-80*u)*D,proF:30*D,curl:40*D}));
+  return pack(M,legs,arms)}
+poseJack.cyc=1;
+/* приседания без веса: руки вперёд для равновесия, пятки на полу */
+function poseAirSquat(J,s){const o=poseSquat(J,s),e=ease(s),out={};
+  const arms=armsBoth((sd,g)=>armFK(J,o.R[2],sd,{flex:(18+70*e)*D_,abd:6*D_,elb:(12-6*e)*D_,pro:(90-40*e)*D_,proF:30*D_,curl:30*D_}));
+  for(const sd of ['R','L'])out[sd]=[...o[sd].slice(0,7),...arms[sd].M,o[sd][6],arms[sd].fing];return out}
+const D_=Math.PI/180;
+/* выпады назад попеременно: шаг назад, оба колена около 90°, корпус прямой; первая половина цикла — правая нога назад, вторая — левая */
+function poseLunge(J,ph){const D=RAD,p=((ph%1)+1)%1,back=p<.5?'R':'L',x=(p%.5)/.5,w=Math.pow(Math.sin(Math.PI*x),2);
+  const M0=rootM(M4.Rx(4*w*D),J.hc,[0,J.hc[1]-37*w,J.hc[2]-21*w]),M=spineM(J,M0,1*w*D,1*w*D,-4*w*D);
+  const legs=legsBoth((sd,g)=>{const S=p=>sd==='R'?p:mirX(p),bk=sd===back,A=bk?[g*8.5,J.ankle[1]+5.5*w,J.ankle[2]-70*w]:[g*8.5,J.ankle[1],J.ankle[2]+4*w],pf=bk?52*w:0;
+    return legIK(J,M0,sd,A,[g*.08,0,1],M4.mul(M4.T(A),M4.mul(M4.mul(M4.Ry(g*5*D),M4.Rx(pf*D)),M4.T(V3.mul(S(J.ankle),-1)))))});
+  const arms=armsBoth((sd,g)=>armFK(J,M[2],sd,{flex:(6+10*w)*D,abd:(12+16*w)*D,elb:(16+26*w)*D,pro:90*D,proF:40*D,curl:40*D}));
+  const out=pack(M,legs,arms);for(const sd of ['R','L'])if(sd===back){const tp=[sd==='R'?-9.5:9.5,.8,8];out[sd][10]=M4.mul(legs[sd][2],M4.about(M4.Rx(-52*w*D),tp))}
+  return out}
+poseLunge.cyc=1;
+/* бой с тенью: левая нога впереди, колени мягкие, руки у подбородка; прямой левой на «раз», правой — на «три» с доворотом таза */
+function poseBox(J,ph){const D=RAD,bump=(a)=>{const x=(((ph-a)%1)+1)%1;return x<.3?Math.pow(Math.sin(Math.PI*x/.3),2):0},jab=bump(.02),crs=bump(.52),bob=1.2*Math.sin(4*Math.PI*ph);
+  const yaw=(-24+16*crs-6*jab)*D,R=M4.mul(M4.Ry(yaw),M4.Rx(7*D)),M0=rootM(R,J.hc,[0,J.hc[1]-5.5+bob,-4]),M=spineM(J,M0,1*D,(2+2*crs)*D,-7*D);
+  const ft=sd=>sd==='L'?[13,J.ankle[1],11]:[-12,J.ankle[1]+3.5,-24];
+  const legs=legsBoth((sd,g)=>{const S=p=>sd==='R'?p:mirX(p),A=ft(sd),fr=sd==='L'?-18:-38,pf=sd==='L'?0:22;
+    return legIK(J,M0,sd,A,[Math.sin(fr*D)+g*.25,0,Math.cos(fr*D)],M4.mul(M4.T(A),M4.mul(M4.mul(M4.Ry(fr*D),M4.Rx(pf*D)),M4.T(V3.mul(S(J.ankle),-1)))))});
+  const arms=armsBoth((sd,g)=>{const e=sd==='L'?jab:crs,gd=[g*8.5,150,17],pn=[g*1.5,139,58+(sd==='R'?4:0)],B=[gd[0]+(pn[0]-gd[0])*e,gd[1]+(pn[1]-gd[1])*e,gd[2]+(pn[2]-gd[2])*e],G=M4.pt(M[2],B);
+    return armGrip(J,M[2],sd,G,V3.nrm(M4.dir(M[2],[g*.85,-1,-.35+.5*e])),(40+50*e)*D,u=>V3.nrm(M4.dir(M[2],[-g*(1-e),-e,0])),0,M4.dir(M[2],[0,.3+-.3*e,1]),125*D)});
+  return pack(M,legs,arms)}
+poseBox.cyc=1;
 function poseCrunch(J,s){const e=ease(s),D=RAD,M0=rootM(M4.Rx(-Math.PI/2),[0,130,-12.4],[0,1.6,-36]),M=spineM(J,M0,6*e*D,30*e*D,6*e*D+4*D);
   const legs=legsBoth((sd,g)=>legIK(J,M0,sd,[g*13,J.ankle[1]+.9,45],[g*.15,1,.25],M4.T(V3.sub([g*13,J.ankle[1]+.9,45],sd==='R'?J.ankle:mirX(J.ankle)))));
   const M3=M[3],arms=armsBoth((sd,g)=>armGrip(J,M[2],sd,M4.pt(M3,[g*10.4,156,3]),V3.add(M4.dir(M3,[g,0,0]),M4.dir(M3,[0,-.3,.2])),80*D,M4.dir(M3,[-g,0,0]),0,M4.dir(M3,[0,1,0]),15*D));
@@ -3230,7 +3333,12 @@ const T3D={'Приседания со штангой':{f:poseSquat,yaw:.66},'Р�
   'Гиперэкстензия':{f:poseHyperext,yaw:-1.35,pitch:.25,cy:.42,fit:.6,cz:15},'Ягодичный мост со штангой':{f:poseHipThrust,yaw:-1.1,pitch:.3,cy:.22,fit:.55,cz:10},
   'Французский жим лёжа':{f:poseSkull,yaw:-1.,pitch:.42,cy:.36,fit:.6,cz:-8},
   'Скручивания корпуса лёжа на полу':{f:poseCrunch,yaw:1.1,pitch:.38,cy:.1,fit:.5,cz:-8},
-  'Бег':{f:poseRun,yaw:-1.2,cy:.5,fit:.6,ms:1100}},T3={api:null};
+  'Бег':{f:poseRun,yaw:-1.2,cy:.5,fit:.6,ms:1100},
+  'Прыжки «звёздочка»':{f:poseJack,yaw:-.25,cy:.52,fit:.62,ms:1000},
+  'Высокие колени на месте':{f:poseHighKnees,yaw:-1.0,cy:.5,fit:.6,ms:800},
+  'Приседания без веса':{f:poseAirSquat,yaw:.66,ms:2400},
+  'Выпады назад попеременно':{f:poseLunge,yaw:-1.15,cy:.46,fit:.6,ms:3200},
+  'Бой с тенью':{f:poseBox,yaw:-.55,cy:.55,fit:.6,ms:1400}},T3={api:null};
 const t3dOk=n=>!!(T3D[n]&&B3D.api&&B3D.api.skin&&B3D.buf);
 function t3dKill(){if(T3.api){try{T3.api.destroy()}catch(e){}T3.api=null}}
 function t3dMount(){t3dKill();const slot=document.getElementById('t3d-slot');if(!slot)return;const n=slot.dataset.n,e=LIB[n]||{};if(!t3dOk(n))return;
@@ -3777,6 +3885,7 @@ function openSheet(kind,arg){
   else if(kind==='weekly')h=sheetWeekly();
   else if(kind==='profile')h=sheetProfile();
   else if(kind==='intro')h=sheetIntro();
+  else if(kind==='hiit')h=sheetHiit();
   else if(kind==='review')h=sheetReview(arg)+wrevBlock(P());
   else if(kind==='progress')h=sheetProgress();
   else if(kind==='food')h=sheetFood(arg||'Перекус');
@@ -3822,7 +3931,7 @@ function openSheet(kind,arg){
   if(kind==='src'&&arg)document.getElementById('src-'+arg)?.scrollIntoView({block:'center'});else $('#sheet .pn').scrollTop=0;
 }
 const noMotion=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-function closeSheet(){t3dKill();const sh=$('#sheet'),was=sh.classList.contains('on');sh.classList.remove('on','in');sh.setAttribute('aria-hidden','true');clearTimeout(ui._sht);if(was&&!noMotion()){sh.classList.add('out');ui._sht=setTimeout(()=>sh.classList.remove('out'),210)}}
+function closeSheet(){t3dKill();if(ui.hi&&ui.hi.ph!=='done'&&ui.hi.left==null&&ui.sheetKind==='hiit'){ui.hi.left=hiLeft();clearInterval(HT)}const sh=$('#sheet'),was=sh.classList.contains('on');sh.classList.remove('on','in');sh.setAttribute('aria-hidden','true');clearTimeout(ui._sht);if(was&&!noMotion()){sh.classList.add('out');ui._sht=setTimeout(()=>sh.classList.remove('out'),210)}}
 /* лёгкая отдача в Telegram: выбор — щелчок, главное действие — толчок */
 const hap=t=>{try{const H=tg&&tg.HapticFeedback;if(!H)return;t==='sel'?H.selectionChanged():H.impactOccurred(t)}catch(e){}};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button,summary');if(!b||b.disabled)return;if(b.tagName==='SUMMARY'){b.parentElement.classList.add('jo');hap('sel');return}if(/^lv-/.test(b.id||''))return;if(b.closest('nav')||b.closest('.seg')||b.matches('.chip,.pchip,.fitp,[aria-pressed]'))hap('sel');else if(b.matches('.btn:not(.sec2)'))hap('light')},true);
