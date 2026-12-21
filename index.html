@@ -1734,29 +1734,40 @@ const plannedToday=p=>trainDays(p).includes(dow());
 /* следующий силовой день: «завтра», «в среду» */
 const DOWV=['в воскресенье','в понедельник','во вторник','в среду','в четверг','в пятницу','в субботу'];
 const nextTrain=p=>{const t=trainDays(p);for(let i=1;i<=7;i++){const d=(dow()+i)%7;if(t.includes(d))return i===1?'завтра':DOWV[d]}return ''};
-function restCard(p,g){const yo=yogaDays(p).includes(dow()),yd=p.workouts.some(w=>w.d===today()&&w.type==='Йога'),ca=cardioDays(p).includes(dow());
-  if(yo){const yw=p.workouts.filter(w=>w.d===today()&&w.type==='Йога'),ym=yw.reduce((a,w)=>a+(+w.dur||0),0),k=ui.ySel??0,c=YEX[k];
-    return `<div class="card restd cxd"><p class="s13 mute">Сегодня по плану</p><h2>${yw.length?'Йога сделана ✓':'Йога'}</h2>
-      <p class="s13 mute" style="margin-top:4px">${yw.length?`Записано ${ym} мин. Силовая ${nextTrain(p)}.`:`Гибкость, баланс и восстановление. Кардио она не заменяет. Силовая ${nextTrain(p)}.`}</p>
+const DOWN=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+/* карточка дня: сегодня или день, выбранный в календаре недели (x из weekSched) */
+function restCard(p,g,x){const day=x?x.date:today(),dw=new Date(day+'T12:00:00').getDay(),isT=day===today(),fut=day>today(),
+    yo=x?!!x.yoga:yogaDays(p).includes(dw),ca=x?!!x.cardio:cardioDays(p).includes(dw),tp=x?x.tpl:null;
+  const dv=DOWV[dw],head=isT?'Сегодня по плану':`${dv[0].toUpperCase()+dv.slice(1)}${fut?'':' было'} по плану`,back=isT?'':link(`data-wksel="${today()}"`,'‹ К сегодня');
+  const later=`<p class="s13 mute" style="text-align:center;margin-top:10px">Отметить можно в этот день</p>`;
+  if(tp){const done=x.done;
+    return `<div class="card restd"><p class="s13 mute">${head}</p><h2>${done?'Сделано ✓ ':''}${esc(tp.t)}</h2><p class="meta num" style="margin-top:4px">${tp.ex.length} ${plural(tp.ex.length,['упражнение','упражнения','упражнений'])}</p>
+      <div class="hm">${[...new Set(tp.ex.map(e=>e.m))].slice(0,5).map(m=>`<span>${esc(m)}</span>`).join('')}</div>
+      ${done?'':`<button class="btn" data-pick="${tp.id}" style="--c:var(--orange);margin-top:12px">Сделать сегодня</button>`}
+      <div class="links" style="justify-content:center;margin-top:10px">${back}</div></div>`}
+  if(yo){const yw=p.workouts.filter(w=>w.d===day&&w.type==='Йога'),ym=yw.reduce((a,w)=>a+(+w.dur||0),0),k=ui.ySel??0,c=YEX[k];
+    return `<div class="card restd cxd"><p class="s13 mute">${head}</p><h2>${yw.length?'Йога сделана ✓':'Йога'}</h2>
+      <p class="s13 mute" style="margin-top:4px">${yw.length?`Записано ${ym} мин.`:`Гибкость, баланс и восстановление. Кардио она не заменяет.`}${isT?` Силовая ${nextTrain(p)}.`:''}</p>
       <div class="cxg">${YEX.map(([ic,t],i)=>`<button class="cxt yx" data-ysel="${i}" aria-pressed="${i===k}">${I3(ic,34)}<span>${t}</span></button>`).join('')}</div>
       <div class="cxi"><b>${c[1]} · ${c[2]} мин</b><small>${c[3]}</small></div>
-      <button class="btn${yw.length?' sec2':''}" data-yrec="${k}" style="--c:var(--teal);margin-top:10px">Отметить ${c[2]} мин</button>
-      <div class="links" style="justify-content:center;margin-top:10px">${yw.length?link(`data-yoga="${today()}"`,'Отменить отметку'):''}${link('data-quick="breath"','Дыхание 5 минут')}${link('data-restgo="1"','Всё равно силовая')}</div>
+      ${fut?later:`<button class="btn${yw.length?' sec2':''}" data-yrec="${k}" data-day="${day}" style="--c:var(--teal);margin-top:10px">Отметить ${c[2]} мин</button>`}
+      <div class="links" style="justify-content:center;margin-top:10px">${yw.length?link(`data-yoga="${day}"`,'Отменить отметку'):''}${isT?link('data-quick="breath"','Дыхание 5 минут')+link('data-restgo="1"','Всё равно силовая'):back}</div>
       <p class="note" style="margin-top:8px">${R('garber')}</p></div>`}
-  if(ca&&!yo){const cw=p.workouts.filter(w=>w.d===today()&&CARDIO_T.includes(w.type)),mins=cw.reduce((a,w)=>a+(+w.dur||0),0),k=ui.cxSel??0,c=CEX[k];
-    return `<div class="card restd cxd"><p class="s13 mute">Сегодня по плану</p><h2>${cw.length?`Кардио сделано ✓`:'Кардио'}</h2>
-      <p class="s13 mute" style="margin-top:4px">${cw.length?`Записано ${mins} мин. Силовая ${nextTrain(p)}.`:`Выберите, чем заняться. Силовая ${nextTrain(p)}.`}</p>
+  if(ca){const cw=p.workouts.filter(w=>w.d===day&&CARDIO_T.includes(w.type)),mins=cw.reduce((a,w)=>a+(+w.dur||0),0),k=ui.cxSel??0,c=CEX[k];
+    return `<div class="card restd cxd"><p class="s13 mute">${head}</p><h2>${cw.length?`Кардио сделано ✓`:'Кардио'}</h2>
+      <p class="s13 mute" style="margin-top:4px">${cw.length?`Записано ${mins} мин.`:`Выберите, чем заняться.`}${isT?` Силовая ${nextTrain(p)}.`:''}</p>
       <div class="cxg">${CEX.map(([ic,t],i)=>`<button class="cxt" data-cxsel="${i}" aria-pressed="${i===k}">${I3(ic,34)}<span>${t}</span></button>`).join('')}</div>
       <div class="cxi"><b>${c[1]} · ${c[3]} мин</b><small>${c[4]}</small></div>
-      <button class="btn${cw.length?' sec2':''}" data-cxrec="${k}" style="--c:var(--green);margin-top:10px">Записать ${c[3]} мин</button>
-      <div class="links" style="justify-content:center;margin-top:10px">${k===0?link('data-tech="Бег" data-from="cardio"','Техника бега в 3D'):''}${link('data-restgo="1"','Всё равно силовая')}</div></div>`}
-
-  return `<div class="card restd"><p class="s13 mute">Сегодня по плану</p><h2>${yo?'Йога и отдых от силовых':'Отдых'}</h2><p class="s15" style="color:var(--gr2);margin-top:6px">Восстановление — часть программы. Следующая силовая ${nextTrain(p)}: ${esc(g.t.toLowerCase())}.</p>
-    ${yo?`<button class="btn" data-yoga="${today()}" style="--c:var(--teal)">${yd?'Йога отмечена':'Отметить йогу'}</button>`:''}<div class="links" style="justify-content:center;margin-top:10px">${link('data-restgo="1"','Всё равно потренироваться')}</div></div>`}
+      ${fut?later:`<button class="btn${cw.length?' sec2':''}" data-cxrec="${k}" data-day="${day}" style="--c:var(--green);margin-top:10px">Записать ${c[3]} мин</button>`}
+      <div class="links" style="justify-content:center;margin-top:10px">${k===0?link('data-tech="Бег" data-from="cardio"','Техника бега в 3D'):''}${isT?link('data-restgo="1"','Всё равно силовая'):back}</div></div>`}
+  return `<div class="card restd"><p class="s13 mute">${head}</p><h2>Отдых</h2><p class="s15" style="color:var(--gr2);margin-top:6px">Восстановление — часть программы. ${isT?`Следующая силовая ${nextTrain(p)}: ${esc(g.t.toLowerCase())}.`:''}</p>
+    <div class="links" style="justify-content:center;margin-top:10px">${isT?link('data-restgo="1"','Всё равно потренироваться'):back}</div></div>`}
+/* выбранный в календаре день, если это не сегодня */
+const selDay=p=>{if(!ui.wkSel||ui.wkSel===today())return null;const g=curDay(p);return weekSched(p,g.W).find(x=>x.date===ui.wkSel)||null};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ysel],[data-yrec]');if(!b)return;
-  if(b.dataset.ysel!=null){ui.ySel=+b.dataset.ysel;render()}else{const c=YEX[+b.dataset.yrec];P().workouts.push({d:today(),type:'Йога',title:c[1]==='В студии'?'Хатха-йога':'Йога: '+c[1].toLowerCase(),dur:c[2],ex:[]});toast('Йога отмечена');go()}});
+  if(b.dataset.ysel!=null){ui.ySel=+b.dataset.ysel;render()}else{const c=YEX[+b.dataset.yrec];P().workouts.push({d:b.dataset.day||today(),type:'Йога',title:c[1]==='В студии'?'Хатха-йога':'Йога: '+c[1].toLowerCase(),dur:c[2],ex:[]});toast('Йога отмечена');go()}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cxsel],[data-cxrec]');if(!b)return;
-  if(b.dataset.cxsel!=null){ui.cxSel=+b.dataset.cxsel;render()}else{const c=CEX[+b.dataset.cxrec];ui.cexPre={t:c[2],m:c[3]};ui.cdate=today();openSheet('cardio');ui.cexPre=null}});
+  if(b.dataset.cxsel!=null){ui.cxSel=+b.dataset.cxsel;render()}else{const c=CEX[+b.dataset.cxrec];ui.cexPre={t:c[2],m:c[3]};ui.cdate=b.dataset.day||today();openSheet('cardio');ui.cexPre=null}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-restgo]');if(b){ui.restGo=true;render()}});
 let GEN=null;
 function curDay(p){if(!GEN||GEN.d!==today()||GEN.k!==JSON.stringify([p.goal,p.trainN,styleOf(p),readiness(p).lv,p.workouts.length,trainDays(p),yogaDays(p),p.pick&&p.pick.d===today()?p.pick.tpl:0,liveOn(p)]))GEN={d:today(),k:JSON.stringify([p.goal,p.trainN,styleOf(p),readiness(p).lv,p.workouts.length,trainDays(p),yogaDays(p),p.pick&&p.pick.d===today()?p.pick.tpl:0,liveOn(p)]),g:genToday(p)};return GEN.g}
@@ -1895,7 +1906,7 @@ function sheetSettings(){const p=P(),G=goalOf(p),td=trainDays(p),T=targets(p);
    <button class="setr" data-sheet="usage"><span>${IE('📊',26)}</span><b>Что вы открываете</b><small>чтобы убрать лишнее</small></button>
   </div>
   <details style="margin-top:12px"><summary class="s15 mute">Данные</summary><div class="body"><button class="btn sec2" id="copy">Скопировать все данные</button><button class="btn sec2" id="reset" style="--c:var(--red)">Вернуть исходные данные</button></div></details>
-  <p class="note num" id="build" style="text-align:center">Версия от 21.12, 13:02</p>`}
+  <p class="note num" id="build" style="text-align:center">Версия от 21.12, 13:19</p>`}
 /* Легенда дизайн-системы: собрана из тех же классов, что и приложение, поэтому не расходится с ним */
 function sheetLegend(){const row=(a,t,d)=>`<div class="lgr"><div>${a}</div><div><b>${t}</b><small>${d}</small></div></div>`,sw=c=>`<i class="lgsw" style="--c:${c}"></i>`,bd=(c,t)=>`<span class="badge ${c}">${t}</span>`;
   return `<h2 id="sh-t">Обозначения</h2><p class="s15" style="margin:4px 0 0;color:var(--t2)">Один и тот же знак значит одно и то же на всех экранах.</p>
@@ -2069,8 +2080,8 @@ function vTrain(){
     ${adviceCard('train')}
     ${weekCard(p,false)}
     ${g.R.lv==='low'?`<p class="hint" style="color:var(--yellow);margin-top:10px">${IE('🌙',16)} Облегчённый день: ${g.R.why}</p>`:''}
-    ${!plannedToday(p)&&!ui.restGo?restCard(p,g):''}<div class="card hero"${!plannedToday(p)&&!ui.restGo?' hidden':''}><p class="s13 mute">${plannedToday(p)?'Сегодня по плану':yogaDays(p).includes(dow())?'Сегодня по плану йога, но можно и силовую':'Сегодня по плану отдых, но можно и сейчас'}</p><h2>${esc(g.t)}</h2><p class="meta num">${g.ex.length} упражнений · ${all.length} подходов · ~${Math.round(leftSec(p,true)/300)*5} мин</p><div class="hm">${[...new Set(g.ex.map(e=>e.m))].slice(0,5).map(m=>`<span>${esc(m)}</span>`).join('')}</div>${ssPairs(g,ord(p)).length||dr.ss?`<button class="sstog" id="ss-tog" role="switch" aria-checked="${!!dr.ss}"><i></i><span>Мало времени: суперсеты<small>${dr.ss?dr.ss.map(([a,b])=>`${esc(g.ex[a].n)} + ${esc(g.ex[b].n)}`).join('; '):'Тренировка короче, результат тот же'}</small></span></button>`:''}<button class="btn" id="lv-start">Начать тренировку</button>${dr.ss?`<p class="note" style="text-align:center">Каждый подход отмечается отдельно. Тяжёлые упражнения со штангой и на ноги идут без пары. ${R('zhang')}</p>`:''}</div>
-    ${!plannedToday(p)&&!ui.restGo?'':fold('exlist','var(--orange)','train','Упражнения',`${g.ex.length}`,`<div class="exfold">${exRows(p,false)}</div><p class="s13 mute" style="text-align:center;margin:8px 0 0">Нажмите на упражнение: техника, мышцы, видео и замена. Потяните за ≡, чтобы переставить.</p>`)}
+    ${(()=>{const x=selDay(p);return x?restCard(p,g,x):!plannedToday(p)&&!ui.restGo?restCard(p,g):''})()}<div class="card hero"${selDay(p)||(!plannedToday(p)&&!ui.restGo)?' hidden':''}><p class="s13 mute">${plannedToday(p)?'Сегодня по плану':yogaDays(p).includes(dow())?'Сегодня по плану йога, но можно и силовую':cardioDays(p).includes(dow())?'Сегодня по плану кардио, но можно и силовую':'Сегодня по плану отдых, но можно и сейчас'}</p><h2>${esc(g.t)}</h2><p class="meta num">${g.ex.length} упражнений · ${all.length} подходов · ~${Math.round(leftSec(p,true)/300)*5} мин</p><div class="hm">${[...new Set(g.ex.map(e=>e.m))].slice(0,5).map(m=>`<span>${esc(m)}</span>`).join('')}</div>${ssPairs(g,ord(p)).length||dr.ss?`<button class="sstog" id="ss-tog" role="switch" aria-checked="${!!dr.ss}"><i></i><span>Мало времени: суперсеты<small>${dr.ss?dr.ss.map(([a,b])=>`${esc(g.ex[a].n)} + ${esc(g.ex[b].n)}`).join('; '):'Тренировка короче, результат тот же'}</small></span></button>`:''}<button class="btn" id="lv-start">Начать тренировку</button>${dr.ss?`<p class="note" style="text-align:center">Каждый подход отмечается отдельно. Тяжёлые упражнения со штангой и на ноги идут без пары. ${R('zhang')}</p>`:''}</div>
+    ${selDay(p)||(!plannedToday(p)&&!ui.restGo)?'':fold('exlist','var(--orange)','train','Упражнения',`${g.ex.length}`,`<div class="exfold">${exRows(p,false)}</div><p class="s13 mute" style="text-align:center;margin:8px 0 0">Нажмите на упражнение: техника, мышцы, видео и замена. Потяните за ≡, чтобы переставить.</p>`)}
     ${links}</div>`;
   const exDone=o.filter(i=>!exOpen(dr,i)).length;
   return `<div class="wrap" style="--c:var(--orange)">
@@ -2083,7 +2094,7 @@ function vTrain(){
 
 /* события режима тренировки */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||ui.tab!=='train')return;const d=b.dataset,p=P();
-  if(d.pick){if(liveOn(p))return;p.pick={d:today(),tpl:d.pick};GEN=null;save();render();return}
+  if(d.pick){if(liveOn(p))return;p.pick={d:today(),tpl:d.pick};ui.wkSel=null;ui.restGo=true;GEN=null;save();render();return}
   if(b.id==='ss-tog'){if(liveOn(p))return;const on=!draftFor(p).ss;if(ssSet(p,on)===false)toast('В этой тренировке нет подходящих пар');save();render();return}
   if(b.id==='lv-start'){const dr=draftFor(p);dr.live={t0:Date.now()};setGo(p);wake(true);cheer(...praise(PRAISE_START,p));try{T.ctx=T.ctx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}save();render();scrollTo(0,0);return}
   if(!liveOn(p))return;const dr=draftFor(p),g=curDay(p);
