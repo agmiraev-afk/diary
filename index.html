@@ -575,7 +575,7 @@ nav .i3.ln .f{fill-opacity:.14}
 .ch .r{white-space:nowrap;flex:none}.ch .i3{flex:none}.hzx .hzc{align-items:center;gap:8px}.hzt .hzh .i3{width:42px;height:42px}
 /* живые изменения и пустые экраны (lib/alive.js) */
 .h2k{cursor:default}.h2kb{display:flex;align-items:center;gap:14px;flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:0;cursor:pointer}.h2k .plus{border:0;padding:0;font:inherit;font-size:24px;cursor:pointer}
-.hd2{display:flex;align-items:center;gap:12px}.hd2>div{flex:1;min-width:0}.dring{position:relative;flex:none;width:52px;height:52px;padding:0;margin:0 2px 8px 0;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:50%}.dring svg{width:52px;height:52px;display:block}.dring circle{fill:none;stroke:rgba(255,255,255,.12);stroke-width:4.5;stroke-linecap:round}.dring b{position:absolute;inset:0;display:grid;place-items:center;font:600 18px var(--fd)}.dring.full b{color:var(--green)}
+.hd2{display:flex;align-items:center;gap:12px}.hd2>div{flex:1;min-width:0}.dring{position:relative;flex:none;width:52px;height:52px;padding:0;margin:0 2px 8px 0;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:50%}.dring svg{width:52px;height:52px;display:block}.dring circle{fill:none;stroke:rgba(255,255,255,.12);stroke-width:4.5;stroke-linecap:round}.dring b{position:absolute;inset:0;display:grid;place-items:center;font:600 16px var(--fd)}.dring.full b{color:var(--green)}
 .dring.halo::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--green);animation:halo .9s ease-out forwards;pointer-events:none}@keyframes halo{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
 .aend{animation:aend .6s cubic-bezier(.3,1.5,.5,1) both}@keyframes aend{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
 .emp{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 12px 14px}.emp .i3{width:104px;height:104px;margin-bottom:14px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45))}.emp>b{font:600 20px/1.25 var(--fd)}.emp p{font-size:15px;line-height:1.45;color:var(--gr2);margin:6px auto 0;max-width:290px}.emp .btn{margin-top:16px}
@@ -2138,7 +2138,7 @@ function sheetSettings(){const p=P(),G=goalOf(p),td=trainDays(p),T=targets(p);
    <button class="setr" data-sheet="usage"><span>${IE('📊',26)}</span><b>Что вы открываете</b><small>чтобы убрать лишнее</small></button>
   </div>
   <details style="margin-top:12px"><summary class="s15 mute">Данные</summary><div class="body"><button class="btn sec2" id="copy">Скопировать все данные</button><button class="btn sec2" id="reset" style="--c:var(--red)">Вернуть исходные данные</button></div></details>
-  <p class="note num" id="build" style="text-align:center">Версия от 24.12, 17:50</p>`}
+  <p class="note num" id="build" style="text-align:center">Версия от 24.12, 17:57</p>`}
 /* Легенда дизайн-системы: собрана из тех же классов, что и приложение, поэтому не расходится с ним */
 function sheetLegend(){const row=(a,t,d)=>`<div class="lgr"><div>${a}</div><div><b>${t}</b><small>${d}</small></div></div>`,sw=c=>`<i class="lgsw" style="--c:${c}"></i>`,bd=(c,t)=>`<span class="badge ${c}">${t}</span>`;
   return `<h2 id="sh-t">Обозначения</h2><p class="s15" style="margin:4px 0 0;color:var(--t2)">Один и тот же знак значит одно и то же на всех экранах.</p>
@@ -5123,7 +5123,15 @@ function aRun(m,A){if(!A||noMotion()||!m.animate)return;const N=aRead(m);for(con
 
 /* ---------- кольцо дня на главной: три дуги — самочувствие, белок, движение ---------- */
 const DRC=['mint','green','orange'],DRL=2*Math.PI*19,DRA=DRL/3-6.5;
-function dayRing(p){const m=minState(p,today()),S=[m.ci,m.prot,m.act];return `<button class="dring${m.n>=3?' full':''}" data-go="old" data-s="${S.map(x=>x?1:0).join('')}" aria-label="Минимум на сегодня: ${m.n} из 3. Самочувствие, белок, движение"><svg viewBox="0 0 46 46" aria-hidden="true">${DRC.map((c,i)=>{const T=`transform="rotate(${-90+i*120+9.8} 23 23)"`,D=`stroke-dasharray="${DRA.toFixed(1)} ${(DRL-DRA).toFixed(1)}"`;return `<circle cx="23" cy="23" r="19" ${D} ${T}/>${S[i]?`<circle class="f" data-i="${i}" cx="23" cy="23" r="19" style="stroke:var(--${c})" ${D} ${T}/>`:''}`}).join('')}</svg><b class="num">${m.n>=3?'✓':m.n}</b></button>`}
+function dayRing(p){const m=minState(p,today()),S=[m.ci,m.prot,m.act];return `<button class="dring${m.n>=3?' full':''}" data-sheet="day" data-s="${S.map(x=>x?1:0).join('')}" aria-label="Минимум на сегодня: ${m.n} из 3. Самочувствие, белок, движение"><svg viewBox="0 0 46 46" aria-hidden="true">${DRC.map((c,i)=>{const T=`transform="rotate(${-90+i*120+9.8} 23 23)"`,D=`stroke-dasharray="${DRA.toFixed(1)} ${(DRL-DRA).toFixed(1)}"`;return `<circle cx="23" cy="23" r="19" ${D} ${T}/>${S[i]?`<circle class="f" data-i="${i}" cx="23" cy="23" r="19" style="stroke:var(--${c})" ${D} ${T}/>`:''}`}).join('')}</svg><b class="num">${m.n>=3?'✓':`${m.n}/3`}</b></button>`}
+/* что стоит за кольцом: три дела дня, каждое можно закрыть прямо отсюда */
+function sheetDay(p){const td=today(),m=minState(p,td),T=targets(p),pr=Math.round(dayMeals(p,td).reduce((a,x)=>a+(x.p||0),0)),need=Math.ceil(T.protein*.8),h=(p.habits||{})[td]||{},w=p.workouts.filter(x=>x.d===td),tr=plannedToday(p)&&!m.act;
+  const row=(ok,ic,c,t,s,btn)=>`<div class="pr">${I3(ic,34)}<span><b>${t}</b><small>${s}</small></span>${ok?`<em style="color:var(--${c})">✓</em>`:btn}</div>`,B=(a,t)=>`<button class="chip" style="--c:var(--blue)" ${a}>${t}</button>`;
+  return `<h2 id="sh-t">Три дела на сегодня</h2><p class="s15 mute" style="margin:4px 0 14px">${m.n>=3?'Всё сделано, день засчитан.':`Сделано ${m.n} из 3. Закройте все три, и день засчитается, даже если остальное не успели.`}</p>
+  <div class="prs">${row(m.ci,'sun','mint','Самочувствие',m.ci?'отмечено':'настроение, сон, стресс, 1 минута',B('data-sheet="ci"','Отметить'))}${row(m.prot,'steak','green','Белок',pr>=need?`${pr} из ${T.protein} г`:m.prot?'отмечен вручную':`${pr} из ${T.protein} г, засчитывается с ${need} г`,B(`data-addfood="${nowMeal(p)}"`,'Записать'))}${row(m.act,tr?'kb':'walk','orange','Движение',w.length?esc(w.map(x=>x.title||x.type).join(', ')):m.act?(h.walk?'прогулка':h.steps?'8 тыс. шагов':'отмечено'):tr?'тренировка по плану':'прогулка, йога или любая тренировка',tr?B('data-go="train"','Начать'):B('data-dwalk="1"','Была прогулка'))}</div>
+  ${h.walk&&!w.length?'<div class="links" style="margin-top:12px"><button class="lnk" data-dwalk="0">Убрать прогулку</button></div>':''}<button class="btn sec2" data-close="1" style="margin-top:14px">Закрыть</button>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dwalk]');if(!b)return;const p=P(),d=today();p.habits[d]=p.habits[d]||{};p.habits[d].walk=b.dataset.dwalk==='1';hap('sel');go();openSheet('day')});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#sheet .prs [data-go]'))closeSheet()});
 /* дуга дорисовывается при первом показе после отметки, даже если отметили на другой вкладке */
 function aDay(){const r=document.querySelector('.dring');if(!r)return;const s=r.dataset.s,k=ui.who||'me',id=k+today(),o=ui._dr;ui._dr={id,s};if(!o||o.id!==id||o.s===s||noMotion()||!r.animate)return;
   const L=[...r.querySelectorAll('.f')].filter(c=>o.s[+c.dataset.i]==='0');if(!L.length)return;
@@ -6020,6 +6028,7 @@ function openSheet(kind,arg){
   else if(kind==='rxnew')h=sheetRxNew(arg);
   else if(kind==='mus')h=sheetMus(P());
   else if(kind==='path')h=sheetPath(P());
+  else if(kind==='day')h=sheetDay(P());
   else if(kind==='hl')h=sheetHl(P(),arg);
   else if(kind==='sedit')h=sheetSedit(+arg);
   else if(kind==='meal')h=sheetMeal(arg);
