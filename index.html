@@ -2083,6 +2083,7 @@ function sheetSettings(){const p=P(),G=goalOf(p),td=trainDays(p),T=targets(p);
    <div class="setr"><span><i style="display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--red)"></i></span><b>Красные точки</b><div class="chips" style="margin-top:6px">${[['1','Только главное'],['0','Все дела']].map(([k,t])=>`<button class="pchip" data-minday="${k}" aria-pressed="${(p.minDay!==false)===(k==='1')}">${t}</button>`).join('')}</div><small>Главное: тренировка, еда и воскресный замер</small></div>
    <div class="setr"><span>${I3('tooth',26)}</span><b>Почистить зубы вечером</b><div class="chips" style="margin-top:6px">${[['off','Выкл'],['21:30','21:30'],['22:30','22:30'],['23:30','23:30']].map(([k,t])=>`<button class="pchip" data-teeth="${k}" aria-pressed="${teethAt(p)===k}">${t}</button>`).join('')}</div><small>Напоминание от бота и строка на главной после 20:00</small></div>
    <div class="setr"><span>${IE('🧩',26)}</span><b>Формат тренировок</b><div class="chips" style="margin-top:6px">${[['split','Сплит по группам мышц'],['full','Всё тело']].map(([k,t])=>`<button class="pchip" data-tstyle="${k}" aria-pressed="${styleOf(p)===k}">${t}</button>`).join('')}</div></div>
+   <button class="setr" data-sheet="push"><span>${I3('chat',26)}</span><b>Напоминания бота</b><small>проверить, приходят ли</small></button>
    <button class="setr" data-sheet="profile"><span>${IE('👤',26)}</span><b>Профиль</b><small>рост ${p.profile?.height??'—'} см</small></button>
    <button class="setr" data-sheet="export"><span>${IE('📤',26)}</span><b>Отчёт для Claude</b><small>данные и отзывы одним файлом</small></button>
    <button class="setr" data-sheet="import"><span>${IE('📥',26)}</span><b>Ответ Claude</b><small>применить корректировки</small></button>
@@ -2092,7 +2093,7 @@ function sheetSettings(){const p=P(),G=goalOf(p),td=trainDays(p),T=targets(p);
    <button class="setr" data-sheet="usage"><span>${IE('📊',26)}</span><b>Что вы открываете</b><small>чтобы убрать лишнее</small></button>
   </div>
   <details style="margin-top:12px"><summary class="s15 mute">Данные</summary><div class="body"><button class="btn sec2" id="copy">Скопировать все данные</button><button class="btn sec2" id="reset" style="--c:var(--red)">Вернуть исходные данные</button></div></details>
-  <p class="note num" id="build" style="text-align:center">Версия от 24.12, 14:45</p>`}
+  <p class="note num" id="build" style="text-align:center">Версия от 24.12, 15:50</p>`}
 /* Легенда дизайн-системы: собрана из тех же классов, что и приложение, поэтому не расходится с ним */
 function sheetLegend(){const row=(a,t,d)=>`<div class="lgr"><div>${a}</div><div><b>${t}</b><small>${d}</small></div></div>`,sw=c=>`<i class="lgsw" style="--c:${c}"></i>`,bd=(c,t)=>`<span class="badge ${c}">${t}</span>`;
   return `<h2 id="sh-t">Обозначения</h2><p class="s15" style="margin:4px 0 0;color:var(--t2)">Один и тот же знак значит одно и то же на всех экранах.</p>
@@ -4962,7 +4963,7 @@ function healthLinks(p){const A=dietAvg(p),lim=hssLim(p),out=[],r1=x=>n1(+x.toFi
 const hlHome=p=>healthLinks(p).filter(x=>x.home);
 
 /* ---------- карточки внимания: только когда есть повод ---------- */
-function attn(p,mini){const L=[],ms=measureState(p),bp=[...p.body].filter(r=>r.sys!=null).sort(byDate).pop(),age=bp?daysBetween(bp.d,today()):null,hi=bp&&(bp.sys>=120||bp.dia>=70),lw=weights(p).pop();
+function attn(p,mini){const L=[pnHome()].filter(Boolean),ms=measureState(p),bp=[...p.body].filter(r=>r.sys!=null).sort(byDate).pop(),age=bp?daysBetween(bp.d,today()):null,hi=bp&&(bp.sys>=120||bp.dia>=70),lw=weights(p).pop();
   hlHome(p).forEach(x=>L.push(`<button class="h2a" style="--k:var(--pink)" ${x.def?`data-mi1="${x.mi}"`:`data-hl="${esc(x.k)}"`}>${I3(x.icn,30)||I3('nhealth',30)}<span><b>${x.def?`${x.t}: ниже нормы`:`${x.t}: ${x.labTxt.replace(/^.*? (?=\d)/,'').replace(/ ммоль.*/,'')}`}</b><small>${x.def?'Обратитесь к врачу. Внутри блюда, которые помогут':`${x.dietTxt.charAt(0).toUpperCase()+x.dietTxt.slice(1)}. Это может поднимать показатель`}</small></span><i>›</i></button>`));
   if(!mini&&(ms==='due'||ms==='overdue'))L.push(`<button class="h2a" style="--k:var(--purple)" data-sheet="weekly">${I3('scale',30)}<span><b>Пора взвеситься</b><small>Утром до еды, вес и талия. ${lw?`Прошлый раз ${fmt(lw.d)}, ${n1(lw.weight)} кг`:'Первый замер'}</small></span><i>›</i></button>`);
   if(bp&&age>(hi?7:30))L.push(`<button class="h2a" style="--k:var(--red)" data-sheet="body">${I3('nhealth',30)}<span><b>Измерьте давление и пульс</b><small>Прошлый раз ${bp.sys}/${bp.dia}, ${age} дн. назад</small></span><i>›</i></button>`);
@@ -5343,6 +5344,29 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='hq-meds'||t.id==='hq-ill'){ui.hq={...(ui.hq||hqOf(P())),[t.id.slice(3)]:t.value}}});
 /* переход к свёрнутому блоку: раскрываем его */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fopen]');if(b){ui.open=ui.open||{};ui.open[b.dataset.fopen]=true}},true);
+
+/* ================= напоминания бота: проверка из приложения ================= */
+const PNK={teeth:'Зубы',last:'Тренировка ещё не отмечена',train:'День тренировки',cardio:'День кардио',ci:'Самочувствие',streak:'Серия',min0:'Минимум дня',min2:'Минимум дня',protein:'Белок',meas_sat:'Завтра замер',meas_sun:'Замер',export:'Разбор месяца',labs:'Чекап',back:'Возвращение'};
+const pnTime=t=>{const d=new Date(t),k=d.toLocaleDateString('en-CA'),h=d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});return `${k===today()?'сегодня':k===ago(1)?'вчера':fmt(k)} в ${h}`};
+/* расписание ходит раз в полчаса; больше полутора часов тишины — сломано */
+const pnDead=x=>!x.beat||Date.now()-new Date(x.beat)>54e5;
+async function pnLoad(test){ui.pn={...(ui.pn||{}),busy:1,err:null};pnDraw();try{const x=await api(test?'pushtest':'push');ui.pn={...x,busy:0,at:Date.now()}}catch(e){ui.pn={busy:0,err:e.message}}pnDraw()}
+const pnDraw=()=>{const e=document.getElementById('pn');if(e)e.innerHTML=pnBody();};
+function pnBody(){const x=ui.pn||{};if(!REMOTE)return '<p class="s15" style="margin-top:10px;color:var(--gr2)">Проверка работает, когда дневник открыт из бота в Telegram.</p>';
+  if(x.busy&&x.last===undefined&&!x.err)return '<p class="s15 mute" style="margin-top:10px">Проверяю…</p>';
+  if(x.err)return `<div class="card" style="background:var(--card2)"><b style="color:var(--orange)">Проверить не получилось</b><p class="s15" style="margin-top:6px">${/unknown action/.test(x.err)?'Функция api в Supabase старая. Замените её код новым api.ts и нажмите Deploy.':esc(x.err)}</p></div>`;
+  const dead=pnDead(x),L=(x.last||[]).filter(n=>!n.kind.startsWith('fail-')),F=(x.last||[]).find(n=>n.kind.startsWith('fail-')&&(!L[0]||n.sent_at>L[0].sent_at)),T=x.test,fc=F&&F.kind.slice(5),bad=c=>+c===403?'Telegram не даёт боту писать вам. Откройте чат с ботом и нажмите «Старт».':+c===401||+c===404?'Telegram не принимает токен. Проверьте секрет BOT_TOKEN в Supabase.':+c===0?'Нет связи с Telegram, попробуйте позже.':`Telegram ответил ошибкой ${esc(String(c))}.`;
+  return `<div class="card" style="background:var(--card2)"><b style="font-size:17px;color:var(--${dead?'red':'green'})">${dead?'Расписание не работает':'Расписание работает'}</b><p class="s15 num" style="margin-top:4px;color:var(--gr2)">${x.beat?`Последний запуск ${pnTime(x.beat)}`:'Запусков ещё не было. Если вы только что обновили функцию, подождите до :01 или :31.'}</p>
+   ${dead?'<p class="s15" style="margin-top:8px">Supabase → SQL Editor → вставьте файл 4_check.sql → Run. В последней строке будет причина и что сделать.</p>':''}</div>
+  ${T!=null?`<p class="s15" style="margin-top:12px;color:var(--${T===200?'green':'red'})">${T===200?'Пробное сообщение отправлено, посмотрите чат с ботом. Если звука нет, проверьте, не выключены ли уведомления этого чата.':bad(T)}</p>${x.button===false?'<p class="s15" style="margin-top:6px;color:var(--orange)">Кнопка «Открыть дневник» не прошла: проверьте адрес в секрете APP_URL.</p>':''}`:F?`<p class="s15 num" style="margin-top:12px;color:var(--orange)">${pnTime(F.sent_at)} сообщение не дошло. ${bad(fc)}</p>`:''}
+  <button class="btn" id="pn-test" style="--c:var(--blue);margin-top:12px"${x.busy?' disabled':''}>${x.busy?'Отправляю…':'Прислать пробное сообщение'}</button>
+  <p class="s13 mute" style="margin-top:16px">Последние сообщения вам</p>${L.length?L.slice(0,6).map(n=>`<div class="row"><span class="grow s15">${n.kind.startsWith('rx-')?'Назначение врача':PNK[n.kind]||esc(n.kind)}</span><span class="s13 mute num">${pnTime(n.sent_at)}</span></div>`).join(''):'<p class="s15" style="margin-top:4px">Пока не было.</p>'}`}
+function sheetPush(){return `<h2 id="sh-t">Напоминания бота</h2><div id="pn">${pnBody()}</div>
+  <details style="margin-top:14px"><summary class="s15 mute">Когда бот пишет</summary><div class="body s15"><p>13:00 — самочувствие, если не отмечено.</p><p>18:00 — тренировка или кардио по плану.</p><p>20:30 — если тренировка так и не отмечена.</p><p>21:00 — минимум дня или белок.</p><p>Вечером — зубы, время в настройках.</p><p>Суббота 19:00 и воскресенье 11:00 — замер.</p><p>9:00, 13:00 и 20:00 — назначения врача.</p><p>Обычных сообщений не больше двух в день, не считая зубов, назначений и 20:30. Если всё сделано, бот молчит.</p></div></details>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b)return;if(b.id==='pn-test')pnLoad(true);else if(b.dataset.sheet==='push'&&REMOTE)setTimeout(()=>pnLoad(false),0)});
+/* владельцу: тихая проверка после запуска, на главной строка появляется только если расписание молчит */
+let PNST=null;setTimeout(async()=>{if(!REMOTE||myRole!=='me')return;try{PNST=await api('push');if(pnDead(PNST)&&ui.tab==='sum'&&!document.querySelector('#sheet.on'))render()}catch(e){}},6000);
+const pnHome=()=>PNST&&pnDead(PNST)&&myRole==='me'&&ui.who==='me'?`<button class="h2a" style="--k:var(--orange)" data-sheet="push">${I3('chat',30)}<span><b>Напоминания не приходят</b><small>${PNST.beat?`Бот молчит с: ${pnTime(PNST.beat)}`:'Расписание ни разу не запускалось'}</small></span><i>›</i></button>`:'';
 
 
 /* ---------- минимум дня ---------- */
@@ -5797,6 +5821,7 @@ function openSheet(kind,arg){
     <div class="g2" style="margin-top:14px"><div><label for="ci-sleep">Сон, часов</label><input id="ci-sleep" class="num" inputmode="decimal" value="${s?.sleep!=null?n1(s.sleep):''}"></div><div><label for="ci-steps">Шаги</label><input id="ci-steps" class="num" inputmode="numeric" value="${s?.steps??''}"></div></div><div class="g2" style="margin-top:10px"><div><label for="ci-bed">Лёг</label><input id="ci-bed" type="time" value="${s?.bed||''}"></div><div><label for="ci-wake">Встал</label><input id="ci-wake" type="time" value="${s?.wake||''}"></div></div>
     <div style="margin-top:10px"><label for="ci-note">Заметка</label><textarea id="ci-note" rows="2">${esc(s?.note||'')}</textarea></div><button class="btn" style="--c:var(--mint)">Сохранить</button></form>`}
   else if(kind==='lbx')h=sheetLbx(P(),arg);
+  else if(kind==='push')h=sheetPush();
   else if(kind==='hq')h=sheetHq(P());
   else if(kind==='risk')h=sheetRisk(P());
   else if(kind==='labai')h=sheetLabAi(P(),arg);
