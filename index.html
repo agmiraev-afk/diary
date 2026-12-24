@@ -589,6 +589,9 @@ nav .i3.ln .f{fill-opacity:.14}
 .pms{position:relative;padding-left:22px}.pms::before{content:'';position:absolute;left:5px;top:10px;bottom:22px;width:2px;background:rgba(255,255,255,.14)}.pms>div{position:relative;padding:5px 0 9px}.pms>div::before{content:'';position:absolute;left:-22px;top:9px;width:12px;height:12px;border-radius:50%;background:#636366;box-sizing:border-box}.pms>.br::before{background:var(--teal)}.pms>.on::before{background:var(--pink)}.pms b{display:block;font-size:15px;font-weight:600}.pms span{font-size:14px;color:var(--gr2)}
 .rdy td small,.rdy .tl small{display:block;font-size:13px;line-height:1.35;color:var(--gr);font-weight:400;margin-top:2px;text-align:left}.rdy .tl span{min-width:0}.pch .i3{width:56px;height:56px}
 .rstn{text-align:center}.rstn>.i3{width:120px;height:120px;margin:0 auto 8px;display:block}
+/* подключение к чатам (lib/chat.js) */
+.mco{margin:10px 0 0;padding-left:22px;font-size:15px;line-height:1.45;color:var(--gr2)}.mco li{margin:5px 0}
+.mcs{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;min-height:56px;background:var(--card2);border-radius:14px;color:var(--ink);cursor:pointer}.mcs input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--green)}.mcs b{display:block;font-size:15px;font-weight:600}.mcs small{display:block;font-size:13px;color:var(--gr2)}
 </style>
 <div id="timer" role="timer" aria-live="polite"><b class="num" id="tm">0:00</b><span class="lbl" id="tl">Отдых</span><button type="button" id="t15">+15 с</button><button type="button" id="tskip">Готово</button></div>
 <div id="sheet" aria-hidden="true"><div class="bd" data-close="1"></div><div class="pn" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="grab"></div><div id="sh"></div></div></div>
@@ -831,7 +834,7 @@ try{db=JSON.parse(localStorage.getItem(K))}catch(e){}
 if(!db||!db.me)db=seed();
 function migrate(){['me','wife'].forEach(k=>{const p=db[k];p.cart=p.cart||{};if(p.maint==null)p.maint=p.kcalGoal||2000;if(p.vegGoal==null)p.vegGoal=3;p.reviews=p.reviews||[];p.breath=p.breath||[];if(p.goal===undefined)p.goal=null;if(!p.profile)p.profile={sex:k==='wife'?'f':'m',birth:null,height:null};p.feedback=p.feedback||[];p.advice=p.advice||[];if(!p.yogaDays)p.yogaDays=[3];if(!p.trainDays){p.trainDays=[1,4,6];p.trainN=3}p.pantry=p.pantry||{};p.recipeRate=p.recipeRate||{};p.weekSnacks=p.weekSnacks||{};p.exNotes=p.exNotes||{};if(p.week===undefined)p.week=null;});}
 migrate();
-const save=()=>{try{const me_=db[myRole||'me'];me_._ts=Date.now();pubUp(me_);me_.chkNext=chkNextDate(me_)}catch(e){}try{localStorage.setItem(K,JSON.stringify(db))}catch(e){}pushSoon()};
+const save=()=>{try{const me_=db[myRole||'me'];me_._ts=Date.now();pubUp(me_);snapUp(me_);me_.chkNext=chkNextDate(me_)}catch(e){}try{localStorage.setItem(K,JSON.stringify(db))}catch(e){}pushSoon()};
 let ui={who:'me',sday:null,tab:'sum',prog:'p1',day:0,htab:'body',ftab:'rec',rtab:null,open:{},labDate:null,ci:null};
 const P=()=>db[ui.who];
 const other=()=>db[ui.who==='me'?'wife':'me'];
@@ -1116,7 +1119,7 @@ async function boot(start){
     let loc=null,newer=false;try{loc=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
     db={v:4,me:fill(j.me,'me'),wife:fill(j.wife,'wife')};
     const L=loc&&loc[myRole];if(L&&typeof L==='object'&&L._ts&&L._ts>((j[myRole]||{})._ts||0)){db[myRole]=fill(L,myRole);newer=true}
-    migrate();ui.who=myRole;setSync('ok');try{if(pubUp(db[myRole]))newer=true}catch(e){}loadT=Date.now();try{localStorage.setItem(K,JSON.stringify(db))}catch(e){}if(newer)pushSoon()}
+    migrate();ui.who=myRole;setSync('ok');try{if(pubUp(db[myRole]))newer=true}catch(e){}loadT=Date.now();try{localStorage.setItem(K,JSON.stringify(db))}catch(e){}if(newer)pushSoon();if(Array.isArray(j.inbox)&&j.inbox.length)setTimeout(()=>inbTake(j.inbox),600)}
   catch(e){window.__e=e.stack;const inf=e.info||{};
     if(inf.error==='not_allowed')$('#main').innerHTML=`<div class="wrap"><h1 class="title">Почти готово</h1><div class="card" style="--c:var(--blue)">${head('people','Ваш Telegram ID')}<div class="big num">${esc(inf.tg_id)}</div><p class="s15" style="margin-top:8px;color:var(--gr2)">Отправьте этот номер тому, кто вас пригласил. Когда он добавит вас, закройте и снова откройте приложение.</p><button class="btn sec2" id="copyid">Скопировать ID</button></div></div>`;
     else $('#main').innerHTML=`<div class="wrap"><h1 class="title">Нет связи с базой</h1><p class="lead">${esc(inf.error||e.message)}. Покажу то, что сохранено на этом устройстве.</p><button class="btn" id="offline">Открыть офлайн</button></div>`;
@@ -2128,6 +2131,7 @@ function sheetSettings(){const p=P(),G=goalOf(p),td=trainDays(p),T=targets(p);
    <button class="setr" data-sheet="prefs"><span>${I3('food',26)}</span><b>Что я ем и не ем</b><small>влияет на рецепты и меню</small></button>
   </div>
   <h3 class="seth">Связь с Claude</h3><div class="setl">
+   <button class="setr" data-sheet="mcp"><span>${I3('chat',26)}</span><b>Claude и ChatGPT</b><small>${p.mcpOn?'подключено':'спрашивать и записывать в чате'}</small></button>
    <button class="setr" data-sheet="export"><span>${IE('📤',26)}</span><b>Отчёт для Claude</b><small>данные и отзывы одним файлом</small></button>
    <button class="setr" data-sheet="import"><span>${IE('📥',26)}</span><b>Ответ Claude</b><small>применить корректировки</small></button>
    <button class="setr" data-sheet="fbany"><span>${IE('💬',26)}</span><b>Написать отзыв</b><small>${(p.feedback||[]).length} в отчёте</small></button>
@@ -2138,7 +2142,7 @@ function sheetSettings(){const p=P(),G=goalOf(p),td=trainDays(p),T=targets(p);
    <button class="setr" data-sheet="usage"><span>${IE('📊',26)}</span><b>Что вы открываете</b><small>чтобы убрать лишнее</small></button>
   </div>
   <details style="margin-top:12px"><summary class="s15 mute">Данные</summary><div class="body"><button class="btn sec2" id="copy">Скопировать все данные</button><button class="btn sec2" id="reset" style="--c:var(--red)">Вернуть исходные данные</button></div></details>
-  <p class="note num" id="build" style="text-align:center">Версия от 24.12, 21:09</p>`}
+  <p class="note num" id="build" style="text-align:center">Версия от 24.12, 21:58</p>`}
 /* Легенда дизайн-системы: собрана из тех же классов, что и приложение, поэтому не расходится с ним */
 function sheetLegend(){const row=(a,t,d)=>`<div class="lgr"><div>${a}</div><div><b>${t}</b><small>${d}</small></div></div>`,sw=c=>`<i class="lgsw" style="--c:${c}"></i>`,bd=(c,t)=>`<span class="badge ${c}">${t}</span>`;
   return `<h2 id="sh-t">Обозначения</h2><p class="s15" style="margin:4px 0 0;color:var(--t2)">Один и тот же знак значит одно и то же на всех экранах.</p>
@@ -5015,7 +5019,7 @@ function healthLinks(p){const A=dietAvg(p),lim=hssLim(p),out=[],r1=x=>n1(+x.toFi
 const hlHome=p=>healthLinks(p).filter(x=>x.home);
 
 /* ---------- карточки внимания: только когда есть повод ---------- */
-function attn(p,mini){const L=[pnHome()].filter(Boolean),ms=measureState(p),bp=[...p.body].filter(r=>r.sys!=null).sort(byDate).pop(),age=bp?daysBetween(bp.d,today()):null,hi=bp&&(bp.sys>=120||bp.dia>=70),lw=weights(p).pop();
+function attn(p,mini){const L=[pnHome(),inbHome()].filter(Boolean),ms=measureState(p),bp=[...p.body].filter(r=>r.sys!=null).sort(byDate).pop(),age=bp?daysBetween(bp.d,today()):null,hi=bp&&(bp.sys>=120||bp.dia>=70),lw=weights(p).pop();
   hlHome(p).forEach(x=>L.push(`<button class="h2a" style="--k:var(--pink)" ${x.def?`data-mi1="${x.mi}"`:`data-hl="${esc(x.k)}"`}>${I3(x.icn,30)||I3('lab',30)}<span><b>${x.def?`${x.t}: ниже нормы`:`${x.t}: ${x.labTxt.replace(/^.*? (?=\d)/,'').replace(/ ммоль.*/,'')}`}</b><small>${x.def?'Обратитесь к врачу. Внутри блюда, которые помогут':`${x.dietTxt.charAt(0).toUpperCase()+x.dietTxt.slice(1)}. Это может поднимать показатель`}</small></span><i>›</i></button>`));
   if(!mini&&(ms==='due'||ms==='overdue'))L.push(`<button class="h2a" style="--k:var(--purple)" data-sheet="weekly">${I3('scale',30)}<span><b>Пора взвеситься</b><small>Утром до еды, вес и талия. ${lw?`Прошлый раз ${fmt(lw.d)}, ${n1(lw.weight)} кг`:'Первый замер'}</small></span><i>›</i></button>`);
   if(bp&&age>(hi?7:30))L.push(`<button class="h2a" style="--k:var(--red)" data-sheet="body">${I3('bp',30)}<span><b>Измерьте давление и пульс</b><small>Прошлый раз ${bp.sys}/${bp.dia}, ${age} дн. назад</small></span><i>›</i></button>`);
@@ -5221,6 +5225,79 @@ const pathPin=p=>{try{const X=pathOf(p);return X.no?'':`≈ ${pathDur(pathMain(X
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pbf]');if(!b)return;const p=P();p.pathBf=+b.dataset.pbf;save();render();const s=document.getElementById('sh'),y=s?s.scrollTop:0;openSheet('path');if(s)s.scrollTop=y});
 /* кнопка шага внутри шторки ведёт на вкладку: шторку закрываем */
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#sheet .pst [data-go],#sheet .pst [data-go2]'))closeSheet()});
+
+/* ============ дневник в Claude и ChatGPT: записи из чата, личная ссылка ============
+   Сервер (mcp.ts) кладёт записи в ящик inbox, сюда они приходят и добавляются в дневник ровно один раз:
+   p.inb — номера уже разобранных, p.inbLog — что пришло (для проверки и отмены). Отмена знает прежние значения. */
+const AIK=x=>x.aid;
+function inbUndo(p,id){const e=(p.inbLog||[]).find(x=>x.id===id);['meals','workouts','labs'].forEach(k=>{p[k]=p[k].filter(x=>AIK(x)!==id)});
+  if(e&&e.old){const L=e.k==='body'?p.body:p.checkins,r=L.find(x=>x.d===e.d);if(r){Object.entries(e.set).forEach(([k,v])=>{if(k!=='d'&&r[k]===v){if(e.old[k]==null)delete r[k];else r[k]=e.old[k]}});if(Object.keys(r).filter(k=>k!=='d'&&r[k]!=null&&r[k]!=='').length<1)L.splice(L.indexOf(r),1)}}
+  if(e&&e.rep)p.labs.push(...e.rep);p.inbLog=(p.inbLog||[]).filter(x=>x.id!==id)}
+function inbApply(p,L){const done=new Set(p.inb||[]),drop=new Set(L.filter(x=>x.kind==='undo').map(x=>x.data&&x.data.ref));let n=0;p.inbLog=p.inbLog||[];
+  const put=(A,x,k)=>{const d=x.data,r=A.find(q=>q.d===d.d),old={};if(r)Object.keys(d).forEach(q=>{if(r[q]!=null)old[q]=r[q]});if(r)Object.assign(r,d);else A.push({...d});p.inbLog.push({id:x.id,k,d:d.d,t:x.created_at,set:{...d},old})};
+  for(const x of L){if(done.has(x.id))continue;const d=x.data;done.add(x.id);
+    if(!d||typeof d!=='object')continue;
+    if(x.kind==='undo'){if((p.inbLog||[]).some(e=>e.id===d.ref)){inbUndo(p,d.ref);n++}continue}
+    if(drop.has(x.id))continue;n++;
+    if(x.kind==='meal'){const e={g:'',proc:0,...d,aid:x.id};e.score=itemScore(e);p.meals.push(e);p.inbLog.push({id:x.id,k:'meal',d:d.d,t:x.created_at})}
+    else if(x.kind==='workout'){p.workouts.push({ex:[],...d,aid:x.id});p.inbLog.push({id:x.id,k:'workout',d:d.d,t:x.created_at})}
+    else if(x.kind==='body')put(p.body,x,'body');
+    else if(x.kind==='checkin')put(p.checkins,x,'checkin');
+    else if(x.kind==='labs'){const nr=s=>String(s).toLowerCase().trim(),I=(d.items||[]).filter(l=>l&&l.name),rep=p.labs.filter(l=>I.some(q=>q.d===l.d&&nr(q.name)===nr(l.name)));p.labs=p.labs.filter(l=>!rep.includes(l));I.forEach(l=>p.labs.push({...l,aid:x.id}));p.inbLog.push({id:x.id,k:'labs',d:d.d,t:x.created_at,n:I.length,rep})}}
+  p.inb=[...done].slice(-600);p.inbLog=p.inbLog.slice(-40);return n}
+/* порядок важен: сначала дневник сохранён в базе, и только потом записи помечаются разобранными */
+async function inbTake(L){if(!Array.isArray(L)||!L.length||!myRole)return 0;const p=db[myRole],n=inbApply(p,L);if(n)GEN=null;save();
+  try{clearTimeout(syncTimer);setSync('saving');await api('save',p);setSync('ok');await api('ack',L.map(x=>x.id))}catch(e){setSync('error')}
+  if(n){const busy=$('#sheet').classList.contains('on')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');if(!busy)render();toast(`Из чата добавлено: ${n} ${plural(n,['запись','записи','записей'])}`)}return n}
+let inbT=0,inbBusy=false;
+async function inbPull(){if(!REMOTE||!myRole||inbBusy||!db[myRole].mcpOn||document.visibilityState!=='visible'||Date.now()-inbT<15e3)return;inbBusy=true;inbT=Date.now();try{const j=await api('inbox');await inbTake(j.inbox)}catch(e){}inbBusy=false}
+document.addEventListener('visibilitychange',()=>setTimeout(inbPull,400));setInterval(inbPull,60e3);
+
+/* ---------- сводка для чата: цели и план считает приложение, сервер только передаёт ---------- */
+function snapUp(p){if(!p||p!==P())return;const o=p.snap;if(o&&Date.now()-o.at<6e4&&o.goal===goalOf(p).t&&o.d===today())return;
+  const T=targets(p),s={at:Date.now(),d:today(),goal:p.goal?goalOf(p).t:null,targets:{kcal:T.kcal,protein_g:T.protein,fat_g:T.fat,carbs_g:T.carb}};
+  try{const X=pathOf(p);if(!X.no){const [how,M]=pathMain(X);s.path={target_body_fat_percent:X.tf,target_weight_kg:Math.round(X.wt),estimate:`около ${pathDur(M.n)}, ${how}`,percent_now:Math.round(X.B.bf),approximate:true}}}catch(e){}
+  try{const g=curDay(p);s.next={title:g.t,when:plannedToday(p)?'сегодня':nextTrain(p),exercises:g.ex.map(e=>({name:e.n,sets:e.s,reps:e.r,...(e.sug&&e.sug.w?{kg:e.sug.w}:{})}))}}catch(e){}
+  try{const w=p.week&&p.week.days[(new Date().getDay()+6)%7],r=w&&recipeById(w.d);if(r)s.dinner=r.n}catch(e){}
+  p.snap=s}
+
+/* ---------- что пришло из чата ---------- */
+const inbNew=p=>(p.inbLog||[]).filter(x=>!x.ok);
+const inbHome=()=>{const p=P(),n=ui.who===(myRole||'me')?inbNew(p).length:0;return n?`<button class="h2a" style="--k:var(--blue)" data-sheet="inb">${I3('chat',30)}<span><b>Из чата: ${n} ${plural(n,['запись','записи','записей'])}</b><small>Проверьте, всё ли верно</small></span><i>›</i></button>`:''};
+function inbRow(p,e){const F=k=>p[k].filter(x=>AIK(x)===e.id);let t='',s='';
+  if(e.k==='meal'){const m=F('meals')[0];if(!m)return '';t=esc(m.text);s=`${esc(m.meal)}, ${m.kcal} ккал, белок ${Math.round(m.p||0)} г`}
+  else if(e.k==='workout'){const w=F('workouts')[0];if(!w)return '';t=esc(w.title||w.type);s=(w.ex||[]).length?`${w.ex.length} ${plural(w.ex.length,['упражнение','упражнения','упражнений'])}`:`${w.dur||0} мин`}
+  else if(e.k==='body'){t='Замер';s=[['weight','вес','кг'],['waist','талия','см'],['sys','давление',''],['rhr','пульс','']].filter(x=>e.set[x[0]]!=null).map(([k,n,u])=>k==='sys'?`${n} ${e.set.sys}/${e.set.dia}`:`${n} ${n1(e.set[k])}${u?' '+u:''}`).join(', ')}
+  else if(e.k==='checkin'){t='Самочувствие';s=[['mood','настроение'],['energy','энергия'],['stress','стресс'],['anx','тревога'],['sleep','сон']].filter(x=>e.set[x[0]]!=null).map(([k,n])=>`${n} ${n1(e.set[k])}`).join(', ')||'заметка'}
+  else {t='Анализы';s=`${e.n} ${plural(e.n,['показатель','показателя','показателей'])}`}
+  return `<div class="pr"><span><b>${t}</b><small class="num">${e.d===today()?'сегодня':fmt(e.d)}: ${s}</small></span><button class="chip" data-inbdel="${e.id}" style="--c:var(--red)">Убрать</button></div>`}
+function sheetInb(){const p=P(),R=[...(p.inbLog||[])].reverse().slice(0,20).map(e=>inbRow(p,e)).filter(Boolean);return `<h2 id="sh-t">Записано из чата</h2>${R.length?`<p class="s15 mute" style="margin:4px 0 14px">Калории по описанию и фото — оценка ИИ. Еду можно поправить в дневнике питания.</p><div class="prs">${R.join('')}</div><button class="btn" id="inb-ok" style="--c:var(--blue);margin-top:14px">Всё верно</button>`:emp('Plate','Пока ничего','Здесь появится то, что вы запишете через Claude или ChatGPT.')}`}
+
+/* ---------- подключение ---------- */
+async function mcpDo(a,data){ui.mcp={...(ui.mcp||{}),busy:1,err:null};mcpDraw();try{const x=await api(a,data);ui.mcp={...x,busy:0};const p=db[myRole],on=!!x.key;if(p.mcpOn!==on){p.mcpOn=on;save()}}catch(e){ui.mcp={...(ui.mcp||{}),busy:0,err:e.message}}mcpDraw()}
+const mcpDraw=()=>{const e=document.getElementById('mcp');if(e)e.innerHTML=mcpBody()};
+function mcpBody(){const x=ui.mcp||{},b=x.busy?' disabled':'';
+  if(!REMOTE)return '<p class="s15" style="margin-top:12px;color:var(--gr2)">Подключить можно, когда дневник открыт из бота в Telegram.</p>';
+  if(x.err)return `<div class="card" style="background:var(--card2)"><b style="color:var(--orange)">Не получилось</b><p class="s15" style="margin-top:6px">${/unknown action/.test(x.err)?'Функция api в Supabase старая. Замените её код новым api.ts и нажмите Deploy.':x.err==='no_table'?'В базе нет таблиц для подключения. Выполните файл 5_mcp.sql в SQL Editor.':esc(x.err)}</p><button class="btn sec2" data-mcp="mcp" style="margin-top:12px"${b}>Проверить ещё раз</button></div>`;
+  if(x.key===undefined)return '<p class="s15 mute" style="margin-top:12px">Проверяю…</p>';
+  const sw=`<label class="mcs"><input type="checkbox" id="mcp-h"${(ui.mcpH??x.key?.health)?' checked':''}><span><b>Показывать здоровье</b><small>Анализы, давление, самочувствие и назначения врача</small></span></label>`;
+  if(x.link)return `<div class="card" style="background:var(--card2)"><b style="font-size:17px">Ссылка готова</b><p class="s15" style="margin:6px 0 12px;color:var(--gr2)">Скопируйте сейчас: потом её не показать, можно только создать новую.</p><button class="btn" id="mcp-copy" style="--c:var(--blue)">Скопировать ссылку</button></div>
+   <p class="pl">В Claude</p><ol class="mco"><li>Откройте в браузере claude.ai/customize/connectors.</li><li>Add, затем Custom. Если спросит тип, Web.</li><li>Имя «Дневник», в адрес вставьте ссылку. Вход: No sign-in, поля OAuth пустые.</li><li>В новом чате включите коннектор и напишите: «Что у меня сегодня по белку?»</li></ol>
+   <p class="pl">В ChatGPT</p><ol class="mco"><li>Откройте chatgpt.com/plugins в браузере.</li><li>Плюс, затем Add custom MCP server.</li><li>Вставьте ссылку, вход: No authentication.</li></ol>`;
+  if(x.key)return `<div class="card" style="background:var(--card2)"><b style="font-size:17px;color:var(--green)">Ссылка действует</b><p class="s15 num" style="margin-top:4px;color:var(--gr2)">${x.key.used_at?`Последний запрос ${pnTime(x.key.used_at)}`:'Запросов ещё не было'}. ${x.key.health?'Здоровье доступно.':'Анализы и самочувствие закрыты.'}</p></div>
+   <button class="setr" data-sheet="inb" style="width:100%;margin-top:12px;border-radius:14px;background:var(--card2)"><span>${I3('chat',26)}</span><b>Записано из чата</b><small>проверить и убрать лишнее</small></button>
+   ${sw}<button class="btn sec2" data-mcp="mcpnew" style="margin-top:12px"${b}>Создать новую ссылку</button><p class="s13 mute" style="margin-top:6px">Старая сразу перестанет работать. Доступ к здоровью меняется вместе с новой ссылкой.</p><button class="btn sec2" data-mcp="mcpoff" style="--c:var(--red);margin-top:10px"${b}>Отключить</button>`;
+  return `<ul class="mco"><li>«Запиши омлет и кофе» или фото тарелки</li><li>«Что у меня с белком за неделю?»</li><li>«Какие веса были в жиме?»</li></ul>${sw}
+   <div class="card" style="background:var(--card2);margin-top:12px"><b>Что важно знать</b><p class="s15" style="margin-top:6px;color:var(--gr2)">То, что чат прочитает из дневника, получит его владелец: Anthropic или OpenAI. Ссылка работает как пароль: у кого она есть, тот видит ваши данные и может добавлять записи. Никому её не отправляйте. Стереть старые записи по ней нельзя, отключить можно здесь в любой момент.</p></div>
+   <button class="btn" data-mcp="mcpnew" style="--c:var(--blue);margin-top:14px"${b}>${x.busy?'Создаю…':'Создать личную ссылку'}</button>`}
+function sheetMcp(){return `<h2 id="sh-t">Дневник в Claude и ChatGPT</h2><p class="s15 mute" style="margin:4px 0 0">Спрашивайте и записывайте прямо в чате.</p><div id="mcp">${mcpBody()}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.sheet==='mcp'){ui.mcp=null;ui.mcpH=undefined;if(REMOTE)setTimeout(()=>mcpDo('mcp'),0)}
+  else if(d.mcp)mcpDo(d.mcp,d.mcp==='mcpnew'?{health:!!document.getElementById('mcp-h')?.checked}:undefined);
+  else if(b.id==='mcp-copy')navigator.clipboard?.writeText(ui.mcp.link).then(()=>toast('Ссылка скопирована'),()=>toast('Не удалось скопировать'));
+  else if(d.inbdel){const p=P();inbUndo(p,d.inbdel);GEN=null;save();render();openSheet('inb');toast('Убрано')}
+  else if(b.id==='inb-ok'){(P().inbLog||[]).forEach(x=>x.ok=1);save();closeSheet();render()}},true);
+document.addEventListener('change',e=>{if(e.target.id==='mcp-h')ui.mcpH=e.target.checked});
 
 /* ================= разбор анализов: единицы, формулы, ориентиры, пояснения, загрузка бланка через ИИ =================
    Правила, а не ИИ. Диагнозов и доз нет. Формулы считаются только по результатам одного бланка (одна дата). */
@@ -6040,6 +6117,8 @@ function openSheet(kind,arg){
   else if(kind==='mus')h=sheetMus(P());
   else if(kind==='path')h=sheetPath(P());
   else if(kind==='day')h=sheetDay(P());
+  else if(kind==='mcp')h=sheetMcp();
+  else if(kind==='inb')h=sheetInb();
   else if(kind==='hl')h=sheetHl(P(),arg);
   else if(kind==='sedit')h=sheetSedit(+arg);
   else if(kind==='meal')h=sheetMeal(arg);
