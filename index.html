@@ -594,6 +594,8 @@ nav .i3.ln .f{fill-opacity:.14}
 .mcs{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;min-height:56px;background:var(--card2);border-radius:14px;color:var(--ink);cursor:pointer}.mcs input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--green)}.mcs b{display:block;font-size:15px;font-weight:600}.mcs small{display:block;font-size:13px;color:var(--gr2)}
 
 /* йога дома */
+.hip.pw{color:var(--orange)}.t3seg{max-width:240px;margin:6px auto 4px}.yo-rg b.t{font-size:25px}
+.pwr{display:flex;gap:8px;margin-top:10px}.pws{flex:1;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;background:rgba(255,255,255,.06);border-radius:16px;padding:6px}.pws b{display:block;font-size:24px;line-height:1.1}.pws small{font-size:12px;color:var(--gr)}.pws button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.10);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}.pwq{margin-top:10px}.ys .lv-drop{margin-top:8px}
 .hip.yo{color:var(--teal)}.yo-h{font-size:17px;margin:18px 0 4px}
 .yo-how{margin-top:10px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);font-size:15px;line-height:1.4;color:var(--gr2)}.yo-how p{margin:0}.yo-how p+p{margin-top:4px}.yo-how b{color:var(--ink);font-weight:600}
 .yo-pg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 6px}.yo-pg button{display:flex;flex-direction:column;gap:2px;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.04);color:var(--gr2);font:inherit;font-size:14px;cursor:pointer}.yo-pg b{font-size:17px;color:var(--ink)}.yo-pg small{font-size:13px;line-height:1.3;color:var(--gr)}.yo-pg button[aria-pressed="true"]{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 15%,transparent)}
@@ -2159,7 +2161,7 @@ function sheetSettings(){const p=P(),G=goalOf(p),td=trainDays(p),T=targets(p);
    <button class="setr" data-sheet="usage"><span>${IE('📊',26)}</span><b>Что вы открываете</b><small>чтобы убрать лишнее</small></button>
   </div>
   <details style="margin-top:12px"><summary class="s15 mute">Данные</summary><div class="body"><button class="btn sec2" id="copy">Скопировать все данные</button><button class="btn sec2" id="reset" style="--c:var(--red)">Вернуть исходные данные</button></div></details>
-  <p class="note num" id="build" style="text-align:center">Версия от 26.12, 00:56</p>`}
+  <p class="note num" id="build" style="text-align:center">Версия от 26.12, 04:14</p>`}
 /* Легенда дизайн-системы: собрана из тех же классов, что и приложение, поэтому не расходится с ним */
 function sheetLegend(){const row=(a,t,d)=>`<div class="lgr"><div>${a}</div><div><b>${t}</b><small>${d}</small></div></div>`,sw=c=>`<i class="lgsw" style="--c:${c}"></i>`,bd=(c,t)=>`<span class="badge ${c}">${t}</span>`;
   return `<h2 id="sh-t">Обозначения</h2><p class="s15" style="margin:4px 0 0;color:var(--t2)">Один и тот же знак значит одно и то же на всех экранах.</p>
@@ -2298,7 +2300,7 @@ function liveCard(p){
       ${dropBlock()}
       ${lvIn}</div>
       <button class="btn" id="lv-skip">Начать подход</button>
-      <button class="rs-more" id="lv-plus">Отдохнуть ещё 15 секунд</button></div>`}
+      <button class="btn sec2" data-pwopen="1" style="margin-top:8px">С тренером</button><button class="rs-more" id="lv-plus">Отдохнуть ещё 15 секунд</button></div>`}
   if(!dr.st)setGo(p,true);
   const el=Math.max(0,Math.floor((Date.now()-dr.st)/1000)),fresh=dr.go&&Date.now()-dr.go<4000,past=setPast(p,e.n,j,3),lp=past[0],older=past.slice(1).filter(x=>x.s),[cc,ct]=cmpNow(s,l?l.sets[j]||null:null,l);
   const prev=lp?`<div class="lv-prev"><small>Прошлый раз, ${fmt(lp.d)}</small><div class="num">${lp.sets.map((x,k)=>`<span${k===j?' class="on"':''}>${wr(x.w,x.r)}</span>`).join('')}</div>${older.length?`<p class="num">Этот подход раньше: ${older.map(x=>`${fmt(x.d)} ${wr(x.s.w,x.s.r)}`).join(' · ')}</p>`:''}</div>`:'';
@@ -2310,7 +2312,7 @@ function liveCard(p){
     <div class="lv-go${fresh?' new':''}" role="status"><span id="lv-gol">${el<8?'Начинайте подход':'Идёт подход'}</span><b class="num" id="lv-sw" data-t0="${dr.st}">${el>1800?'':mmss(el)}</b></div>
     ${lvIn}
     <p class="lv-cmp${cc?' '+cc:''} num" id="lv-cmp">${ct}</p>
-    <button class="btn" id="lv-done">Подход сделан</button>
+    <button class="btn" id="lv-done">Подход сделан</button><button class="btn sec2" data-pwopen="1" style="margin-top:8px">С тренером</button>
     ${dn.length?`<div class="lv-chips">${dn.map(([x,jj])=>`<button data-sedit="${i}" aria-label="Подход ${jj+1}: ${num(x.w)>0?n1(x.w)+' на ':''}${x.r}${x.t?`, ${x.t} секунд`:''}, нажмите, чтобы исправить">✓ ${wr(x.w,x.r)}${x.t?` · ${mmss(x.t)}`:''}</button>`).join('')}</div>`:''}
     ${prev}
     <div class="links acts">${techOf(e.n)?link(`data-tech="${esc(e.n)}"`,'Техника'):''}${link(`data-addset="${i}"`,'+ подход')}${dn.length?'':link(`data-swapi="${i}"`,'Заменить')}${link(`data-exnote="${i}"`,'Заметка')}${link(`data-pain="${i}"`,'Болит')}${link('id="lv-skipex"','Пропустить')}</div></div>`;
@@ -2345,7 +2347,7 @@ function vTrain(){
     ${adviceCard('train')}
     ${weekCard(p,false)}
     ${g.R.lv==='low'?`<p class="hint" style="color:var(--yellow);margin-top:10px">${IE('🌙',16)} Облегчённый день: ${g.R.why}</p>`:''}
-    ${(()=>{const x=selDay(p);return x?restCard(p,g,x):!plannedToday(p)&&!ui.restGo?restCard(p,g):''})()}<div class="card hero"${selDay(p)||(!plannedToday(p)&&!ui.restGo)?' hidden':''}><p class="s13 mute">${plannedToday(p)?'Сегодня по плану':yogaDays(p).includes(dow())?'Сегодня по плану йога, но можно и силовую':cardioDays(p).includes(dow())?'Сегодня по плану кардио, но можно и силовую':'Сегодня по плану отдых, но можно и сейчас'}</p><h2>${esc(g.t)}</h2><p class="meta num">${g.ex.length} ${plural(g.ex.length,['упражнение','упражнения','упражнений'])} · ${all.length} ${plural(all.length,['подход','подхода','подходов'])} · ~${Math.round(leftSec(p,true)/300)*5} мин</p><div class="hm">${[...new Set(g.ex.map(e=>e.m))].slice(0,5).map(m=>`<span>${esc(m)}</span>`).join('')}</div>${ssPairs(g,ord(p)).length||dr.ss?`<button class="sstog" id="ss-tog" role="switch" aria-checked="${!!dr.ss}"><i></i><span>Мало времени: суперсеты<small>${dr.ss?dr.ss.map(([a,b])=>`${esc(g.ex[a].n)} + ${esc(g.ex[b].n)}`).join('; '):'Тренировка короче, результат тот же'}</small></span></button>`:''}<button class="btn" id="lv-start">Начать тренировку</button>${dr.ss?`<p class="note" style="text-align:center">Каждый подход отмечается отдельно. Тяжёлые упражнения со штангой и на ноги идут без пары. ${R('zhang')}</p>`:''}</div>
+    ${(()=>{const x=selDay(p);return x?restCard(p,g,x):!plannedToday(p)&&!ui.restGo?restCard(p,g):''})()}<div class="card hero"${selDay(p)||(!plannedToday(p)&&!ui.restGo)?' hidden':''}><p class="s13 mute">${plannedToday(p)?'Сегодня по плану':yogaDays(p).includes(dow())?'Сегодня по плану йога, но можно и силовую':cardioDays(p).includes(dow())?'Сегодня по плану кардио, но можно и силовую':'Сегодня по плану отдых, но можно и сейчас'}</p><h2>${esc(g.t)}</h2><p class="meta num">${g.ex.length} ${plural(g.ex.length,['упражнение','упражнения','упражнений'])} · ${all.length} ${plural(all.length,['подход','подхода','подходов'])} · ~${Math.round(leftSec(p,true)/300)*5} мин</p><div class="hm">${[...new Set(g.ex.map(e=>e.m))].slice(0,5).map(m=>`<span>${esc(m)}</span>`).join('')}</div>${ssPairs(g,ord(p)).length||dr.ss?`<button class="sstog" id="ss-tog" role="switch" aria-checked="${!!dr.ss}"><i></i><span>Мало времени: суперсеты<small>${dr.ss?dr.ss.map(([a,b])=>`${esc(g.ex[a].n)} + ${esc(g.ex[b].n)}`).join('; '):'Тренировка короче, результат тот же'}</small></span></button>`:''}<button class="btn" data-pwopen="1">Начать с тренером</button><button class="btn sec2" id="lv-start" style="margin-top:8px">Без тренера</button>${dr.ss?`<p class="note" style="text-align:center">Каждый подход отмечается отдельно. Тяжёлые упражнения со штангой и на ноги идут без пары. ${R('zhang')}</p>`:''}</div>
     ${selDay(p)||(!plannedToday(p)&&!ui.restGo)?'':fold('exlist','var(--orange)','train','Упражнения',`${g.ex.length}`,`<div class="exfold">${exRows(p,false)}</div><p class="s13 mute" style="text-align:center;margin:8px 0 0">Нажмите на упражнение: техника, мышцы, видео и замена. Потяните за ≡, чтобы переставить.</p>`)}
     ${links}</div>`;
   const exDone=o.filter(i=>!exOpen(dr,i)).length;
@@ -2357,6 +2359,18 @@ function vTrain(){
   </div>`;
 }
 
+/* подход сделан: запись, сравнение с прошлым разом, отдых */
+function lvDone(p){const dr=draftFor(p),g=curDay(p),pos=curPos(p);if(!pos)return;const [i,j]=pos,s=dr.ex[i][j],e=g.ex[i];
+    if(num(s.r)==null){toast('Сколько повторов получилось?');document.getElementById('lv-r')?.focus();return}
+    const pr=isPr(p,e,dr.ex[i],j);
+    {const t=dr.st?Math.round((Date.now()-dr.st)/1000):0;if(t>=3&&t<=900)s.t=t;else delete s.t;dr.st=0;dr.go=0;dr.ld=Date.now()}
+    s.done=true;s.fb=setFb(e,j,s,lastFor(p,e.n),j>0?dr.ex[i][j-1]:null);
+    /* следующие подходы: вес изменили — он идёт дальше; при том же весе дальше идут и сделанные повторы */
+    {const ch=num(s.w)!==num(s.w0);dr.ex[i].forEach((x,jj)=>{if(jj<=j||x.done)return;if(ch){x.w=s.w;x.w0=s.w}if(num(x.w)===num(s.w)){x.r=num(s.r);x.rp=1}});s.w0=s.w}
+    if(dr.focus===i&&!exOpen(dr,i))dr.focus=null;
+    tg?.HapticFeedback?.impactOccurred?.('medium');if(pr)cheer('🏆','Рекорд: '+e.n);
+    if(curPos(p)){const sr=ssRest(p,i,true);restStart(sr?sr.sec:restFor({ex:g.ex},i),{fb:s.fb,pr,i,j,tr:sr?.tr?1:0,drop:dropCalc(e,dr.ex[i],j,s.rir)})}else restStop();
+    checkAch();save();render()}
 /* события режима тренировки */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||ui.tab!=='train')return;const d=b.dataset,p=P();
   if(d.pick){if(liveOn(p))return;p.pick={d:today(),tpl:d.pick};ui.wkSel=null;ui.restGo=true;GEN=null;save();render();return}
@@ -2368,17 +2382,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
     if(k==='w'){dropOff();const v=Math.max(0,+((num(s.w)||0)+ +dv).toFixed(2));s.w=v;document.getElementById('lv-w').value=n1(v)}
     else{const lo=+(String(e.r).match(/\d+/)||[8])[0],v=Math.max(0,num(s.r)==null?lo:num(s.r)+ +dv);s.r=v;document.getElementById('lv-r').value=v}
     save();cmpUpd();tg?.HapticFeedback?.selectionChanged?.()}
-  else if(b.id==='lv-done'){const pos=curPos(p);if(!pos)return;const [i,j]=pos,s=dr.ex[i][j],e=g.ex[i];
-    if(num(s.r)==null){toast('Сколько повторов получилось?');document.getElementById('lv-r')?.focus();return}
-    const pr=isPr(p,e,dr.ex[i],j);
-    {const t=dr.st?Math.round((Date.now()-dr.st)/1000):0;if(t>=3&&t<=900)s.t=t;else delete s.t;dr.st=0;dr.go=0;dr.ld=Date.now()}
-    s.done=true;s.fb=setFb(e,j,s,lastFor(p,e.n),j>0?dr.ex[i][j-1]:null);
-    /* следующие подходы: вес изменили — он идёт дальше; при том же весе дальше идут и сделанные повторы */
-    {const ch=num(s.w)!==num(s.w0);dr.ex[i].forEach((x,jj)=>{if(jj<=j||x.done)return;if(ch){x.w=s.w;x.w0=s.w}if(num(x.w)===num(s.w)){x.r=num(s.r);x.rp=1}});s.w0=s.w}
-    if(dr.focus===i&&!exOpen(dr,i))dr.focus=null;
-    tg?.HapticFeedback?.impactOccurred?.('medium');if(pr)cheer('🏆','Рекорд: '+e.n);
-    if(curPos(p)){const sr=ssRest(p,i,true);restStart(sr?sr.sec:restFor({ex:g.ex},i),{fb:s.fb,pr,i,j,tr:sr?.tr?1:0,drop:dropCalc(e,dr.ex[i],j,s.rir)})}else restStop();
-    checkAch();save();render()}
+  else if(b.id==='lv-done')lvDone(p);
   else if(d.drop){const D=T.live&&T.live.drop;if(!D)return;const sets=dr.ex[T.live.i]||[];
     if(d.drop==='go'){sets.forEach((x,jj)=>{if(jj>T.live.j&&!x.done&&num(x.w)===D.from){x.w=D.w;x.w0=D.w;x.r=D.lo;x.rp=1;x.dp=1}});D.ok=1;toast(`Вес снижен до ${n1(D.w)} кг`)}
     else if(d.drop==='undo'){sets.forEach((x,jj)=>{if(jj>T.live.j&&!x.done&&x.dp){x.w=D.from;x.w0=D.from;delete x.dp}});T.live.drop=null;T.live.keep=1}
@@ -2928,13 +2932,13 @@ function sheetTech(n){const E=techOf(n),e=LIB[n]||YLB[n]||{},p=P(),ii=ui.infoI,c
   const sw=canSwap?`<button class="btn sec2" style="margin-top:8px" data-swapi="${ii}">Заменить упражнение</button>`:'';
   if(!E)return `<h2 id="sh-t">${esc(n)}</h2>${mus}<p class="s15 mute" style="margin-top:10px">Анимации для этого упражнения пока нет.</p>${vid}${sw}${techNav()}`;
   const use3=!!T3D[n]&&B3D.st!=='fail';
-  return `<h2 id="sh-t">${esc(n)}</h2>${use3?`<div class="t3d" id="t3d-slot" data-n="${esc(n)}"></div><p class="s13 mute" style="text-align:center;margin:2px 0 0">Проведите пальцем, чтобы повернуть</p>`:E.cardio?'':techSvg(n)+techViews(n)}
+  return `<h2 id="sh-t">${esc(n)}</h2>${use3?`<div class="t3d" id="t3d-slot" data-n="${esc(n)}"></div>${E.yoga?'':`<div class="seg t3seg" role="group" aria-label="Что показывать"><button data-t3m="hum" aria-pressed="${ui.t3m!=='mus'}">Человек</button><button data-t3m="mus" aria-pressed="${ui.t3m==='mus'}">Мышцы</button></div>`}<p class="s13 mute" style="text-align:center;margin:2px 0 0">Проведите пальцем, чтобы повернуть</p>`:E.cardio?'':techSvg(n)+techViews(n)}
   ${E.note?`<p class="s13 mute" style="text-align:center;margin:2px 0 8px">${E.note}</p>`:''}${mus}${feetSvg(n)}
   <ol class="steps" style="margin-top:10px">${E.cues.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>
   ${E.err?`<p class="s15" style="margin-top:10px;color:var(--orange)">Частая ошибка: ${esc(E.err.charAt(0).toLowerCase()+E.err.slice(1))}.</p>`:''}
   ${E.easy?`<p class="s15" style="margin-top:8px;color:var(--gr2)">Легче: ${esc(E.easy.charAt(0).toLowerCase()+E.easy.slice(1))}.</p>`:''}
-  ${vid}${sw}
-  ${E.yoga?`<p class="note" style="margin-top:10px">Не через боль: тянет — нормально, колет или немеет — выходите из позы. ${R('cramer13')}</p>`:E.cardio&&n!=='Бег'?'':E.cardio?`<p class="note" style="margin-top:10px">Оранжевым подсвечены мышцы, которые больше всего работают в беге: икры дают основную часть толчка. Пяткой или серединой стопы ставить ногу, решайте по ощущениям: данных, что один способ снижает травмы, нет. ${R('heider','dorn','anderson')}</p>`:`<p class="note" style="margin-top:10px">Анимация показывает траекторию и углы, оранжевым подсвечена работающая мышца. Видео открывает поиск YouTube по названию упражнения. Большие веса — после проверки техники тренером или по видео сбоку. ${R('nsca')}</p>`}
+  ${pwOk(n)?`<button class="btn sec2" style="--c:var(--orange);margin-bottom:8px" data-pwhear="${esc(n)}" aria-pressed="false">Послушать технику</button>`:''}${vid}${sw}
+  ${E.yoga?`<p class="note" style="margin-top:10px">Не через боль: тянет — нормально, колет или немеет — выходите из позы. ${R('cramer13')}</p>`:E.cardio&&n!=='Бег'?'':E.cardio?`<p class="note" style="margin-top:10px">Оранжевым подсвечены мышцы, которые больше всего работают в беге: икры дают основную часть толчка. Пяткой или серединой стопы ставить ногу, решайте по ощущениям: данных, что один способ снижает травмы, нет. ${R('heider','dorn','anderson')}</p>`:`<p class="note" style="margin-top:10px">Анимация показывает траекторию и углы, во вкладке «Мышцы» оранжевым подсвечена работающая. Видео открывает поиск YouTube по названию упражнения. Большие веса — после проверки техники тренером или по видео сбоку. ${R('nsca')}</p>`}
   ${techNav()}`}
 const techNav=()=>ui.fromYoga?`<div class="libnav"><button class="btn sec2" data-yoga3d="1">‹ Йога дома</button><button class="libx" data-close="1" aria-label="Закрыть">×</button></div>`:ui.fromHiit?`<div class="libnav"><button class="btn sec2" data-sheet="hiit">‹ Кардио дома</button><button class="libx" data-close="1" aria-label="Закрыть">×</button></div>`:ui.fromCardio&&ui.sheetArg==='Бег'?`<div class="libnav"><button class="btn sec2" data-cxp="0">‹ Лёгкий бег</button><button class="libx" data-close="1" aria-label="Закрыть">×</button></div>`:ui.fromLib?`<div class="libnav"><button class="btn sec2" data-sheet="lib">‹ ${esc(ui.libM||'Все группы')}</button><button class="libx" data-close="1" aria-label="Закрыть">×</button></div>`:`<div class="libnav"><button class="btn sec2" data-close="1">Закрыть</button></div>`;
 
@@ -3644,7 +3648,7 @@ varying vec2 vW;varying vec2 vQ;uniform vec3 uJ[14];void main(){float d=length(v
   function draw(id){if(S.dead)return;
     /* человек тяжелее прежней фигуры: если телефон не успевает, снижаем чёткость, а не плавность */
     if(S.human&&S.pose&&!id){const n=performance.now(),dt=n-(S.ht||0);S.ht=n;if(dt<250){S.ha=(S.ha||dt)*.92+dt*.08;if(++S.hn>24&&S.ha>36&&(S.hq||1)>.55){S.hq=(S.hq||1)*.82;S.hn=0;S.ha=0}}else S.hn=S.hn||0}
-    size();const {M,R,E}=mats();if(S.human&&S.pose&&!id){gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);try{humDraw(gl,S.human,J,S.pose,M,E,S.yaw,S.humSex,cv.width,cv.height);return}catch(e){S.human=null;console.error(e)}}gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);if(!id&&!opt.nofloor)floorDraw(M);
+    size();const {M,R,E}=mats();if(S.human&&S.pose&&!id){gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);try{humDraw(gl,S.human,J,S.pose,M,E,S.yaw,S.humSex,cv.width,cv.height,S.gym);return}catch(e){S.human=null;console.error(e)}}gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);if(!id&&!opt.nofloor)floorDraw(M);
     gl.uniformMatrix4fv(uM,false,M);gl.uniformMatrix3fv(uR,false,R);gl.uniform3fv(uPal,pal);gl.uniform1f(uId,id?1:0);gl.uniform1f(uAo,1);
     const P=S.pose,BR=P?flat(P.R):ID10,BL=P?flat(P.L):ID10;
     const bind=ch=>{gl.uniform3fv(uMn,ch.mn);gl.uniform3fv(uSz,ch.sz);
@@ -3751,6 +3755,7 @@ function b3dMount(){const slot=document.getElementById('b3d-slot');if(!slot){b3d
   const fm=ui.b3dm==='fat',FV=fm?fatView(P()):null;if(fm)for(const k in col)delete col[k];B3D.api.setFat(FV&&FV.ok?FV.fat:null);
   if(B3D.cv.parentNode!==slot){slot.textContent='';slot.appendChild(B3D.cv)}B3D.api.setColors(col);B3D.api.draw();b3dLabel();
   if(!B3D.intro){B3D.intro=true;if(!noMotion())B3D.api.turn(.32,1100);else{B3D.api.state.yaw=.32;B3D.api.draw()}}}
+document.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest('[data-t3m]');if(!m)return;ui.t3m=m.dataset.t3m;m.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===m));const s=document.getElementById('t3d-slot');if(s){t3dKill();s.textContent='';t3dMount()}lv3Kill();hap('sel')});
 document.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest('[data-b3dm]');if(m){ui.b3dm=m.dataset.b3dm;render();return}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-b3d]');if(!b||!B3D.api)return;B3D.api.reset();B3D.api.turn(b.dataset.b3d==='b'?Math.PI:0);B3D.pick=null;b3dLabel()});
 /* ---------- 3D-техника (проба): отдельный холст в шторке техники, живёт пока шторка открыта ---------- */
@@ -3993,13 +3998,15 @@ function yLag(t){const b=x=>.5-.5*Math.cos(x/8*2*Math.PI);return [b(t),b(t-.35),
    Вершины сгибаются на процессоре (та же дуга вокруг сустава, что в skinPose), свет — ключевой с мягкой тенью, небо с затенением, контровой.
    Файл human_m.bin / human_f.bin собирает tests/3d/human.py. */
 const HUM={};
-function humLoad(k){const id=k==='body_f'?'f':'m';if(HUM[id])return HUM[id];return HUM[id]=(async()=>{let b=null;try{const r=await fetch('human_'+id+'.bin?2');if(!r.ok)throw 0;b=await r.arrayBuffer();if(new DataView(b).getUint32(0,true)!==0x314D5548)throw 0}catch(e){const r=await fetch('human_'+id+'.b64.txt');if(!r.ok)throw 0;const s=atob((await r.text()).trim()),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);b=a.buffer}
+function humLoad(k){const id=k==='body_f'?'f':'m';if(HUM[id])return HUM[id];return HUM[id]=(async()=>{let b=null;try{const r=await fetch('human_'+id+'.bin?3');if(!r.ok)throw 0;b=await r.arrayBuffer();if(new DataView(b).getUint32(0,true)!==0x314D5548)throw 0}catch(e){const r=await fetch('human_'+id+'.b64.txt');if(!r.ok)throw 0;const s=atob((await r.text()).trim()),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);b=a.buffer}
   const n=new DataView(b).getUint32(4,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(b,8,n))),o=8+n;let nv=0,ni=0;H.parts.forEach(p=>{p.v0=nv;p.i0=ni;nv+=p.nv;ni+=p.ni});
   const F={nv,ni,parts:H.parts,V:new Float32Array(nv*3),Nn:new Float32Array(nv*3),sw:new Uint8Array(nv*4),st:new Float32Array(nv*4),idx:new Uint16Array(ni),out:new Float32Array(nv*6),bdR:H.bd,img:{}};
   for(const p of H.parts){const q=new Uint16Array(b,o+p.p,p.nv*3),N=new Int8Array(b,o+p.nr,p.nv*4),uv=new Uint16Array(b,o+p.uv,p.nv*2),x=new Uint8Array(b,o+p.x,p.nv),ix=new Uint16Array(b,o+p.i,p.ni);F.sw.set(new Uint8Array(b,o+p.sw,p.nv*4),p.v0*4);
     for(let i=0;i<p.nv;i++){const j=p.v0+i;for(let c=0;c<3;c++){F.V[j*3+c]=p.lo[c]+q[i*3+c]/65535*p.sz[c];F.Nn[j*3+c]=N[i*4+c]/127}F.st[j*4]=uv[i*2]/65535;F.st[j*4+1]=1-uv[i*2+1]/65535;F.st[j*4+2]=N[i*4+3]/127;F.st[j*4+3]=x[i]/255}
     for(let i=0;i<p.ni;i++)F.idx[p.i0+i]=ix[i]+p.v0}
   if(H.ctl)humBind(F,b,o,H);
+  /* хват: для вершин кисти — сдвиг и нормаль в сжатом положении */
+  if(H.grip){const g=H.grip,v0=H.parts.find(p=>p.n==='body').v0,ix=new Uint16Array(b,o+g.i,g.n);F.gm=new Int16Array(nv).fill(-1);F.gd=new Int16Array(b,o+g.d,g.n*3);F.gn=new Int8Array(b,o+g.nr,g.n*4);for(let i=0;i<g.n;i++)F.gm[v0+ix[i]]=i}
   await Promise.all(Object.keys(H.tex).map(k=>new Promise((ok,no)=>{const [a,l]=H.tex[k],im=new Image();im.onload=()=>{F.img[k]=im;ok()};im.onerror=no;im.src=URL.createObjectURL(new Blob([new Uint8Array(b,o+a,l)],{type:'image/webp'}))})));return F})().catch(e=>{HUM[id]=null;throw e})}
 /* управляющая сетка таза и плеч: сгибаем её, сглаживаем (складка расходится по телу, а не ломается), возвращаем исходный рельеф; кожа и одежда едут за её треугольниками */
 const HUMIT=16;
@@ -4017,7 +4024,10 @@ const humFr=(X,N,i,j,f)=>{i*=3;j*=3;humAx(f,N[i],N[i+1],N[i+2],X[j]-X[i],X[j+1]-
 function humTri(C,X,i,f){const t=C.bt[i]*3,a=C.T[t]*3,b=C.T[t+1]*3,c=C.T[t+2]*3,u=C.bw[i*2],v=C.bw[i*2+1],w=1-u-v,N=C.N;let x=N[a]*u+N[b]*v+N[c]*w,y=N[a+1]*u+N[b+1]*v+N[c+1]*w,z=N[a+2]*u+N[b+2]*v+N[c+2]*w;const l=1/(Math.sqrt(x*x+y*y+z*z)||1);humAx(f,x*l,y*l,z*l,X[b]-X[a],X[b+1]-X[a+1],X[b+2]-X[a+2]);f[9]=X[a]*u+X[b]*v+X[c]*w;f[10]=X[a+1]*u+X[b+1]*v+X[c+1]*w;f[11]=X[a+2]*u+X[b+2]*v+X[c+2]*w}
 function humSkin(F,J,P){if(F.lp===P)return F.out;F.lp=P;const V=F.V,Nn=F.Nn,W=F.sw,o=F.out;
   const X=m=>[m[0],-m[1],-m[2],m[3],-m[4],m[5],m[6],m[7],-m[8],m[9],m[10],m[11],-m[12],m[13],m[14],m[15]],bd=F.bd||(F.bd={R:F.bdR,L:F.bdR.map(X)}),K={};
-  for(const sd of ['R','L']){const B=P[sd].map((m,b)=>M4.mul(m,yInv(bd[sd][b]))),pv=k=>M4.pt(bd[sd][k],yJnt(J,sd,k)),part=(a,b,q)=>M4.about(yR(ySl([0,0,0,1],yQ(M4.mul(yInv(B[a]),B[b])),q)),pv(b)),SPN=[],LM={1:[],2:[]};
+  const GR={R:0,L:0};
+  for(const sd of ['R','L']){let PB=P[sd];if(F.gm&&PB[11]&&PB[11]!==PB[9]){/* сколько согнуты пальцы: 100° — полный хват */const a=PB[9],c=PB[11],t=(a[0]*c[0]+a[1]*c[1]+a[2]*c[2]+a[4]*c[4]+a[5]*c[5]+a[6]*c[6]+a[8]*c[8]+a[9]*c[9]+a[10]*c[10]-1)/2,q=Math.acos(Math.max(-1,Math.min(1,t)))/(100*RAD);if(q>.3){GR[sd]=Math.min(1,q);PB=PB.slice();PB[11]=PB[9]}}
+    if(!PB[11]){PB=PB.slice();PB[10]=PB[10]||PB[6];PB[11]=PB[9];if(P.bar||P.props)GR[sd]=1}
+    const B=PB.map((m,b)=>M4.mul(m,yInv(bd[sd][b]))),pv=k=>M4.pt(bd[sd][k],yJnt(J,sd,k)),part=(a,b,q)=>M4.about(yR(ySl([0,0,0,1],yQ(M4.mul(yInv(B[a]),B[b])),q)),pv(b)),SPN=[],LM={1:[],2:[]};
     /* лопатка: выше 60° плечо поднимается и уходит к шее */
     const up=V3.nrm(M4.dir(yInv(P[sd][2]),M4.dir(P[sd][7],V3.sub(yS(sd,J.elb),yS(sd,J.sho))))),el=Math.acos(Math.max(-1,Math.min(1,-up[1])))*57.3,e0=Math.max(0,Math.min(1,(el-55)/110)),e=e0*e0*(3-2*e0);
     K[sd]={sh:M4.dir(P[sd][2],[(sd==='R'?1:-1)*2.6*e,5.2*e,(up[2]>0?.6:0)*e]),spn:q=>{let m=SPN[q];if(m)return m;const x=q/85,k=Math.min(2,Math.floor(x));return SPN[q]=M4.mul(B[k],part(k,k+1,x-k))},
@@ -4030,10 +4040,14 @@ function humSkin(F,J,P){if(F.lp===P)return F.out;F.lp=P;const V=F.V,Nn=F.Nn,W=F.
     humMush(C);const X=C.X,f=C.f||(C.f=new Float32Array(9)),Q=C.Y;humNorm(C,X);for(let i=0,j=0;i<C.n;i++,j+=3){humFr(X,C.N,i,C.K[i*C.nb],f);const p=C.D[j],q=C.D[j+1],r=C.D[j+2];Q[j]=X[j]+f[0]*p+f[3]*q+f[6]*r;Q[j+1]=X[j+1]+f[1]*p+f[4]*q+f[7]*r;Q[j+2]=X[j+2]+f[2]*p+f[5]*q+f[8]*r}humNorm(C,Q)}
   const g=new Float32Array(12);
   for(let i=0;i<F.nv;i++){const j=i*6;if(C&&C.bt[i]!==65535){humTri(C,C.Y,i,g);const O=C.O,p=O[j],q=O[j+1],r=O[j+2],s=O[j+3],t=O[j+4],u=O[j+5];o[j]=g[9]+g[0]*p+g[3]*q+g[6]*r;o[j+1]=g[10]+g[1]*p+g[4]*q+g[7]*r;o[j+2]=g[11]+g[2]*p+g[5]*q+g[8]*r;o[j+3]=g[0]*s+g[3]*t+g[6]*u;o[j+4]=g[1]*s+g[4]*t+g[7]*u;o[j+5]=g[2]*s+g[5]*t+g[8]*u;continue}
-    x=V[i*3];y=V[i*3+1];z=V[i*3+2];a=Nn[i*3];b=Nn[i*3+1];c=Nn[i*3+2];one(W,i);if(y<1.4&&i>=hv)y=1.4+(y-1.4)*.03;o[j]=x;o[j+1]=y;o[j+2]=z;o[j+3]=a;o[j+4]=b;o[j+5]=c}
+    x=V[i*3];y=V[i*3+1];z=V[i*3+2];a=Nn[i*3];b=Nn[i*3+1];c=Nn[i*3+2];if(F.gm&&F.gm[i]>=0){const q=GR[W[i*4+3]&1?'L':'R'];if(q){const e=F.gm[i],k=q/2000;x+=F.gd[e*3]*k;y+=F.gd[e*3+1]*k;z+=F.gd[e*3+2]*k;a+=(F.gn[e*4]/127-a)*q;b+=(F.gn[e*4+1]/127-b)*q;c+=(F.gn[e*4+2]/127-c)*q}}one(W,i);if(y<1.4&&i>=hv)y=1.4+(y-1.4)*.03;o[j]=x;o[j+1]=y;o[j+2]=z;o[j+3]=a;o[j+4]=b;o[j+5]=c}
   /* пол твёрдый: ладони и таз прижимаются, а не проваливаются */
   for(let j=1;j<F.nv*6;j+=6)if(o[j]<.35)o[j]=.35+(o[j]-.35)*.04;
   return o}
+/* снаряды в мировых координатах одним буфером: x,y,z,нормаль,вид */
+const HPG={};
+function humProps(P){const L=P.props||(P.bar?[['bar',M4.T(P.bar)]]:[]);if(!L.length)return null;let nv=0,ni=0;const G=L.map(([k])=>{const g=HPG[k]||(HPG[k]=PROPG[k]?PROPG[k]():geoParse(k));nv+=g.P.length/3;ni+=g.I.length;return g}),v=new Float32Array(nv*7),ix=new Uint16Array(ni);let o=0,q=0;
+  L.forEach(([k,m],j)=>{const g=G[j],n=g.P.length/3,b=o,l0=1/(m[0]*m[0]+m[1]*m[1]+m[2]*m[2]||1),l1=1/(m[4]*m[4]+m[5]*m[5]+m[6]*m[6]||1),l2=1/(m[8]*m[8]+m[9]*m[9]+m[10]*m[10]||1);for(let i=0;i<n;i++,o++){const x=g.P[i*3],y=g.P[i*3+1],z=g.P[i*3+2],[a0,b0,c0]=g.A[i],a=a0*l0,e=b0*l1,c=c0*l2,w=o*7;v[w]=m[0]*x+m[4]*y+m[8]*z+m[12];v[w+1]=m[1]*x+m[5]*y+m[9]*z+m[13];v[w+2]=m[2]*x+m[6]*y+m[10]*z+m[14];const X=m[0]*a+m[4]*e+m[8]*c,Y=m[1]*a+m[5]*e+m[9]*c,Z=m[2]*a+m[6]*e+m[10]*c,l=1/(Math.hypot(X,Y,Z)||1);v[w+3]=X*l;v[w+4]=Y*l;v[w+5]=Z*l;v[w+6]=g.K[i]}for(const i of g.I)ix[q++]=i+b});return {v,ix,ni}}
 /* наряд: цвет ткани в линейном свете */
 const HUMC={m:{3:[.030,.034,.042],4:[.105,.135,.165]},f:{3:[.040,.030,.055],4:[.16,.075,.105]}};
 function humGL(gl,F){const G={},HP='precision highp float;';gl.getExtension('OES_standard_derivatives');const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(x));return x},
@@ -4057,9 +4071,10 @@ function humGL(gl,F){const G={},HP='precision highp float;';gl.getExtension('OES
       else if(uMat<5.5){alb=sq(t.rgb)*vec3(.74,.80,.83);rg=.12;f0=.05;ao*=.9;}
       else if(uMat<6.5){alb=vec3(.035,.022,.015);al=t.a;rg=.7;}
       else if(uMat<7.5){alb=vec3(.012);al=t.a;rg=.7;}
-      else{alb=sq(t.rgb)*uC;al=t.a;rg=.42;}
+      else if(uMat<8.5){alb=sq(t.rgb)*uC;al=t.a;rg=.42;}
+      else{/* кроссовки: тёмный верх, светлая подошва */float l=dot(sq(t.rgb),vec3(.33)),so=smoothstep(1.9,1.6,vP.y)*0.;alb=mix(mix(vec3(.022,.025,.031),vec3(.085,.092,.105),smoothstep(.01,.3,l)),vec3(.34,.35,.36),smoothstep(.34,.46,l));rg=.62;f0=.04;}
       if(uMat>5.5&&uMat<7.5){if(al<.04)discard;}
-      if(uMat>7.5){if(uPass<.5){if(al<.55)discard;al=1.;}else if(al>=.55||al<.05)discard;}
+      if(uMat>7.5&&uMat<8.5){if(uPass<.5){if(al<.55)discard;al=1.;}else if(al>=.55||al<.05)discard;}
       float nl=dot(n,uK),s1=occ(uS1,uL1,vP+normalize(vN)*.55,.0062,.0035),sky=occ(uS2,uL2,vP+normalize(vN)*1.2,.05,.004);
       if(nl<0.)s1=min(s1,1.);
       vec3 kc=vec3(2.35,2.2,2.02),H=normalize(uK+V);float nv=max(dot(n,V),.02),nh=max(dot(n,H),0.),fr=f0+(1.-f0)*pow(1.-max(dot(V,H),0.),5.);
@@ -4072,7 +4087,7 @@ function humGL(gl,F){const G={},HP='precision highp float;';gl.getExtension('OES
       vec3 c=alb*(kc*df*sh+amb*1.8+vec3(.55,.66,.85)*rl*.62*ao);
       float sp=ggx(nh,rg)*fr*.25*max(nl,0.)*s1;if(sss>.5)sp=sp*.8+ggx(nh,.28)*fr*.05*max(nl,0.)*s1;c+=kc*sp;
       float fe=pow(1.-nv,5.);c+=vec3(.45,.52,.62)*(f0+fe*(1.-rg)*.55)*op*.55;
-      if(uMat>7.5){vec3 T=normalize(uHd-n*dot(uHd,n)+vec3(1e-4));float th=dot(T,normalize(uK+V)),sn=sqrt(max(0.,1.-th*th));c=alb*(kc*(.35+.65*max(nl,0.))*mix(.35,1.,s1)*.8+amb*1.7+vec3(.55,.66,.85)*rl*.6)+(kc*.030*pow(sn,60.)+alb*kc*.5*pow(sn,14.))*mix(.2,1.,s1)*max(nl+.25,0.);}
+      if(uMat>7.5&&uMat<8.5){vec3 T=normalize(uHd-n*dot(uHd,n)+vec3(1e-4));float th=dot(T,normalize(uK+V)),sn=sqrt(max(0.,1.-th*th));c=alb*(kc*(.35+.65*max(nl,0.))*mix(.35,1.,s1)*.8+amb*1.7+vec3(.55,.66,.85)*rl*.6)+(kc*.030*pow(sn,60.)+alb*kc*.5*pow(sn,14.))*mix(.2,1.,s1)*max(nl+.25,0.);}
       if(uMat>4.5&&uMat<5.5){vec3 rf=reflect(-V,n);c+=vec3(1.6)*smoothstep(.93,.99,dot(rf,normalize(uK+vec3(0.,.25,0.))));}
       gl_FragColor=vec4(pow(aces(c*.80),vec3(1./2.2)),al);}`);
   G.fp=pg(HP+'attribute vec3 aP,aN;uniform mat4 uM;varying vec3 vP,vN;void main(){vP=aP;vN=aN;gl_Position=uM*vec4(aP,1.);}',HP+SHD+`varying vec3 vP,vN;uniform float uMt;uniform vec3 uK,uE;uniform vec4 uCn;vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
@@ -4080,27 +4095,38 @@ function humGL(gl,F){const G={},HP='precision highp float;';gl.getExtension('OES
       if(uMt>.5){vec2 p=vP.xz;float g=rnd(floor(p*5.))*.5+rnd(floor(p*11.))*.5,rb=smoothstep(.0,.35,abs(fract(p.x*.62)-.5)*2.);vec3 a=vec3(.030,.052,.060)*(.86+.2*g)*(.9+.1*rb);float ln=smoothstep(.35,.0,abs(abs(p.x)-29.5));a=mix(a,vec3(.16,.22,.23),ln*.55*step(abs(p.y),93.));
         vec3 c=a*(vec3(3.0,2.8,2.5)*max(dot(n,uK),0.)*s1+vec3(.62,.68,.78)*mix(.18,1.,sky))+vec3(.5,.56,.64)*pow(1.-max(dot(n,V),0.),4.)*.10*sky;gl_FragColor=vec4(pow(aces(c*.8),vec3(1./2.2)),1.);return;}
       float d=length((vP.xz-uCn.xy)/uCn.zw),f=1.-smoothstep(.25,1.,d);vec3 a=vec3(.060,.056,.055);vec3 c=a*(vec3(3.,2.75,2.4)*max(uK.y,0.)*mix(.25,1.,s1)*f+vec3(.5,.55,.62)*mix(.25,1.,sky)*f);gl_FragColor=vec4(pow(aces(c*.8),vec3(1./2.2)),f*f);}`);
-  const buf=(t,d,u)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,u||gl.STATIC_DRAW);return b};G.pb=gl.createBuffer();G.tb=buf(gl.ARRAY_BUFFER,F.st);G.ib=buf(gl.ELEMENT_ARRAY_BUFFER,F.idx);
-  G.tex={};for(const k in F.img){const x=G.tex[k]=gl.createTexture(),al=k!=='skin'&&k!=='eyes';gl.bindTexture(gl.TEXTURE_2D,x);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,al?gl.RGBA:gl.RGB,al?gl.RGBA:gl.RGB,gl.UNSIGNED_BYTE,F.img[k]);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);const an=gl.getExtension('EXT_texture_filter_anisotropic');if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,4)}
+  G.pp=pg(HP+'attribute vec3 aP,aN;attribute float aK;uniform mat4 uM;varying vec3 vP,vN;varying float vK;void main(){vP=aP;vN=aN;vK=aK;gl_Position=uM*vec4(aP,1.);}',HP+SHD+`varying vec3 vP,vN;varying float vK;uniform vec3 uK,uE;vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+    float ggx(float nh,float r){float a=r*r,a2=a*a,d=nh*nh*(a2-1.)+1.;return a2/(3.1416*d*d);}
+    void main(){vec3 n=normalize(vN),V=normalize(uE-vP);if(dot(n,V)<0.)n=-n;float k=floor(vK+.5);
+      /* сталь, резина блинов, матовая платформа и рама, обивка */
+      vec3 a=k>4.5?vec3(.060,.062,.068):k>3.5?vec3(.026,.027,.030):k>2.5?vec3(.52,.53,.55):k>1.5?vec3(.20,.18,.15):vec3(.25,.22,.18);float rg=k>4.5?.55:k>3.5?.48:k>2.5?.24:.6,mt=k>2.5&&k<3.5?1.:0.;
+      float s1=occ(uS1,uL1,vP+n*.6,.0062,.004),sky=occ(uS2,uL2,vP+n*1.2,.05,.004),nl=max(dot(n,uK),0.),nv=max(dot(n,V),.02);vec3 H=normalize(uK+V);float nh=max(dot(n,H),0.);vec3 f0=mix(vec3(.04),a,mt),fr=f0+(1.-f0)*pow(1.-max(dot(V,H),0.),5.),kc=vec3(2.35,2.2,2.02);float op=mix(.4,1.,sky);
+      vec3 amb=mix(vec3(.15,.115,.095),vec3(.42,.47,.56),n.y*.5+.5)*op,c=a*(1.-mt)*(kc*nl*s1+amb*1.8);
+      c+=kc*ggx(nh,rg)*fr*.25*nl*s1;vec3 R=reflect(-V,n);/* окружение зала: тёмный низ, светлая полоса ламп сверху */float b=smoothstep(-.1,.75,R.y);vec3 ev=mix(vec3(.05,.045,.045),vec3(.55,.62,.74),b)+vec3(1.3,1.25,1.15)*smoothstep(.55,.72,R.y)*smoothstep(.95,.8,R.y)*(1.-rg);float fe=pow(1.-nv,5.);c+=ev*(f0+fe*(1.-rg)*.6)*op*mix(.7,1.,mt);
+      gl_FragColor=vec4(pow(aces(c*.8),vec3(1./2.2)),1.);}`);
+  const buf=(t,d,u)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,u||gl.STATIC_DRAW);return b};G.vb=gl.createBuffer();G.vi=gl.createBuffer();G.pb=gl.createBuffer();G.tb=buf(gl.ARRAY_BUFFER,F.st);G.ib=buf(gl.ELEMENT_ARRAY_BUFFER,F.idx);
+  G.tex={};for(const k in F.img){const x=G.tex[k]=gl.createTexture(),al=k!=='skin'&&k!=='eyes'&&k!=='shoe';gl.bindTexture(gl.TEXTURE_2D,x);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,al?gl.RGBA:gl.RGB,al?gl.RGBA:gl.RGB,gl.UNSIGNED_BYTE,F.img[k]);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);const an=gl.getExtension('EXT_texture_filter_anisotropic');if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,4)}
   const map=n=>{const t=gl.createTexture(),f=gl.createFramebuffer(),r=gl.createRenderbuffer();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,n,n,0,gl.RGBA,gl.UNSIGNED_BYTE,null);for(const p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.NEAREST);for(const p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE);gl.bindRenderbuffer(gl.RENDERBUFFER,r);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,n,n);gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,r);gl.bindFramebuffer(gl.FRAMEBUFFER,null);return {t,f,n}};
   G.m1=map(1024);G.m2=map(512);
   /* коврик со скруглённой кромкой и пол */
-  {const P=[],I=[],q=(a,b,c,d,n)=>{const i=P.length/6;[a,b,c,d].forEach(p=>P.push(...p,...n));I.push(i,i+1,i+2,i,i+2,i+3)},x=33,z=98,y=-.15,h=-1.1;q([-x,y,-z],[-x,y,z],[x,y,z],[x,y,-z],[0,1,0]);q([-x,h,z],[x,h,z],[x,y,z],[-x,y,z],[0,.4,.9]);q([x,h,-z],[-x,h,-z],[-x,y,-z],[x,y,-z],[0,.4,-.9]);q([x,h,z],[x,h,-z],[x,y,-z],[x,y,z],[.9,.4,0]);q([-x,h,-z],[-x,h,z],[-x,y,z],[-x,y,-z],[-.9,.4,0]);G.mi=I.length;const e=420;q([-e,h,-e],[-e,h,e],[e,h,e],[e,h,-e],[0,1,0]);G.fb=buf(gl.ARRAY_BUFFER,new Float32Array(P));G.fi=buf(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I))}
+  {const P=[],I=[],q=(a,b,c,d,n)=>{const i=P.length/6;[a,b,c,d].forEach(p=>P.push(...p,...n));I.push(i,i+1,i+2,i,i+2,i+3)},x=33,z=98,y=-.15,h=-1.1;q([-x,y,-z],[-x,y,z],[x,y,z],[x,y,-z],[0,1,0]);q([-x,h,z],[x,h,z],[x,y,z],[-x,y,z],[0,.4,.9]);q([x,h,-z],[-x,h,-z],[-x,y,-z],[x,y,-z],[0,.4,-.9]);q([x,h,z],[x,h,-z],[x,y,-z],[x,y,z],[.9,.4,0]);q([-x,h,-z],[-x,h,z],[-x,y,z],[-x,y,-z],[-.9,.4,0]);G.mi=I.length;const e=420;q([-e,h,-e],[-e,h,e],[e,h,e],[e,h,-e],[0,1,0]);q([-e,-.1,-e],[-e,-.1,e],[e,-.1,e],[e,-.1,-e],[0,1,0]);G.fb=buf(gl.ARRAY_BUFFER,new Float32Array(P));G.fi=buf(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I))}
   return G}
 /* E — положение камеры в мире, yaw — поворот сцены */
-function humDraw(gl,F,J,P,M,E,yaw,sex,W,H){const G=gl.hum&&gl.hum.F===F?gl.hum:(gl.hum=Object.assign(humGL(gl,F),{F})),o=humSkin(F,J,P);for(let i=0;i<8;i++)gl.disableVertexAttribArray(i);
-  gl.bindBuffer(gl.ARRAY_BUFFER,G.pb);if(G.lp!==P){gl.bufferData(gl.ARRAY_BUFFER,o,gl.DYNAMIC_DRAW)}
+function humDraw(gl,F,J,P,M,E,yaw,sex,W,H,gym){const G=gl.hum&&gl.hum.F===F?gl.hum:(gl.hum=Object.assign(humGL(gl,F),{F})),o=humSkin(F,J,P);for(let i=0;i<8;i++)gl.disableVertexAttribArray(i);
+  gl.bindBuffer(gl.ARRAY_BUFFER,G.pb);if(G.lp!==P){gl.bufferData(gl.ARRAY_BUFFER,o,gl.DYNAMIC_DRAW);const q=G.pr=humProps(P);if(q){gl.bindBuffer(gl.ARRAY_BUFFER,G.vb);gl.bufferData(gl.ARRAY_BUFFER,q.v,gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,G.vi);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,q.ix,gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ARRAY_BUFFER,G.pb)}}
   const c=M4.pt(P.R[1],J.tl),cx=c[0],cz=c[2],K=V3.nrm(M4.dir(M4.Ry(-yaw),[-.62,1.12,.72])),ortho=(d,up,cn,r,dp)=>{const z=d,x=V3.nrm(V3.cross(up,z)),y=V3.cross(z,x);const t=v=>-V3.dot(v,cn);return [x[0]/r,y[0]/r,-z[0]/dp,0,x[1]/r,y[1]/r,-z[1]/dp,0,x[2]/r,y[2]/r,-z[2]/dp,0,t(x)/r,t(y)/r,-t(z)/dp,1]},cn=[cx,55,cz],L1=new Float32Array(ortho(K,[0,1,0],cn,122,190)),L2=new Float32Array(ortho([0,1,0],[0,0,1],cn,122,190));
-  const part=(p,al)=>{gl.drawElements(gl.TRIANGLES,p.ni,gl.UNSIGNED_SHORT,p.i0*2)};
+  const part=(p,al)=>{gl.drawElements(gl.TRIANGLES,p.ni-(gym&&p.nf||0),gl.UNSIGNED_SHORT,p.i0*2)};
   if(G.lp!==P||G.ly!==yaw){G.lp=P;G.ly=yaw;const S=G.sp;gl.useProgram(S.p);const a=S.A('aP'),t=S.A('aT');gl.enableVertexAttribArray(a);gl.enableVertexAttribArray(t);gl.bindBuffer(gl.ARRAY_BUFFER,G.pb);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,0);gl.bindBuffer(gl.ARRAY_BUFFER,G.tb);gl.vertexAttribPointer(t,4,gl.FLOAT,false,16,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,G.ib);gl.activeTexture(gl.TEXTURE0);gl.uniform1i(S.U('uX'),0);
-    for(const [m,L] of [[G.m1,L1],[G.m2,L2]]){gl.bindFramebuffer(gl.FRAMEBUFFER,m.f);gl.viewport(0,0,m.n,m.n);gl.clearColor(1,1,1,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(S.U('uL'),false,L);for(const p of F.parts){if(p.mat===6||p.mat===7)continue;gl.uniform1f(S.U('uCut'),p.mat===8?.5:0);if(p.mat===8)gl.bindTexture(gl.TEXTURE_2D,G.tex.hair);part(p)}}
+    const shoe=p=>p.mat===9&&!gym;for(const [m,L] of [[G.m1,L1],[G.m2,L2]]){gl.bindFramebuffer(gl.FRAMEBUFFER,m.f);gl.viewport(0,0,m.n,m.n);gl.clearColor(1,1,1,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(S.U('uL'),false,L);for(const p of F.parts){if(p.mat===6||p.mat===7||shoe(p))continue;gl.uniform1f(S.U('uCut'),p.mat===8?.5:0);if(p.mat===8)gl.bindTexture(gl.TEXTURE_2D,G.tex.hair);part(p)}
+      if(G.pr){gl.uniform1f(S.U('uCut'),0);gl.disableVertexAttribArray(t);gl.bindBuffer(gl.ARRAY_BUFFER,G.vb);gl.vertexAttribPointer(a,3,gl.FLOAT,false,28,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,G.vi);gl.drawElements(gl.TRIANGLES,G.pr.ni,gl.UNSIGNED_SHORT,0);gl.enableVertexAttribArray(t);gl.bindBuffer(gl.ARRAY_BUFFER,G.pb);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,G.ib)}}
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disableVertexAttribArray(a);gl.disableVertexAttribArray(t);gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0)}
   const cm=S=>{gl.useProgram(S.p);gl.uniformMatrix4fv(S.U('uM'),false,M);gl.uniformMatrix4fv(S.U('uL1'),false,L1);gl.uniformMatrix4fv(S.U('uL2'),false,L2);gl.uniform3fv(S.U('uE'),E);gl.uniform3fv(S.U('uK'),K);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,G.m1.t);gl.uniform1i(S.U('uS1'),1);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,G.m2.t);gl.uniform1i(S.U('uS2'),2);gl.activeTexture(gl.TEXTURE0)};
   gl.enable(gl.DEPTH_TEST);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-  {const S=G.fp;cm(S);const a=S.A('aP'),n=S.A('aN');gl.enableVertexAttribArray(a);gl.enableVertexAttribArray(n);gl.bindBuffer(gl.ARRAY_BUFFER,G.fb);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(n,3,gl.FLOAT,false,24,12);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,G.fi);gl.uniform4f(S.U('uCn'),0,0,175,215);gl.uniform1f(S.U('uMt'),0);gl.enable(gl.BLEND);gl.depthMask(false);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,G.mi*2);gl.depthMask(true);gl.disable(gl.BLEND);gl.uniform1f(S.U('uMt'),1);gl.drawElements(gl.TRIANGLES,G.mi,gl.UNSIGNED_SHORT,0);gl.disableVertexAttribArray(a);gl.disableVertexAttribArray(n)}
+  {const S=G.fp;cm(S);const a=S.A('aP'),n=S.A('aN');gl.enableVertexAttribArray(a);gl.enableVertexAttribArray(n);gl.bindBuffer(gl.ARRAY_BUFFER,G.fb);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(n,3,gl.FLOAT,false,24,12);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,G.fi);gl.uniform4f(S.U('uCn'),0,0,175,215);gl.uniform1f(S.U('uMt'),0);gl.enable(gl.BLEND);gl.depthMask(false);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,(G.mi+(gym?6:0))*2);gl.depthMask(true);gl.disable(gl.BLEND);if(!gym){gl.uniform1f(S.U('uMt'),1);gl.drawElements(gl.TRIANGLES,G.mi,gl.UNSIGNED_SHORT,0)}gl.disableVertexAttribArray(a);gl.disableVertexAttribArray(n)}
+  if(G.pr){const S=G.pp;cm(S);const L=['aP','aN','aK'].map(n=>S.A(n));L.forEach(l=>gl.enableVertexAttribArray(l));gl.bindBuffer(gl.ARRAY_BUFFER,G.vb);gl.vertexAttribPointer(L[0],3,gl.FLOAT,false,28,0);gl.vertexAttribPointer(L[1],3,gl.FLOAT,false,28,12);gl.vertexAttribPointer(L[2],1,gl.FLOAT,false,28,24);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,G.vi);gl.drawElements(gl.TRIANGLES,G.pr.ni,gl.UNSIGNED_SHORT,0);L.forEach(l=>gl.disableVertexAttribArray(l))}
   const S=G.mp;cm(S);const a=S.A('aP'),n=S.A('aN'),t=S.A('aT');[a,n,t].forEach(l=>gl.enableVertexAttribArray(l));gl.bindBuffer(gl.ARRAY_BUFFER,G.pb);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(n,3,gl.FLOAT,false,24,12);gl.bindBuffer(gl.ARRAY_BUFFER,G.tb);gl.vertexAttribPointer(t,4,gl.FLOAT,false,16,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,G.ib);gl.uniform1i(S.U('uX'),0);gl.uniform2f(S.U('uTx'),1024,1024);gl.uniform3fv(S.U('uHd'),V3.nrm(M4.dir(P.R[3],[0,-.75,-.65])));
-  const TX={0:'skin',3:'skin',4:'skin',5:'eyes',6:'brow',7:'lash',8:'hair'},go=(p,ps)=>{gl.bindTexture(gl.TEXTURE_2D,G.tex[TX[p.mat]]);gl.uniform1f(S.U('uMat'),p.mat);/* пояс всегда поверх майки */gl.uniform4f(S.U('uBi'),E[0],E[1],E[2],p.mat===3?1.1:0);gl.uniform1f(S.U('uPass'),ps||0);gl.uniform3fv(S.U('uC'),p.mat===8||p.mat===0?(sex==='f'?[.40,.35,.32]:[.34,.29,.26]):HUMC[sex][p.mat]||[1,1,1]);part(p)};
-  F.parts.forEach(p=>{if(p.mat<6)go(p);else if(p.mat===8)go(p,0)});gl.enable(gl.BLEND);gl.depthMask(false);F.parts.forEach(p=>{if(p.mat===6||p.mat===7)go(p);else if(p.mat===8)go(p,1)});gl.depthMask(true);gl.disable(gl.BLEND);[a,n,t].forEach(l=>gl.disableVertexAttribArray(l));gl.activeTexture(gl.TEXTURE0)}
+  const TX={0:'skin',3:'skin',4:'skin',5:'eyes',6:'brow',7:'lash',8:'hair',9:'shoe'},go=(p,ps)=>{gl.bindTexture(gl.TEXTURE_2D,G.tex[TX[p.mat]]);gl.uniform1f(S.U('uMat'),p.mat);/* пояс всегда поверх майки */gl.uniform4f(S.U('uBi'),E[0],E[1],E[2],p.mat===3?1.1:0);gl.uniform1f(S.U('uPass'),ps||0);gl.uniform3fv(S.U('uC'),p.mat===8||p.mat===0?(sex==='f'?[.40,.35,.32]:[.34,.29,.26]):HUMC[sex][p.mat]||[1,1,1]);part(p)};
+  F.parts.forEach(p=>{if(p.mat<6||(p.mat===9&&gym))go(p);else if(p.mat===8)go(p,0)});gl.enable(gl.BLEND);gl.depthMask(false);F.parts.forEach(p=>{if(p.mat===6||p.mat===7)go(p);else if(p.mat===8)go(p,1)});gl.depthMask(true);gl.disable(gl.BLEND);[a,n,t].forEach(l=>gl.disableVertexAttribArray(l));gl.activeTexture(gl.TEXTURE0)}
 
 /* ============ тренер по камере: суставы находит MediaPipe Pose прямо на телефоне, кадры никуда не отправляются и не сохраняются ============
    ycheck — чистая функция: 33 точки -> что поправить. Углы считаются на плоскости кадра, поэтому у каждой позы свой ракурс (боком или лицом).
@@ -4113,7 +4139,7 @@ const yVer=(a,b)=>Math.atan2(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]))*180/Math.P
 /* ракурс: s — боком к телефону, f — лицом */
 const YVIEW={chair:'s',angle:'f',war3:'s',tree:'f',vasi:'s',boat:'s',mount:'f',cat:'s',dog:'s',plank:'s',cobra:'s',war1:'s',war2:'f',tri:'f',bridge:'s'};
 const YNEED={chair:'shka',angle:'sewhka',war3:'shka',tree:'shka',vasi:'shka',boat:'shka',mount:'shka',cat:'shkw',dog:'sewhka',plank:'swhka',cobra:'sewhk',war1:'shka',war2:'sewhka',tri:'sewhka',bridge:'shka'};
-function ycheck(id,L,asp){if(!YVIEW[id]||!L)return null;const pt=i=>[L[i].x*asp,L[i].y],vz=i=>L[i].visibility==null?1:L[i].visibility,inF=i=>vz(i)>.45&&L[i].x>-.03&&L[i].x<1.03&&L[i].y>-.03&&L[i].y<1.03;
+function ycheck(id,L,asp){if(typeof PWC!=='undefined'&&PWC[id])return pwCheck(id,L,asp);if(!YVIEW[id]||!L)return null;const pt=i=>[L[i].x*asp,L[i].y],vz=i=>L[i].visibility==null?1:L[i].visibility,inF=i=>vz(i)>.45&&L[i].x>-.03&&L[i].x<1.03&&L[i].y>-.03&&L[i].y<1.03;
   const need=[...YNEED[id]],side=YVIEW[id]==='s',two=!side||id==='war1'||id==='war3',sum=j=>need.reduce((a,k)=>a+Math.min(1,vz(YBD[k][j])),0),n=sum(0)>=sum(1)?0:1;
   const miss=need.filter(k=>two?!(inF(YBD[k][0])&&inF(YBD[k][1]))&&!(k!=='k'&&k!=='a'&&side&&inF(YBD[k][n])):!inF(YBD[k][n]));if(miss.length)return {vis:false,miss};
   const q=(k,j)=>pt(YBD[k][j==null?n:j]),E=[],add=(k,t,pts,o)=>E.push({k,t,pts,...o});let ok=true,m={};
@@ -4159,22 +4185,41 @@ function ycoach(C,r,now){if(!r)return null;if(!r.vis){C.hold={};C.lost=C.lost||n
 /* ---------- голос: заранее записанные фразы (voice_f.bin / voice_m.bin, собирает tests/voice.py); нет записи — синтезатор телефона ---------- */
 const VO={pk:{},q:[],cur:null,el:null,v:null,cap:'',end:0};
 const voKind=()=>P().yVox==='m'?'m':'f',voOn=()=>P().yVoice!==false;
-function voLoad(k){k=k||voKind();if(VO.pk[k])return VO.pk[k];return VO.pk[k]=(async()=>{let b=null;try{const r=await fetch('voice_'+k+'.bin?1');if(!r.ok)throw 0;b=await r.arrayBuffer();if(new DataView(b).getUint32(0,true)!==0x31584F56)throw 0}catch(e){const r=await fetch('voice_'+k+'.b64.txt');if(!r.ok)throw 0;const s=atob((await r.text()).trim()),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);b=a.buffer}
+function voLoad(k){k=k||(ui.pwo?'p':'')+voKind();if(VO.pk[k])return VO.pk[k];return VO.pk[k]=(async()=>{let b=null;try{const r=await fetch('voice_'+k+'.bin?1');if(!r.ok)throw 0;b=await r.arrayBuffer();if(new DataView(b).getUint32(0,true)!==0x31584F56)throw 0}catch(e){const r=await fetch('voice_'+k+'.b64.txt');if(!r.ok)throw 0;const s=atob((await r.text()).trim()),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);b=a.buffer}
   const n=new DataView(b).getUint32(4,true),o={b,o:8+n,ix:JSON.parse(new TextDecoder().decode(new Uint8Array(b,8,n))),u:{}};VO['r'+k]=o;return o})().catch(e=>{VO.pk[k]=null;throw e})}
-const voRec=t=>{const p=VO['r'+voKind()];return p&&p.ix[t]?p:null},voUrl=t=>{const p=voRec(t),[a,l]=p.ix[t];return p.u[t]||(p.u[t]=URL.createObjectURL(new Blob([new Uint8Array(p.b,p.o+a,l)],{type:'audio/mpeg'})))};
+const voRec=t=>{for(const q of ['r','rp']){const p=VO[q+voKind()];if(p&&p.ix[t])return p}return null},voUrl=t=>{const p=voRec(t),[a,l]=p.ix[t];return p.u[t]||(p.u[t]=URL.createObjectURL(new Blob([new Uint8Array(p.b,p.o+a,l)],{type:'audio/mpeg'})))};
 /* сколько секунд займёт речь */
 const voDur=L=>(Array.isArray(L)?L:[L]).reduce((a,t)=>{const p=voRec(t);return a+(p?p.ix[t][2]:t.length*.075+.3)+.3},0);
-const SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
-/* первый звук обязан прозвучать по нажатию, иначе iPhone не даст играть дальше */
-function voUnlock(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}const a=VO.el||(VO.el=new Audio());a.setAttribute('playsinline','');a.onended=a.onerror=()=>{VO.cur=null;clearTimeout(VO.t);VO.t=setTimeout(voNext,VO.q.length?260:0)};if(a.paused&&!VO.cur){a.src=SIL;const p=a.play();p&&p.catch(()=>{})}}
+/* Звук идёт через Web Audio: контекст включается нажатием один раз и дальше играет любые фразы. Не вышло — элемент audio, потом голос телефона.
+   Молча пропускать фразы нельзя: причина видна в VO.why и на экране. */
+const SIL=(()=>{const n=4000,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,t)=>{for(let i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i)};w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);let s='';for(let i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return 'data:audio/wav;base64,'+btoa(s)})();
+function voCtx(){if(VO.ctx&&VO.ctx.state!=='closed')return VO.ctx;const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{const c=VO.ctx=new C();c.onstatechange=()=>{if(c===VO.ctx&&c.state!=='running'&&c.state!=='closed'&&vbusy())voWake()};return c}catch(e){return null}}
+const voWake=()=>{const c=VO.ctx;if(!c||c.state==='running')return Promise.resolve(!!c);return Promise.race([Promise.resolve().then(()=>c.resume()).catch(()=>{}),new Promise(r=>setTimeout(r,700))]).then(()=>c.state==='running')};
+/* вызывать прямо в обработчике нажатия: только так iPhone разрешает звук */
+function voUnlock(){
+  /* звук тренировки слышен и при выключенном звонке */
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  const c=voCtx();if(c&&c.state!=='running'){try{const r=c.resume();r&&r.catch&&r.catch(()=>{});const s=c.createBufferSource();s.buffer=c.createBuffer(1,1,22050);s.connect(c.destination);s.start(0)}catch(e){}}
+  if(!VO.el){VO.el=new Audio();VO.el.setAttribute('playsinline','');VO.el.preload='auto'}
+  if(!VO.sil){VO.sil=new Audio(SIL);VO.sil.loop=true;VO.sil.setAttribute('playsinline','')}if(VO.sil.paused){const p=VO.sil.play();p&&p.catch(()=>{})}
+  if(!VO.elOk&&!VO.cur){VO.elOk=1;VO.el.src=SIL;const p=VO.el.play();p&&p.then(()=>{if(!VO.elB)VO.el.pause()}).catch(()=>{})}
+  if(!VO.spOk&&'speechSynthesis' in window){VO.spOk=1;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}}
+const voQuiet=()=>{try{VO.sil&&VO.sil.pause()}catch(e){}};
+addEventListener('pointerup',()=>{if(ui.yo&&ui.yo.ph!=='done'&&voOn()&&(VO.why||(VO.ctx&&VO.ctx.state!=='running'))){VO.why='';voUnlock()}},true);
 function voPick(){try{const L=speechSynthesis.getVoices().filter(v=>/^ru/i.test(v.lang));return VO.v=L[0]||null}catch(e){return null}}
-function voNext(){if(VO.cur||!VO.q.length)return;const t=VO.cur=VO.q.shift();VO.cap=t;VO.at=performance.now();if(typeof yoCap==='function')yoCap(t);
-  if(voRec(t)&&VO.el){const p=(VO.el.src=voUrl(t),VO.el.play());p&&p.catch(()=>{VO.cur=null;setTimeout(voNext,900)});return}
-  if(!('speechSynthesis' in window)){VO.t=setTimeout(()=>{VO.cur=null;voNext()},t.length*70+500);return}
-  try{const u=new SpeechSynthesisUtterance(t);u.lang='ru-RU';const v=VO.v||voPick();if(v)u.voice=v;u.rate=.97;u.onend=u.onerror=()=>{VO.cur=null;setTimeout(voNext,220)};VO.u=u;speechSynthesis.speak(u)}catch(e){VO.cur=null}}
+function voBuf(p,t){p.d=p.d||{};if(p.d[t])return Promise.resolve(p.d[t]);const [a,l]=p.ix[t],b=p.b.slice(p.o+a,p.o+a+l);return new Promise((ok,no)=>{const r=VO.ctx.decodeAudioData(b,ok,no);r&&r.then&&r.then(ok,no)}).then(x=>p.d[t]=x)}
+function voNext(){if(VO.cur||!VO.q.length)return;const t=VO.cur=VO.q.shift(),k=VO.tk=(VO.tk||0)+1;VO.cap=t;if(typeof yoCap==='function')yoCap(t);
+  const live=()=>VO.tk===k,done=()=>{if(!live())return;clearTimeout(VO.wd);VO.src=null;VO.elB=0;VO.tk++;VO.cur=null;clearTimeout(VO.t);VO.t=setTimeout(voNext,VO.q.length?240:0)},
+    fail=()=>{if(!live())return;VO.why='off';VO.by='';if(typeof yoFb==='function')yoFb();VO.wd=setTimeout(done,voDur(t)*1000)},p=voRec(t),sec=p?p.ix[t][2]:0;
+  const say=()=>{if(!live())return;if(!('speechSynthesis' in window))return fail();try{const u=new SpeechSynthesisUtterance(t);u.lang='ru-RU';const v=VO.v||voPick();if(v)u.voice=v;u.rate=.97;let on=0;u.onstart=()=>{on=1;if(live()){VO.by='phone';VO.why=''}};u.onend=()=>done();u.onerror=()=>{if(live()&&!on)fail()};VO.u=u;speechSynthesis.speak(u);clearTimeout(VO.wd);VO.wd=setTimeout(()=>{if(live()&&!on){try{speechSynthesis.cancel()}catch(e){}fail()}else VO.wd=setTimeout(done,t.length*110+4000)},2500)}catch(e){fail()}},
+    tag=()=>{if(!live())return;const a=VO.el;if(!a)return say();VO.elB=1;a.onended=()=>done();a.onerror=()=>{if(live()&&VO.elB){VO.elB=0;say()}};try{a.src=voUrl(t);const q=a.play();(q||Promise.resolve()).then(()=>{if(live()){VO.by='tag';VO.why='';clearTimeout(VO.wd);VO.wd=setTimeout(done,sec*1000+1500)}}).catch(()=>{if(live()&&VO.elB){VO.elB=0;say()}})}catch(e){say()}};
+  if(!p)return say();if(!voCtx())return tag();
+  voWake().then(ok=>{if(!live())return;if(!ok||VO.bad>1)return tag();return voBuf(p,t).then(b=>{if(!live())return;const c=VO.ctx,s=VO.src=c.createBufferSource(),t0=c.currentTime;s.buffer=b;s.connect(VO.out&&VO.out.context===c?VO.out:c.destination);s.onended=()=>done();s.start(0);VO.by='web';VO.why='';
+    /* часы контекста стоят — звука на самом деле нет: играем запасным способом */
+    clearTimeout(VO.wd);VO.wd=setTimeout(()=>{if(!live())return;if(c.currentTime-t0<.05){VO.bad=(VO.bad||0)+1;try{s.onended=null;s.stop()}catch(e){}try{c.close()}catch(e){}VO.ctx=null;tag()}else VO.wd=setTimeout(done,sec*1000+1200)},500)})}).catch(()=>tag())}
 /* сказать: строка или список фраз; now — прервать то, что звучит */
 function vsay(t,now){if(!t||!voOn())return false;const L=(Array.isArray(t)?t:[t]).filter(Boolean);if(now)vstop();VO.q.push(...L);voNext();return true}
-function vstop(){VO.q=[];clearTimeout(VO.t);VO.cur=null;if(VO.el&&!VO.el.paused)try{VO.el.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+function vstop(){VO.q=[];clearTimeout(VO.t);clearTimeout(VO.wd);VO.tk=(VO.tk||0)+1;VO.cur=null;VO.elB=0;if(VO.src){try{VO.src.onended=null;VO.src.stop()}catch(e){}VO.src=null}if(VO.el&&!VO.el.paused)try{VO.el.pause()}catch(e){}try{if(VO.by==='phone')speechSynthesis.cancel()}catch(e){}}
 const vbusy=()=>!!VO.cur||VO.q.length>0;
 /* ---------- камера ---------- */
 function ycLoad(){if(YC.mp)return YC.mp;return YC.mp=(async()=>{if(!window.Pose)await new Promise((ok,no)=>{const s=document.createElement('script');s.src=YC.url('pose.js');s.crossOrigin='anonymous';s.integrity='sha384-qcJQ+n/ZcF15Xu2EoRupB4Av+GEAGeW0Td1mp2A90u0NdNLzLYQVMUq1Ax1YAHqk';s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)});
@@ -4182,7 +4227,7 @@ function ycLoad(){if(YC.mp)return YC.mp;return YC.mp=(async()=>{if(!window.Pose)
 const YCERR={NotAllowedError:'Нет доступа к камере. Разрешите её Telegram в настройках телефона',NotFoundError:'Камера не найдена',NotReadableError:'Камера занята другим приложением',none:'Здесь камера недоступна',load:'Не удалось загрузить распознавание. Проверьте интернет',slow:'Распознавание не запустилось на этом телефоне'};
 async function ycStart(){if(YC.st==='on'||YC.st==='wait')return;YC.st='wait';YC.err='';const id=YC.id=(YC.id||0)+1;yoCam();
   try{if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))throw {name:'none'};const st=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:640},height:{ideal:480}}});
-    if(YC.id!==id){st.getTracks().forEach(t=>t.stop());return}YC.stream=st;const v=YC.v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.srcObject=st;await v.play();YC.n=0;ycDraw();
+    if(YC.id!==id){st.getTracks().forEach(t=>t.stop());return}YC.stream=st;/* камера могла прервать звук */if(voOn())voWake();const v=YC.v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.srcObject=st;await v.play();YC.n=0;ycDraw();
     let M;try{M=await ycLoad()}catch(e){throw {name:'load'}}if(YC.id!==id)return;try{M.reset()}catch(e){}YC.st='on';YC.t0=performance.now();yoCam();
     (async()=>{while(YC.id===id&&YC.st==='on'){const t=performance.now();if(!document.hidden&&v.readyState>=2&&v.videoWidth){YC.asp=v.videoWidth/v.videoHeight;try{await M.send({image:v})}catch(e){YC.bad=(YC.bad||0)+1;if(YC.bad>4){ycFail(id,'slow');return}}}
       if(!YC.n&&performance.now()-YC.t0>30000){ycFail(id,'slow');return}await new Promise(r=>setTimeout(r,Math.max(25,110-(performance.now()-t))))}})()
@@ -4195,13 +4240,13 @@ const YANG={chair:[{p:'hka',leg:'n',lo:80,hi:128,t:105}],war1:[{p:'hka',leg:'f',
   tri:[{p:'hka',leg:'x',lo:154,hi:181,t:176},{p:'hka',leg:'y',lo:154,hi:181,t:176}],bridge:[{p:'shk',leg:'n',lo:143,hi:181,t:168},{p:'hka',leg:'n',lo:55,hi:110,t:80}],cat:[{p:'shk',leg:'n',lo:70,hi:115,t:90}],war3:[{p:'sha',leg:'u',lo:150,hi:181,t:176}],boat:[{p:'shk',leg:'n',lo:55,hi:118,t:85}],fwd:[],tree:[]};
 const YC_OK='#3ddc84',YC_BAD='#ff9330';
 /* q(код, сторона) -> точка на холсте; m — сведения о позе */
-function yAngDraw(g,id,q,sides,u,big){for(const A of YANG[id]||[]){const sd=sides[A.leg];if(sd==null)continue;const [a,b,c]=[...A.p].map(k=>q(k,sd));if(!a||!b||!c)continue;const v=yAng(a,b,c),ok=v>=A.lo&&v<=A.hi,col=ok?YC_OK:YC_BAD,t1=Math.atan2(a[1]-b[1],a[0]-b[0]),t2=Math.atan2(c[1]-b[1],c[0]-b[0]);let d=t2-t1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;const R=Math.min(V2l(a,b),V2l(c,b))*.46;if(R<14*u)continue;
-    if(A.lo>=140){/* прямая линия: важен не угол, а изгиб — показать линию и куда вести середину */const L=V2l(a,c)||1,nx=-(c[1]-a[1])/L,ny=(c[0]-a[0])/L,t0=((b[0]-a[0])*(c[0]-a[0])+(b[1]-a[1])*(c[1]-a[1]))/L/L,m=[a[0]+(c[0]-a[0])*t0,a[1]+(c[1]-a[1])*t0];g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(...a);g.lineTo(...b);g.lineTo(...c);g.strokeStyle=ok?'rgba(61,220,132,.30)':'rgba(255,147,48,.38)';g.lineWidth=15*u;g.stroke();g.strokeStyle=col;g.lineWidth=4*u;g.stroke();
+function yAngDraw(g,id,q,sides,u,big){for(const A of YANG[id]||[]){const sd=sides[A.leg];if(sd==null)continue;const [a,b,c]=[...A.p].map(k=>q(k,sd));if(!a||!b||!c)continue;const v=A.val!=null?A.val:yAng(a,b,c),dy=A.dyn?Math.max(0,Math.min(1,(v-A.a0)/(A.a1-A.a0))):0,ok=A.dyn||v>=A.lo&&v<=A.hi,col=A.dyn?(dy>.82?YC_OK:'#ffffff'):ok?YC_OK:YC_BAD,t1=Math.atan2(a[1]-b[1],a[0]-b[0]),t2=Math.atan2(c[1]-b[1],c[0]-b[0]);let d=t2-t1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;const R=Math.min(V2l(a,b),V2l(c,b))*.46;if(R<14*u)continue;
+    if(A.lo>=140&&!A.dyn){/* прямая линия: важен не угол, а изгиб — показать линию и куда вести середину */const L=V2l(a,c)||1,nx=-(c[1]-a[1])/L,ny=(c[0]-a[0])/L,t0=((b[0]-a[0])*(c[0]-a[0])+(b[1]-a[1])*(c[1]-a[1]))/L/L,m=[a[0]+(c[0]-a[0])*t0,a[1]+(c[1]-a[1])*t0];g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(...a);g.lineTo(...b);g.lineTo(...c);g.strokeStyle=ok?'rgba(61,220,132,.30)':'rgba(255,147,48,.38)';g.lineWidth=15*u;g.stroke();g.strokeStyle=col;g.lineWidth=4*u;g.stroke();
       if(!ok&&big){g.setLineDash([9*u,8*u]);g.strokeStyle='#fff';g.lineWidth=5*u;g.beginPath();g.moveTo(...a);g.lineTo(...c);g.stroke();g.setLineDash([]);const dx=m[0]-b[0],dy=m[1]-b[1],q=Math.hypot(dx,dy)||1,e=Math.max(q,34*u),x=[b[0]+dx/q*e,b[1]+dy/q*e],h=Math.atan2(dy,dx);g.strokeStyle=g.fillStyle=YC_BAD;g.lineWidth=7*u;g.beginPath();g.moveTo(...b);g.lineTo(...x);g.stroke();g.beginPath();g.moveTo(x[0]+Math.cos(h)*16*u,x[1]+Math.sin(h)*16*u);g.lineTo(x[0]+Math.cos(h+2.3)*15*u,x[1]+Math.sin(h+2.3)*15*u);g.lineTo(x[0]+Math.cos(h-2.3)*15*u,x[1]+Math.sin(h-2.3)*15*u);g.closePath();g.fill()}continue}
-    g.beginPath();g.moveTo(...b);g.arc(b[0],b[1],R,t1,t1+d,d<0);g.closePath();g.fillStyle=ok?'rgba(61,220,132,.30)':'rgba(255,147,48,.36)';g.fill();g.beginPath();g.arc(b[0],b[1],R,t1,t1+d,d<0);g.strokeStyle=col;g.lineWidth=4*u;g.stroke();
+    g.beginPath();g.moveTo(...b);g.arc(b[0],b[1],R,t1,t1+d,d<0);g.closePath();g.fillStyle=A.dyn&&dy<=.82?'rgba(255,255,255,.22)':ok?'rgba(61,220,132,.30)':'rgba(255,147,48,.36)';g.fill();g.beginPath();g.arc(b[0],b[1],R,t1,t1+d,d<0);g.strokeStyle=col;g.lineWidth=4*u;g.stroke();
     if(!ok&&big){/* куда вести: пунктиром положение конечности с нужным углом и стрелка к нему */const tt=t1+Math.sign(d||1)*A.t*Math.PI/180,L=V2l(c,b),e=[b[0]+Math.cos(tt)*L,b[1]+Math.sin(tt)*L];g.setLineDash([9*u,8*u]);g.lineCap='round';g.strokeStyle='#fff';g.lineWidth=6*u;g.beginPath();g.moveTo(...b);g.lineTo(...e);g.stroke();g.setLineDash([]);
       const r2=L*.82,a1=t2,dd=tt-t2,n=Math.atan2(Math.sin(dd),Math.cos(dd));g.beginPath();g.arc(b[0],b[1],r2,a1,a1+n*.9,n<0);g.strokeStyle=YC_BAD;g.lineWidth=5*u;g.stroke();const h=a1+n*.9,x=[b[0]+Math.cos(h)*r2,b[1]+Math.sin(h)*r2],dr=h+Math.sign(n)*Math.PI/2;g.beginPath();g.moveTo(x[0]+Math.cos(dr)*13*u,x[1]+Math.sin(dr)*13*u);g.lineTo(x[0]+Math.cos(dr+2.2)*13*u,x[1]+Math.sin(dr+2.2)*13*u);g.lineTo(x[0]+Math.cos(dr-2.2)*13*u,x[1]+Math.sin(dr-2.2)*13*u);g.closePath();g.fillStyle=YC_BAD;g.fill()}
-    const mid=t1+d/2,far=1,lx=b[0]+Math.cos(mid)*(R+24*u)*far,ly=b[1]+Math.sin(mid)*(R+24*u)*far,tx=Math.round(v/5)*5+'°'+(!ok&&big?' → '+A.t+'°':'');g.font=`700 ${(big?19:15)*u}px system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';const w=g.measureText(tx).width+16*u,hh=(big?28:23)*u;g.fillStyle='rgba(10,12,16,.72)';g.beginPath();g.roundRect?g.roundRect(lx-w/2,ly-hh/2,w,hh,hh/2):g.rect(lx-w/2,ly-hh/2,w,hh);g.fill();g.fillStyle=ok?'#fff':'#ffc48a';g.fillText(tx,lx,ly+u)}}
+    const mid=t1+d/2,far=1,lx=b[0]+Math.cos(mid)*(R+24*u)*far,ly=b[1]+Math.sin(mid)*(R+24*u)*far,tx=Math.round(v/5)*5+'°'+(!ok&&big?' → '+A.t+'°':'');if(A.dyn&&big&&/[dl]/.test(YVIEW[id]))continue;/* в этом ракурсе число на кадре не равно настоящему углу */g.font=`700 ${(big?19:15)*u}px system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';const w=g.measureText(tx).width+16*u,hh=(big?28:23)*u;g.fillStyle='rgba(10,12,16,.72)';g.beginPath();g.roundRect?g.roundRect(lx-w/2,ly-hh/2,w,hh,hh/2):g.rect(lx-w/2,ly-hh/2,w,hh);g.fill();g.fillStyle=ok?'#fff':'#ffc48a';g.fillText(tx,lx,ly+u)}}
 /* прозрачное тело: утолщённые сегменты и корпус */
 const YLIMB=[[11,13,.30,.22],[13,15,.22,.15],[12,14,.30,.22],[14,16,.22,.15],[23,25,.36,.25],[25,27,.25,.14],[24,26,.36,.25],[26,28,.25,.14]];
 function yBodyDraw(g,p,vis,bad,ok,u){const to=(V2l(p(11),p(23))+V2l(p(12),p(24)))/2||60*u,fill=b=>b?'rgba(255,147,48,.42)':ok?'rgba(61,220,132,.26)':'rgba(255,255,255,.20)',line=b=>b?YC_BAD:ok?YC_OK:'rgba(255,255,255,.75)';
@@ -4215,9 +4260,9 @@ function ycZoom(v,W,H){const vw=v.videoWidth,vh=v.videoHeight,as=W/H,L=YC.L;let 
 function ycDraw(){cancelAnimationFrame(YC.raf);const v=YC.v;if(!v)return;const cv=document.getElementById('yo-cv');YC.fr=(YC.fr||0)+1;if(cv&&v.videoWidth&&!document.hidden&&YC.fr%2===0){const d=Math.min(2,devicePixelRatio||1),W=Math.round(cv.clientWidth*d),H=Math.round(cv.clientHeight*d);if(W&&(cv.width!==W||cv.height!==H)){cv.width=W;cv.height=H}
     if(W&&H){const g=cv.getContext('2d'),[sx,sy,sw,sh]=ycZoom(v,W,H),k=W/sw,small=W<190*d;g.fillStyle='#0b0c0f';g.fillRect(0,0,W,H);g.save();g.translate(W,0);g.scale(-1,1);g.drawImage(v,-sx*k,-sy*k,v.videoWidth*k,v.videoHeight*k);g.restore();
     const L=YC.L,y=ui.yo;if(L&&y&&!small){const p=i=>[W-(L[i].x*v.videoWidth-sx)*k,(L[i].y*v.videoHeight-sy)*k],vis=i=>(L[i].visibility??1)>.4,bad=new Set(),R=YC.r,ok=!!(R&&R.vis&&R.ok);if(ok)R.E.forEach(e=>e.pts.forEach(c=>YBD[c].forEach((i,j)=>{if(e.leg==null||e.leg===j)bad.add(i)})));yBodyDraw(g,p,vis,bad,ok,d);
-      if(ok&&y.ph!=='show'){const f=R.m&&R.m.f!=null?R.m.f:null,n=R.side||0;yAngDraw(g,yCur()[0],(c,s)=>{const i=YBD[c][s];return vis(i)?p(i):null},{n,f,b:f==null?null:1-f,u:f==null?null:1-f,x:0,y:1},d,true)}
+      if(ok&&!/^(show|rest)$/.test(y.ph)){const f=R.m&&R.m.f!=null?R.m.f:null,n=R.side||0;yAngDraw(g,yCur()[0],(c,s)=>{const i=YBD[c][s];return vis(i)?p(i):null},{n,f,b:f==null?null:1-f,u:f==null?null:1-f,x:0,y:1},d,true)}
       if(ok&&y.ph!=='show'&&R.E.some(e=>/^(torso|lean|tLean)$/.test(e.k))){/* корпус: пунктир — вертикаль над тазом, стрелка — куда вести плечи */const S=yMid(p(11),p(12)),Hp=yMid(p(23),p(24)),l=V2l(S,Hp),T=[Hp[0],Hp[1]-l],dx=T[0]-S[0],h=dx>0?0:Math.PI,x=[S[0]+Math.sign(dx)*Math.max(Math.abs(dx),40*d),S[1]];g.lineCap='round';g.setLineDash([9*d,8*d]);g.strokeStyle='#fff';g.lineWidth=5*d;g.beginPath();g.moveTo(...Hp);g.lineTo(...T);g.stroke();g.setLineDash([]);g.strokeStyle=g.fillStyle=YC_BAD;g.lineWidth=7*d;g.beginPath();g.moveTo(...S);g.lineTo(...x);g.stroke();g.beginPath();g.moveTo(x[0]+Math.cos(h)*16*d,x[1]);g.lineTo(x[0]-Math.cos(h)*8*d,x[1]-12*d);g.lineTo(x[0]-Math.cos(h)*8*d,x[1]+12*d);g.closePath();g.fill()}
-      if(R&&R.turn&&y.ph!=='show'){/* разворот: круговая стрелка вокруг тела */const c0=yMid(yMid(p(11),p(12)),yMid(p(23),p(24))),rx=W*.2,ry=rx*.34;g.strokeStyle=g.fillStyle='#fff';g.lineWidth=7*d;g.lineCap='round';g.beginPath();g.ellipse(c0[0],c0[1],rx,ry,0,-.4,Math.PI*1.35);g.stroke();const a=Math.PI*1.35,x=[c0[0]+Math.cos(a)*rx,c0[1]+Math.sin(a)*ry];g.beginPath();g.moveTo(x[0]+18*d,x[1]-8*d);g.lineTo(x[0]-7*d,x[1]-13*d);g.lineTo(x[0]-1*d,x[1]+12*d);g.closePath();g.fill()}
+      if(R&&R.turn&&!/^(show|rest)$/.test(y.ph)){/* разворот: круговая стрелка вокруг тела */const c0=yMid(yMid(p(11),p(12)),yMid(p(23),p(24))),rx=W*.2,ry=rx*.34;g.strokeStyle=g.fillStyle='#fff';g.lineWidth=7*d;g.lineCap='round';g.beginPath();g.ellipse(c0[0],c0[1],rx,ry,0,-.4,Math.PI*1.35);g.stroke();const a=Math.PI*1.35,x=[c0[0]+Math.cos(a)*rx,c0[1]+Math.sin(a)*ry];g.beginPath();g.moveTo(x[0]+18*d,x[1]-8*d);g.lineTo(x[0]-7*d,x[1]-13*d);g.lineTo(x[0]-1*d,x[1]+12*d);g.closePath();g.fill()}
       yoMirror(p,vis)}}}
   YC.raf=requestAnimationFrame(ycDraw)}
 
@@ -4225,7 +4270,7 @@ function ycDraw(){cancelAnimationFrame(YC.raf);const v=YC.v;if(!v)return;const c
 /* [поза, секунд (у «солнца» — кругов), сторона] */
 const YPROG={base:{t:'База',s:'12 поз, спокойный темп',plan:[['mount',45],['cat',75],['child',40],['dog',45],['plank',25],['cobra',40],['dog',40],['war1',40,'R'],['war1',40,'L'],['war2',40,'L'],['war2',40,'R'],['tri',35,'R'],['tri',35,'L'],['child',45],['bridge',40],['bridge',40],['twist',50,'R'],['twist',50,'L'],['corpse',150]]},
   adv:{t:'Сильнее',s:'поток по дыханию, баланс, пресс, глубокие позы',plan:[['mount',30],['sun',4],['chair',40],['war1',45,'R'],['war1',45,'L'],['war2',45,'L'],['angle',35,'L'],['war2',45,'R'],['angle',35,'R'],['tri',40,'R'],['tri',40,'L'],['war3',25,'L'],['war3',25,'R'],['tree',40,'R'],['tree',40,'L'],['plank',45],['vasi',25,'R'],['vasi',25,'L'],['boat',30],['boat',30],['pigeon',60,'R'],['pigeon',60,'L'],['fwd',60],['bridge',45],['bridge',45],['twist',50,'R'],['twist',50,'L'],['corpse',180]]}};
-const yPid=()=>P().yProg==='adv'?'adv':'base',yPlan=()=>YPROG[ui.yo?ui.yo.prog:yPid()].plan,yIsFlow=id=>id==='sun';
+const yPid=()=>P().yProg==='adv'?'adv':'base',yPlan=()=>ui.yo&&ui.yo.plan||YPROG[ui.yo?ui.yo.prog:yPid()].plan,yIsFlow=id=>id==='sun';
 const ySide=(id,sd)=>!sd?'':id==='twist'?(sd==='R'?'колени вправо':'колени влево'):id==='tree'?(sd==='R'?'правая стопа у бедра':'левая стопа у бедра'):id==='vasi'?(sd==='R'?'опора на правую руку':'опора на левую руку'):id==='war3'?(sd==='R'?'стоим на правой':'стоим на левой'):(sd==='R'?'правая нога впереди':'левая нога впереди');
 const YTURN={s:'Боком к телефону',f:'Лицом к телефону'};
 const cap1=t=>t.charAt(0).toUpperCase()+t.slice(1);
@@ -4238,7 +4283,7 @@ function yTalk(i,L){L=L||yPlan();const [id,,sd]=L[i],Y=YPOSE[id],was=L.slice(0,i
   return [(Y.vn||Y.n)+'.',...(sd?[cap1(ySide(id,sd))+'.']:[]),...(was?[Y.cues[0]+'.']:Y.tech)]}
 const YSEC={20:'двадцать секунд',25:'двадцать пять секунд',30:'тридцать секунд',35:'тридцать пять секунд',40:'сорок секунд',45:'сорок пять секунд',50:'пятьдесят секунд',60:'одну минуту',75:'минуту пятнадцать'},YLEFT={60:'Осталась минута',45:'Осталось сорок пять секунд',30:'Осталось тридцать секунд',20:'Ещё двадцать секунд',10:'Десять секунд'};
 /* все фразы для записи */
-function yPhrases(){const S=new Set();for(const k in YPROG)YPROG[k].plan.forEach((x,i)=>yTalk(i,YPROG[k].plan).forEach(t=>S.add(t)));for(const k in YPOSE){const Y=YPOSE[k];Y.cues.forEach(c=>S.add(c+'.'));if(Y.io)['Вдох, '+Y.io[0]+'.','Выдох, '+Y.io[1]+'.'].forEach(t=>S.add(t))}
+function yPhrases(){const S=new Set();for(const k in YPROG)YPROG[k].plan.forEach((x,i)=>yTalk(i,YPROG[k].plan).forEach(t=>S.add(t)));for(const k in YPOSE){const Y=YPOSE[k];if(Y.pw)continue;Y.cues.forEach(c=>S.add(c+'.'));if(Y.io)['Вдох, '+Y.io[0]+'.','Выдох, '+Y.io[1]+'.'].forEach(t=>S.add(t))}
   Object.values(YSEC).forEach(t=>S.add('Держим '+t+'.'));Object.values(YLEFT).forEach(t=>S.add(t+'.'));YSUN('R').forEach(x=>x[2]&&S.add(x[2]+'.'));['Начинаем.','Теперь вы.','Теперь вместе со мной.','Другая сторона.','Последний круг.','Ещё круг.','Три. Два. Один.','Отпускаем.','Отлично. Держите.','Так, хорошо.','Готово. Хорошая работа.','Закончили.','Просто отдыхайте. Я скажу, когда закончим.','Медленно пошевелите пальцами и откройте глаза.','Вас не видно целиком. Отойдите чуть дальше.','Повернитесь боком к телефону.','Повернитесь лицом к телефону.','Боком к телефону.','Лицом к телефону.','Это я. Проведу вас через всю тренировку.','Камера не включилась. Продолжаем с голосом.'].forEach(t=>S.add(t));
   (ycheck+'').replace(/'([А-ЯЁ][^']{8,})'/g,(m,t)=>{S.add(t+'.');return m});return [...S]}
 let YT=null;
@@ -4248,23 +4293,25 @@ const YM={path:null,t0:0,b0:0,last:null,lt:0,hold:0};
 const yBr=()=>{const t=Math.max(0,performance.now()-YM.b0)/1000;return {p:(t+2)%8<4?0:1,k:Math.floor((t+2)/4),b:.5+.5*Math.sin(t/8*2*Math.PI),t}};
 const yB=id=>{const r=yBr();if(noMotion())return id==='cat'?1:.5;if(id==='cat'){const q=Math.min(1,r.t/2),f=x=>.5+.5*Math.sin(Math.max(0,x)/8*2*Math.PI)*q;return [f(r.t),f(r.t-.35),f(r.t-.75)]}return r.b};
 const yPId=id=>yIsFlow(id)?'mount':id;
-function yoFn(J){const y=ui.yo;if(!y)return YP.mount(J,.5);const now=performance.now();if(YC.st==='on'&&YM.last&&now-YM.lt<50)return YM.last;YM.lt=now;const [id0,,sd]=yCur(),id=yPId(id0);
+function yoFn(J){const y=ui.yo;if(!y)return YP.mount(J,.5);if(y.pw)return pwFn(J);const now=performance.now();if(YC.st==='on'&&YM.last&&now-YM.lt<50)return YM.last;YM.lt=now;const [id0,,sd]=yCur(),id=yPId(id0);
   if(y.left!=null&&YM.path&&YM.pz)return YM.last||YP[id](J,.5,sd||'R');
   if(YM.path){const t=(now-YM.t0)/1000,L=yLen(YM.path);if(t<L&&!noMotion())return YM.last=yAlong(J,YM.path,t);YM.path=null;YM.b0=now;YM.hold=now;if(T3.api&&T3.yoga&&!YM.flow)yoCamTo(yBox(J,[YP[id](J,.5,sd||'R')]),1600)}
   /* показ: медленный облёт, чтобы были видны стопы и разворот */
   if(y.ph==='show'&&T3.api&&T3.yoga&&!T3.api.state.anim&&!T3.api.state.down&&YM.hold&&!noMotion()){const q=(now-YM.hold)/1000,e=Math.min(1,q/3);T3.api.state.yaw=yView(id0)[0]+Math.sin(q*.42)*.42*e}
   return YM.last=YP[id](J,yB(id),sd||'R')}
 yoFn.cyc=1;
-const yView=id=>/^(war2|tri|angle)$/.test(id)?[1.62,.10]:id==='tree'?[.32,.08]:id==='mount'?[.42,.10]:id==='twist'||id==='corpse'?[.95,.5]:id==='bridge'?[1.15,.22]:id==='vasi'?[1.45,.12]:id==='war3'?[1.35,.10]:id==='pigeon'?[1.0,.26]:[1.2,.16];
+const yView=id=>YPOSE[id]&&YPOSE[id].pw?pwView(id):/^(war2|tri|angle)$/.test(id)?[1.62,.10]:id==='tree'?[.32,.08]:id==='mount'?[.42,.10]:id==='twist'||id==='corpse'?[.95,.5]:id==='bridge'?[1.15,.22]:id==='vasi'?[1.45,.12]:id==='war3'?[1.35,.10]:id==='pigeon'?[1.0,.26]:[1.2,.16];
 function yBox(J,L){const [yaw,pitch]=yView(yCur()[0]),RV=M4.mul(M4.Rx(pitch),M4.Ry(yaw)),lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9],add=(p,q)=>{const v=M4.pt(RV,p);for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],v[i]-q);hi[i]=Math.max(hi[i],v[i]+q)}};
   for(const o of L)for(const sd of ['R','L']){const t=(b,p,q)=>add(M4.pt(o[sd][b],yS(sd,p)),q);t(3,J.head,6);t(9,J.fing,6);t(8,J.elb,5);t(6,J.toe,5);t(6,J.ankle,6);t(5,J.knee,6);t(0,J.hip,13);t(2,J.sho,8)}
+  if(ui.yo&&ui.yo.pw)pwBox(J,add);
   const w0=hi[0]-lo[0],h0=hi[1]-lo[1];YM.wide=w0/h0;const el=document.getElementById('yo-3d'),asp=el&&el.clientHeight?el.clientWidth/el.clientHeight:1,H=170,half=Math.max(h0/2,w0/2/asp)*(YM.flow?1.16:1.09)+4,c=[0,1,2].map(i=>(lo[i]+hi[i])/2),w=[0,1,2].map(i=>RV[i*4]*c[0]+RV[i*4+1]*c[1]+RV[i*4+2]*c[2]);return {fit:Math.max(.34,half/H),cx:w[0],cy:(w[1]-.7)/H,cz:w[2],yaw,pitch}}
 function yoCamTo(v,ms){const a=T3.api;if(!a||!a.state||a.state.down)return;const {yaw,pitch,...o}=v;a.state.zoom=1;const p0=a.state.pitch,cur=a.state.yaw;a.focus(o,cur+Math.atan2(Math.sin(yaw-cur),Math.cos(yaw-cur)),noMotion()?0:ms);if(!ms||noMotion())a.state.pitch=pitch;else{const t0=performance.now(),st=()=>{if(T3.api!==a)return;const t=Math.min(1,(performance.now()-t0)/ms);a.state.pitch=p0+(pitch-p0)*t*t*(3-2*t);if(t<1)requestAnimationFrame(st)};st()}}
 /* подстроить кадр после смены раскладки */
-const yoRefit=ms=>{const J=B3D.api&&B3D.api.J;if(!J||!T3.api||!T3.yoga||!ui.yo||ui.yo.ph==='done')return;const [id,,sd]=yCur();yoCamTo(yBox(J,YM.path?[YM.last||YP.mount(J,.5),...YM.path.V]:[YP[yPId(id)](J,.5,sd||'R')]),ms==null?700:ms)};
+const yoRefit=ms=>{const J=B3D.api&&B3D.api.J;if(!J||!T3.api||!T3.yoga||!ui.yo||ui.yo.ph==='done')return;const [id,,sd]=yCur();yoCamTo(yBox(J,YM.path?[YM.last||YP.mount(J,.5),...YM.path.V]:yKeyP(J,id,sd)),ms==null?700:ms)};
+const yKeyP=(J,id,sd)=>ui.yo&&ui.yo.pw?[0,.5,1].map(s=>YP[id](J,s)):[YP[yPId(id)](J,.5,sd||'R')];
 function yoMount(){const y=ui.yo;const slot=document.getElementById('yo-3d');if(!slot||!y||y.ph==='done')return;if(B3D.st==='fail'){slot.classList.add('off');return}if(!B3D.api||!B3D.buf){b3dLoad();clearTimeout(yoMount.t);yoMount.t=setTimeout(yoMount,500);return}
   if(!T3.api||T3.yoga!==slot){t3dKill();const cv=document.createElement('canvas');cv.className='b3dc';cv.setAttribute('role','img');cv.setAttribute('aria-label','Трёхмерная модель показывает позу');slot.querySelector('.yo-m').textContent='';slot.querySelector('.yo-m').appendChild(cv);let a=null;try{a=body3d(cv,B3D.buf,{yaw:.75,fit:.6,cy:.45,pitch:.16})}catch(e){}if(!a){slot.classList.add('off');return}
-    T3.api=a;T3.yoga=slot;yoSkin(a);const [id,,sd]=yCur();a.state.ff=yoFn;yoCamTo(yBox(a.J,[YP[yPId(id)](a.J,.5,sd||'R')]),0);a.play(yoFn,1000);if(noMotion())a.state.fix=0;yoOver()}}
+    T3.api=a;T3.yoga=slot;yoSkin(a);const [id,,sd]=yCur();a.state.ff=yoFn;a.state.gym=!!ui.yo.pw;yoCamTo(yBox(a.J,yKeyP(a.J,id,sd)),0);a.play(yoFn,1000);if(noMotion())a.state.fix=0;yoOver()}}
 /* человек вместо мышц; пока грузится — простая фигура */
 function yoSkin(a){const f=B3D.kind==='body_f';if(a.hasFig)a.setFat({cm:.01,col:[1,1,1],rcol:[1,1,1],risk:0,wear:f?WEARF:WEARM});humLoad(B3D.kind).then(F=>{if(!a.state.dead)a.setHuman(F,f?'f':'m')}).catch(()=>{})}
 /* начать движение к позе y.i из того положения, в котором модель сейчас */
@@ -4272,7 +4319,8 @@ function yoMove(list,sd,flow){const y=ui.yo,J=B3D.api&&B3D.api.J;YM.flow=!!flow;
 /* углы поверх модели */
 const YMJ={s:[2,'sho'],e:[8,'elb'],w:[9,'wri'],h:[4,'hip'],k:[5,'knee'],a:[6,'ankle']};
 function yoOver(){cancelAnimationFrame(YM.ov);const cv=document.getElementById('yo-ov'),a=T3.api,y=ui.yo;if(!cv||!a||!T3.yoga||!y||y.ph==='done')return;const d=Math.min(2,devicePixelRatio||1),W=Math.round(cv.clientWidth*d),H=Math.round(cv.clientHeight*d);if(W&&(cv.width!==W||cv.height!==H)){cv.width=W;cv.height=H}
-  if(W&&H){const g=cv.getContext('2d');g.clearRect(0,0,W,H);const [id,,sd]=yCur(),P0=a.state.pose;if(P0&&!YM.path&&W>150*d&&YANG[id]){const M=a.mats().M,J=a.J,q=(c,s)=>{const [b,n]=YMJ[c],p=M4.pt(P0[s][b],yS(s,J[n])),w=M[3]*p[0]+M[7]*p[1]+M[11]*p[2]+M[15],x=(M[0]*p[0]+M[4]*p[1]+M[8]*p[2]+M[12])/w,z=(M[1]*p[0]+M[5]*p[1]+M[9]*p[2]+M[13])/w;return [(y.flip?-x:x)*.5*W+W/2,H/2-z*.5*H]};const f=sd||'R',o=f==='R'?'L':'R',near='R';yAngDraw(g,id,q,{f,b:o,n:near,u:o,x:'R',y:'L'},d,false)}}
+  if(W&&H){const g=cv.getContext('2d');g.clearRect(0,0,W,H);const [id,,sd]=yCur(),P0=a.state.pose;if(P0&&!YM.path&&W>150*d&&YANG[id]){const M=a.mats().M,J=a.J,q=(c,s)=>{const [b,n]=YMJ[c],p=M4.pt(P0[s][b],yS(s,J[n])),w=M[3]*p[0]+M[7]*p[1]+M[11]*p[2]+M[15],x=(M[0]*p[0]+M[4]*p[1]+M[8]*p[2]+M[12])/w,z=(M[1]*p[0]+M[5]*p[1]+M[9]*p[2]+M[13])/w;return [(y.flip?-x:x)*.5*W+W/2,H/2-z*.5*H]};const f=sd||'R',o=f==='R'?'L':'R',near='R';/* на модели — настоящий угол в пространстве, а не его проекция */if(y.pw)for(const A of YANG[id]){const s=A.leg==='y'?'L':'R',[u,v,w]=[...A.p].map(c=>M4.pt(P0[s][YMJ[c][0]],yS(s,J[YMJ[c][1]]))),m=V3.nrm(V3.sub(u,v)),n=V3.nrm(V3.sub(w,v));A.val=Math.acos(Math.max(-1,Math.min(1,V3.dot(m,n))))*180/Math.PI}
+    yAngDraw(g,id,q,{f,b:o,n:near,u:o,x:'R',y:'L'},d,false);if(y.pw)YANG[id].forEach(A=>{A.val=null})}}
   YM.ov=requestAnimationFrame(()=>setTimeout(yoOver,60))}
 /* модель зеркалит вас: смотрит в ту же сторону экрана, что и ваше отражение */
 function yoMirror(p,vis){const y=ui.yo,a=T3.api;if(!y||!a||!a.state.pose||YM.path||!YC.r||!YC.r.vis)return;const now=performance.now();if(now-(YM.mt||0)<250)return;YM.mt=now;const M=a.mats().M,J=a.J,P0=a.state.pose,K={11:['L','s'],12:['R','s'],23:['L','h'],24:['R','h'],25:['L','k'],26:['R','k'],27:['L','a'],28:['R','a'],15:['L','w'],16:['R','w']};let U=[],V=[];for(const i in K){if(!vis(+i))continue;const [s,c]=K[i],[b,n]=YMJ[c],q=M4.pt(P0[s][b],yS(s,J[n]));U.push(p(+i)[0]);V.push((M[0]*q[0]+M[4]*q[1]+M[8]*q[2]+M[12])/(M[3]*q[0]+M[7]*q[1]+M[11]*q[2]+M[15]))}
@@ -4293,7 +4341,7 @@ function yoHold(){const y=ui.yo,[id,sec]=yCur();y.ph='hold';y.dur=sec;y.end=Date
 function yoFlow(k){const y=ui.yo,[,n]=yCur(),f=k%2?'L':'R',S=YSUN(f);y.ph='flow';y.round=k;y.steps=[];let t=0;S.forEach(x=>{if(x[2])y.steps.push([t,x[2]]);t+=x[1]});y.st=-1;y.dur=ySunT()+(k?0:0);y.end=Date.now()+y.dur*1000;yoMove(S.map(x=>[x[0],x[1]]),f,true);if(k===0)vsay('Теперь вместе со мной.');else if(k===n-1)vsay('Последний круг.');else vsay('Ещё круг.');yoPaint()}
 function yoNext(skip){const y=ui.yo,[id,sec]=yCur(),L=yPlan();if(y.ph==='show')return yoJoin();if(y.ph==='join')return yoHold();
   y.work+=yElap();if(y.ph==='flow'&&!skip&&y.round<sec-1)return yoFlow(y.round+1);YM.flow=false;if(y.i>=L.length-1)return yoDone();yoEnter(y.i+1);yoPaint()}
-function yoTick(){const y=ui.yo;if(!y||y.ph==='done'||y.left!=null)return;const l=yLeft(),[id,sec]=yCur(),Y=YPOSE[id],now=performance.now();
+function yoTick(){const y=ui.yo;if(!y||y.ph==='done'||y.left!=null)return;if(y.pw)return pwTick();const l=yLeft(),[id,sec]=yCur(),Y=YPOSE[id],now=performance.now();
   if(l<=0){if(y.ph==='show'&&vbusy()&&!y.over){y.over=1;y.end=Date.now()+1500;return}y.over=0;return yoNext()}
   yoTime(l);
   if(YC.st==='on'){YC.r=YC.L?ycheck(id,YC.L,YC.asp)||null:null;const v=YVIEW[id],r=YC.L?YC.r:v?{vis:false}:null;
@@ -4310,33 +4358,37 @@ function yoTick(){const y=ui.yo;if(!y||y.ph==='done'||y.left!=null)return;const 
   else if(y.ph==='flow'){const t=(now-YM.t0)/1000+.15;let s=y.st;while(s+1<y.steps.length&&t>=y.steps[s+1][0])s++;if(s!==y.st){y.st=s;if(!(s===0&&vbusy()))vsay(y.steps[s][1]+'.',s>0);hap('light');yoFb()}if(bt)bt.textContent=''}
   else if(bt&&bt.textContent)bt.textContent='';
   if(y.fb&&now-y.fb.at>5500){y.fb=null;yoFb()}}
-function yoTime(l){const y=ui.yo,el=document.getElementById('yo-t'),b=document.getElementById('yo-b'),hd=y.ph==='hold';if(el){const tx=hd?String(Math.ceil(l)):y.ph==='flow'?(y.round+1)+'/'+yCur()[1]:'';if(el.textContent!==tx)el.textContent=tx}if(b)b.style.strokeDashoffset=hd||y.ph==='flow'?(l/y.dur*100).toFixed(1):y.ph==='show'?(l/y.dur*100).toFixed(1):0}
+function yoTime(l){const y=ui.yo,el=document.getElementById('yo-t'),b=document.getElementById('yo-b'),hd=y.ph==='hold'||y.ph==='rest';if(el){const tx=y.ph==='rest'?mmss(Math.ceil(l)):y.pw&&y.ph==='join'&&!pwCam()&&l<=9?String(Math.ceil(l)):hd?String(Math.ceil(l)):y.ph==='flow'?(y.round+1)+'/'+yCur()[1]:'';if(el.textContent!==tx)el.textContent=tx}if(b)b.style.strokeDashoffset=y.ph==='rest'?(l/Math.max(1,T.total)*100).toFixed(1):hd||y.ph==='flow'?(l/y.dur*100).toFixed(1):y.ph==='show'?(l/y.dur*100).toFixed(1):0}
 function yoCap(t){const e=document.getElementById('yo-fb'),y=ui.yo;if(!e||!y||y.ph!=='show')return;e.textContent=t.replace(/\.$/,'')}
-function yoFb(){const e=document.getElementById('yo-fb'),y=ui.yo;if(!e||!y)return;const [id]=yCur(),Y=YPOSE[id],f=y.fb;e.className='yo-fb'+(f?f.good?' ok':f.lost||f.turn?' lost':' fix':'');if(f){e.textContent=f.t;return}if(y.ph==='show'){if(VO.cur)yoCap(VO.cur);return}e.textContent=y.ph==='flow'?(y.steps[Math.max(0,y.st)]||[0,''])[1]:y.ph==='join'?(YC.st==='on'&&YVIEW[id]?'Встаньте в позу, отсчёт начнётся сам':'Встаньте в позу'):Y.cues[0]}
+function yoFb(){const e=document.getElementById('yo-fb'),y=ui.yo;if(!e||!y)return;if(VO.why&&voOn()&&!y.fb){e.className='yo-fb lost';e.textContent=voNote()?'Звука нет: не загрузился файл голоса':'Звука нет. Коснитесь экрана, чтобы включить';return}if(y.pw)return pwFb(e);const [id]=yCur(),Y=YPOSE[id],f=y.fb;e.className='yo-fb'+(f?f.good?' ok':f.lost||f.turn?' lost':' fix':'');if(f){e.textContent=f.t;return}if(y.ph==='show'){if(VO.cur)yoCap(VO.cur);return}e.textContent=y.ph==='flow'?(y.steps[Math.max(0,y.st)]||[0,''])[1]:y.ph==='join'?(YC.st==='on'&&YVIEW[id]?'Встаньте в позу, отсчёт начнётся сам':'Встаньте в позу'):Y.cues[0]}
 function yoStop2(){clearInterval(YT);vstop();ycStop();cancelAnimationFrame(YM.ov);try{ui.yoLock&&ui.yoLock.release()}catch(e){}ui.yoLock=null}
 function yoPause(){const y=ui.yo;if(!y||y.ph==='done'||y.left!=null)return;y.left=yLeft();YM.pz=performance.now();clearInterval(YT);vstop()}
-function yoResume(){const y=ui.yo;if(!y||y.left==null)return;y.end=Date.now()+y.left*1000;y.left=null;if(YM.pz){const d=performance.now()-YM.pz;YM.t0+=d;YM.b0+=d;YM.pz=0}if(P().yCam&&YC.st==='off')ycStart();if(!ui.yoLock)yoLock();yoArm()}
+function yoResume(){const y=ui.yo;if(!y||y.left==null)return;if(y.pw&&y.w0&&YM.pz)y.w0+=performance.now()-YM.pz;y.end=Date.now()+y.left*1000;y.left=null;if(YM.pz){const d=performance.now()-YM.pz;YM.t0+=d;YM.b0+=d;YM.pz=0}if(P().yCam&&YC.st==='off')ycStart();if(!ui.yoLock)yoLock();yoArm()}
 function yoDone(){const y=ui.yo,p=P();yoStop2();t3dKill();T3.yoga=null;y.ph='done';const min=Math.max(1,Math.round((Date.now()-y.t0)/60000));y.top=Object.entries(y.fix).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,n])=>[...y.fixT[k],n]);
   if(y.work>=120){const w={d:today(),type:'Йога',title:'Йога дома'+(y.prog==='adv'?': сильнее':''),dur:Math.min(min,Math.round(y.work/60*1.8)+3),ex:[]};if(y.top.length)w.yfix=y.top;p.workouts.push(w);y.saved=w.dur;save();go()}
-  vsay(y.saved?'Готово. Хорошая работа.':'Закончили.',true);hap('heavy');yoPaint(true)}
+  setTimeout(voQuiet,4000);vsay(y.saved?'Готово. Хорошая работа.':'Закончили.',true);hap('heavy');yoPaint(true)}
 /* ---------- экран ---------- */
 function yoCam(){const s=document.getElementById('yo-st');if(!s)return;const on=YC.st!=='off';s.classList.toggle('cam',on&&!!YC.v);const m=document.getElementById('yo-cm');if(m){const t=YC.st==='wait'?'Включаю камеру, в первый раз до минуты…':YC.err||'';m.textContent=t;m.hidden=!t}const b=document.getElementById('yo-cb');if(b)b.setAttribute('aria-pressed',on);yoLay()}
 /* раскладка: показ — модель на весь экран, вы в углу; дальше поровну: широкие позы друг под другом, высокие рядом */
-function yoLay(){const s=document.getElementById('yo-st'),y=ui.yo;if(!s||!y)return;const sp=y.ph!=='show'&&YC.v,[id]=yCur(),J=B3D.api&&B3D.api.J;let col=true;if(J&&sp){if(yIsFlow(id))col=true;else{const [yaw]=yView(id);yBox(J,[YP[id](J,.5,yCur()[2]||'R')]);col=YM.wide>.82}}const k=(sp?'split ':'solo ')+(col?'col':'row');if(s.dataset.l===k)return;s.dataset.l=k;YC.z=null;yoRefit(0);setTimeout(()=>yoRefit(300),60)}
-function yoPaint(full){if(ui.sheetKind!=='yoga')return;const y=ui.yo,root=document.getElementById('yo-st');document.getElementById('sheet').classList.toggle('yofs',!!(y&&y.ph!=='done'));if(full||!root||!y||y.ph==='done'){t3dKill();T3.yoga=null;$('#sh').innerHTML=sheetYoga();yoMount();yoCam();if(y&&y.ph!=='done')yoFlip(!!y.flip);return}
+function yoLay(){const s=document.getElementById('yo-st'),y=ui.yo;if(!s||!y)return;const sp=!/^(show|rest)$/.test(y.ph)&&YC.v,[id]=yCur(),J=B3D.api&&B3D.api.J;let col=true;if(J&&sp){if(yIsFlow(id))col=true;else{const [yaw]=yView(id);yBox(J,yKeyP(J,id,yCur()[2]));col=YM.wide>.82}}const k=(sp?'split ':'solo ')+(col?'col':'row');if(s.dataset.l===k)return;s.dataset.l=k;YC.z=null;yoRefit(0);setTimeout(()=>yoRefit(300),60)}
+function yoPaint(full){if(ui.sheetKind!=='yoga')return;const y=ui.yo,root=document.getElementById('yo-st');document.getElementById('sheet').classList.toggle('yofs',!!(y&&y.ph!=='done'));if(full||!root||!y||y.ph==='done'){t3dKill();T3.yoga=null;$('#sh').innerHTML=sheetYoga();yoMount();yoCam();if(y&&y.ph!=='done')yoFlip(!!y.flip);if(y&&y.pw){y.vk=null;pwPaint()}return}
+  if(y.pw)return pwPaint();
   const [id]=yCur(),Y=YPOSE[id],T=(k,t)=>{const e=document.getElementById(k);if(e&&e.textContent!==t)e.textContent=t};T('yo-k',`${y.i+1} из ${yPlan().length}`);T('yo-ph',yoPh());T('sh-t',Y.n);T('yo-sd',yoSub());T('yo-pause',y.left!=null?'Продолжить':'Пауза');document.getElementById('yo-ph').className='hip '+(y.ph==='hold'||y.ph==='flow'?'yo':'prep');const g=document.getElementById('yo-rg');g.classList.toggle('pz',y.left!=null);g.classList.toggle('sm',y.ph==='show'||y.ph==='join');document.getElementById('yo-show').hidden=y.ph==='show';yoFb();yoTime(yLeft());yoCam();yoMount();
   /* если рядом с вами модель стоит лицом, она работает как зеркало */
   if(YVIEW[id]==='f'&&y.fi!==y.i&&YC.v){y.fi=y.i;yoFlip(true)}else if(y.fi!==y.i){y.fi=y.i;if(!YC.v)yoFlip(false)}}
 const yoPh=()=>{const y=ui.yo;return y.left!=null?'Пауза':y.ph==='hold'?'Держим':y.ph==='flow'?'Круг '+(y.round+1)+' из '+yCur()[1]:y.ph==='join'?'Теперь вы':'Смотрим'},yoSub=()=>{const [id,,sd]=yCur();return [cap1(ySide(id,sd)),ui.yo&&P().yCam&&YVIEW[id]?YTURN[YVIEW[id]].toLowerCase():''].filter(Boolean).join(' · ')||YPOSE[id].sk};
 const yMin=k=>{const o=ui.yo;ui.yo=null;const s=P().yProg;P().yProg=k||yPid();let t=0;yPlan().forEach((x,i)=>{t+=yIsFlow(x[0])?x[1]*ySunT()+voDur(yTalk(i)):x[1]+Math.max(5,yWayT(i)+1.2,voDur(yTalk(i))+.9)+5});P().yProg=s;ui.yo=o;return Math.round(t/60)};
 const yoLast=p=>[...p.workouts].reverse().find(w=>w.type==='Йога'&&w.yfix&&w.yfix.length);
-function sheetYoga(){const p=P(),y=ui.yo;
+/* почему не слышно: словами, а не молчанием */
+const voNote=()=>VO.miss===voKind()?'Файл с записью голоса не загрузился (voice_'+(ui.pwo?'p':'')+voKind()+'.bin). Пока говорит голос телефона.':'';
+function voTest(){const n=t=>{const e=document.getElementById('yo-sn');if(e)e.textContent=t};voUnlock();VO.bad=0;VO.why='';n('Загружаю голос…');const go=()=>{vsay('Это я. Проведу вас через всю тренировку.',true);let k=0;const f=()=>{if(VO.why){n(voNote()?'Нет файла voice_'+(ui.pwo?'p':'')+voKind()+'.bin: положите его рядом с index.html. Голос телефона тоже не включился.':'Телефон не дал включить звук. Закройте приложение, откройте снова и нажмите ещё раз.');return}if(VO.by&&VO.cur){n((voNote()?voNote()+' ':'')+'Сейчас должна звучать фраза. Не слышно — прибавьте громкость кнопкой на телефоне и проверьте, не подключены ли наушники.');return}if(++k<40)setTimeout(f,150)};VO.by='';setTimeout(f,150)};voLoad().then(go).catch(()=>{VO.miss=voKind();go()})}
+function sheetYoga(){if(ui.pwo)return ui.yo&&ui.yo.pw?pwScreen():sheetPw();const p=P(),y=ui.yo;
   if(!y){const id=yPid(),PG=YPROG[id],L=[...new Set(PG.plan.map(x=>x[0]))],last=yoLast(p);voLoad().catch(()=>{});humLoad(b3dKind()).catch(()=>{});return `<h2 id="sh-t">Йога дома</h2><p class="s13 mute" style="margin:4px 0 10px">Сначала показываю позу и объясняю технику, потом делаем вместе.</p>
     <div class="yo-pg" role="group" aria-label="Программа">${Object.entries(YPROG).map(([k,g])=>`<button data-ypg="${k}" aria-pressed="${k===id}"><b>${g.t}</b><span class="num">${yMin(k)} мин</span><small>${g.s}</small></button>`).join('')}</div>
     <button class="sstog" id="yo-ct" role="switch" aria-checked="${!!p.yCam}"><i></i><span>Поправлять по камере<small>Видео обрабатывается на телефоне, никуда не отправляется и не сохраняется</small></span></button>
     ${p.yCam?`<div class="yo-how"><p><b>Куда поставить телефон</b></p><p>Вертикально, примерно на уровне колена, в трёх метрах от коврика. Коврик вдоль экрана, чтобы лёжа вы были видны целиком. Свет перед вами.</p></div>`:''}
     <button class="sstog" id="yo-vt" role="switch" aria-checked="${voOn()}"><i></i><span>Голос<small>Объясняет технику, считает время${p.yCam?', поправляет':''}</small></span></button>
-    ${voOn()?`<div class="seg" role="group" aria-label="Какой голос" style="margin:8px 0 0"><button data-yvx="f" aria-pressed="${voKind()==='f'}">Женский</button><button data-yvx="m" aria-pressed="${voKind()==='m'}">Мужской</button></div>`:''}
+    ${voOn()?`<div class="seg" role="group" aria-label="Какой голос" style="margin:8px 0 0"><button data-yvx="f" aria-pressed="${voKind()==='f'}">Женский</button><button data-yvx="m" aria-pressed="${voKind()==='m'}">Мужской</button></div><div class="links" style="margin:8px 0 0">${link('id="yo-snd"','Проверить звук')}</div><p class="note" id="yo-sn" style="margin:4px 0 0" aria-live="polite">${voNote()}</p>`:''}
     ${last?`<div class="yo-how"><p><b>В прошлый раз поправляли</b></p>${last.yfix.map(([id,t])=>`<p>${esc(YPOSE[id]?YPOSE[id].n:'')}: ${esc(t.charAt(0).toLowerCase()+t.slice(1))}</p>`).join('')}</div>`:''}
     <button class="btn" id="yo-go" style="--c:var(--teal);margin-top:12px">Начать</button>
     <p class="note">Не через боль: тянет — нормально, колет или немеет — выходите из позы. При глаукоме, высоком давлении, беременности или травме спины сначала спросите врача: в «собаке» голова ниже сердца. ${R('jasien','cramer13')}</p>
@@ -4353,22 +4405,218 @@ function sheetYoga(){const p=P(),y=ui.yo;
     <div class="ys-b"><div class="ys-r"><div class="yo-rg sm" id="yo-rg"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><circle id="yo-b" cx="32" cy="32" r="28" pathLength="100" stroke-dasharray="100"/></svg><b id="yo-t" class="num"></b></div><div class="grow"><p class="hip prep" id="yo-ph">${yoPh()}</p><h2 id="sh-t">${esc(Y.n)}</h2><p class="s13 mute" id="yo-sd">${esc(yoSub())}</p></div><p class="yo-br" id="yo-br"></p></div>
     <p class="yo-fb" id="yo-fb" aria-live="polite"></p>
     <div class="ys-bt"><button class="btn sec2" id="yo-show" hidden>Показать</button><button class="btn sec2" id="yo-pause">${y.left!=null?'Продолжить':'Пауза'}</button><button class="btn sec2" id="yo-skip">Дальше</button></div></div></div>`}
-function yoClosed(){document.getElementById('sheet').classList.remove('yofs');if(!ui.yo||ui.yo.ph==='done')return;yoPause();ycStop();cancelAnimationFrame(YM.ov);try{ui.yoLock&&ui.yoLock.release()}catch(e){}ui.yoLock=null}
+function yoClosed(){voQuiet();if(ui.pwo&&!(ui.yo&&ui.yo.pw))ui.pwo=0;document.getElementById('sheet').classList.remove('yofs');if(!ui.yo||ui.yo.ph==='done')return;yoPause();ycStop();cancelAnimationFrame(YM.ov);try{ui.yoLock&&ui.yoLock.release()}catch(e){}ui.yoLock=null}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&ui.yo&&ui.yo.ph!=='done'&&ui.sheetKind==='yoga'){const fs=document.getElementById('sheet').classList.contains('yofs');yoClosed();if(fs&&document.getElementById('yo-st')){document.getElementById('sheet').classList.add('yofs');yoPaint()}}});
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#yo-go,#yo-ct,#yo-vt,#yo-cb,#yo-pause,#yo-skip,#yo-stop,#yo-again,#yo-show,[data-ypg],[data-yvx],[data-yoga3d]');if(!b)return;const y=ui.yo,p=P(),re=()=>{$('#sh').innerHTML=sheetYoga()};
-  if(b.dataset.yoga3d!=null){if(y&&y.ph==='done')ui.yo=null;openSheet('yoga');voLoad().then(()=>{if(!ui.yo&&ui.sheetKind==='yoga'&&document.getElementById('yo-go'))re()}).catch(()=>{});return}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#yo-go,#yo-ct,#yo-vt,#yo-cb,#yo-pause,#yo-skip,#yo-stop,#yo-again,#yo-show,#yo-snd,[data-ypg],[data-yvx],[data-yoga3d]');if(!b)return;const y=ui.yo,p=P(),re=()=>{$('#sh').innerHTML=sheetYoga()};
+  if(b.dataset.yoga3d!=null){ui.pwo=0;if(y&&y.pw)ui.yo=null;if(y&&y.ph==='done')ui.yo=null;openSheet('yoga');voLoad().then(()=>{if(!ui.yo&&ui.sheetKind==='yoga'&&document.getElementById('yo-go'))re()}).catch(()=>{});return}
   if(b.dataset.ypg){p.yProg=b.dataset.ypg;save();re();return}
-  if(b.dataset.yvx){p.yVox=b.dataset.yvx;save();voUnlock();voLoad().then(()=>vsay('Это я. Проведу вас через всю тренировку.',true)).catch(()=>{});re();return}
+  if(b.dataset.yvx){p.yVox=b.dataset.yvx;save();re();voTest();return}
+  if(b.id==='yo-snd'){voTest();return}
   if(b.id==='yo-ct'){p.yCam=!p.yCam;save();re();return}
   if(b.id==='yo-vt'){p.yVoice=p.yVoice===false;save();if(!p.yVoice)vstop();re();return}
   if(b.id==='yo-again'){ui.yo=null;document.getElementById('sheet').classList.remove('yofs');re();return}
-  if(b.id==='yo-go'){try{T.ctx=T.ctx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}voUnlock();ui.yo=null;b.disabled=true;b.textContent='Загружаю голос…';let go1=0;const st=()=>{if(go1++)return;if(ui.sheetKind==='yoga'&&!ui.yo)yoStart()};voLoad().then(st).catch(st);setTimeout(st,9000);return}
+  if(b.id==='yo-go'){try{T.ctx=T.ctx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}voUnlock();ui.yo=null;b.disabled=true;b.textContent='Загружаю голос…';let go1=0;const st=()=>{if(go1++)return;if(ui.sheetKind==='yoga'&&!ui.yo)(ui.pwo?pwStart:yoStart)()};voLoad().then(st).catch(()=>{VO.miss=voKind();st()});setTimeout(st,9000);return}
   if(!y||y.ph==='done')return;voUnlock();
-  if(b.id==='yo-cb'){if(YC.st==='off'){p.yCam=true;ycStart()}else{p.yCam=false;ycStop();YC.err='';yoCam()}save();const s=document.getElementById('yo-sd');if(s)s.textContent=yoSub();return}
+  if(y.pw&&b.id!=='yo-cb'){if(b.id==='yo-pause'){if(y.left!=null)yoResume();else yoPause();pwPaint()}else if(b.id==='yo-show'){if(y.left!=null)yoResume();pwShow(0,1)}else if(b.id==='yo-skip'){if(y.left!=null)yoResume();vstop();pwNext()}else if(b.id==='yo-stop'){yoStop2();t3dKill();T3.yoga=null;ui.yo=null;ui.pwo=0;voQuiet();closeSheet();render()}return}
+  if(b.id==='yo-cb'){if(YC.st==='off'){p.yCam=true;ycStart()}else{p.yCam=false;ycStop();YC.err='';yoCam()}save();const s=document.getElementById('yo-sd');if(s)s.textContent=y.pw?pwSub():yoSub();return}
   if(b.id==='yo-pause'){if(y.left!=null)yoResume();else yoPause();yoPaint();return}
   if(b.id==='yo-show'){if(y.left!=null)yoResume();if(y.ph==='hold'||y.ph==='flow')y.work+=yElap();YM.flow=false;const [id,,sd]=yCur();y.ph='show';y.fb=null;y.dur=Math.max(6,voDur(YPOSE[id].tech)+.8);y.end=Date.now()+y.dur*1000;YM.hold=performance.now();if(YM.path&&yIsFlow(id)){YM.path=null;YM.last=null}vsay(YPOSE[id].tech,true);yoPaint();return}
   if(b.id==='yo-skip'){if(y.left!=null)yoResume();vstop();y.over=1;yoNext(true);return}
   if(b.id==='yo-stop'){if(y.ph==='hold'||y.ph==='flow')y.work+=yElap();yoDone()}});
+
+/* ============ силовые: что говорит тренер. s — встать, m — движение, b — дыхание, e — главная ошибка, c — короткие подсказки по ходу; lo:1 — первая половина повтора опускает вес ============ */
+const PWT={
+'Приседания со штангой':{lo:1,s:['Проверьте страховочные упоры.','Гриф лежит на верху спины, не на шее.','Стопы чуть шире плеч, носки немного в стороны.'],m:['Таз назад и вниз, колени идут по линии носков.','Спина ровная, взгляд перед собой.','Пятки прижаты, гриф движется над серединой стопы.'],b:'Вдох вниз, выдох на подъёме.',e:'Следите, чтобы колени не заваливались внутрь.',c:['Колени по линии носков','Пятки прижаты','Грудь вверх, спина ровная']},
+'Румынская тяга со штангой':{lo:1,s:['Стопы на ширине таза, гриф у бёдер.','Колени чуть согнуты и почти не двигаются.'],m:['Отводите таз назад, гриф скользит вдоль ног.','Опускайтесь, пока спина остаётся ровной.','Поднимайтесь, подавая таз вперёд.'],b:'Вдох вниз, выдох на подъёме.',e:'Поясницу не округляйте: лучше опуститься меньше.',c:['Таз назад, гриф у ног','Спина ровная','Колени почти не двигаются']},
+'Сгибания рук со штангой стоя':{s:['Встаньте ровно, хват снизу на ширине плеч.','Локти прижаты к бокам.'],m:['Поднимайте гриф по дуге до уровня плеч.','Опускайте медленно, почти до прямых рук.'],b:'Выдох вверх, вдох вниз.',e:'Не раскачивайтесь корпусом и не выносите локти вперёд.',c:['Локти у корпуса','Вниз медленнее, чем вверх','Корпус неподвижен']},
+'Сгибания рук с гантелями':{s:['Встаньте ровно, гантели по бокам.','Локти у корпуса.'],m:['Поднимая, разворачивайте ладони вверх.','Опускайте медленно, до почти прямых рук.'],b:'Выдох вверх, вдох вниз.',e:'Не помогайте себе корпусом.',c:['Локти у корпуса','Разворачивайте ладонь по ходу подъёма','Вниз медленно']},
+'Молот':{vn:'Молот, сгибания с гантелями',s:['Встаньте ровно, ладони смотрят друг на друга.','Локти у корпуса.'],m:['Поднимайте гантели, не разворачивая ладони.','Опускайте подконтрольно.'],b:'Выдох вверх, вдох вниз.',e:'Не забрасывайте гантели рывком.',c:['Ладони друг к другу','Локти на месте','Вниз медленно']},
+'Махи гантелями в стороны':{s:['Лёгкий наклон вперёд, колени мягкие.','Локти чуть согнуты и так остаются.'],m:['Поднимайте руки в стороны до уровня плеч, движение ведёт локоть.','Опускайте медленнее, чем поднимали.'],b:'Выдох вверх, вдох вниз.',e:'Не поднимайте плечи к ушам и не забрасывайте вес корпусом.',c:['До уровня плеч, не выше','Плечи вниз, шея свободна','Опускайте медленно']},
+'Тяга штанги в наклоне к поясу':{s:['Наклонитесь примерно на сорок пять градусов, колени согнуты.','Спина ровная, живот напряжён.'],m:['Тяните гриф к поясу, локти вдоль корпуса.','Вверху сведите лопатки.','Опускайте до прямых рук.'],b:'Выдох на тяге, вдох вниз.',e:'Корпус не должен подниматься рывком на каждом повторе.',c:['Сведите лопатки','Наклон не меняется','Локти вдоль корпуса']},
+'Тяга гантелей в наклоне к поясу':{s:['Наклонитесь примерно на сорок пять градусов, колени согнуты.','Спина ровная, гантели под плечами.'],m:['Тяните гантели к поясу, локти вдоль корпуса.','Вверху сведите лопатки и медленно опустите.'],b:'Выдох на тяге, вдох вниз.',e:'Не округляйте спину и не дёргайте корпусом.',c:['Сведите лопатки','Спина ровная','Локти вдоль корпуса']},
+'Подъём на носки стоя':{s:['Подушечки стоп на краю ступеньки, пятки свободны.','Колени почти прямые.'],m:['Поднимайтесь на носки как можно выше и задержитесь на секунду.','Медленно опустите пятки ниже ступеньки.'],b:'Дышите ровно.',e:'Не пружиньте: каждый повтор с паузой.',c:['Пауза вверху','Вниз медленно, до растяжения','Колени почти прямые']},
+'Жим штанги лёжа':{lo:1,s:['Проверьте страховку или попросите подстраховать.','Лопатки сведены и прижаты к скамье, стопы в пол.'],m:['Опускайте гриф к нижней части груди.','Локти под углом сорок пять — шестьдесят градусов к корпусу.','Выжимайте вверх до прямых рук.'],b:'Вдох вниз, выдох на жиме.',e:'Не отбивайте гриф от груди и не отрывайте таз.',c:['Лопатки сведены','Стопы давят в пол','Касание груди мягкое']},
+'Жим гантелей лёжа на наклонной скамье':{s:['Спинка под углом около тридцати градусов.','Лопатки сведены, стопы в пол.'],m:['Выжимайте гантели вверх, предплечья вертикально.','Опускайте к верху груди, пока чувствуете контроль.'],b:'Выдох на жиме, вдох вниз.',e:'Локти не разводите под прямым углом: это нагружает плечевой сустав.',c:['Предплечья вертикально','Лопатки прижаты','Вниз подконтрольно']},
+'Жим гантелей сидя':{lo:1,s:['Спина прижата к спинке, поясница без сильного прогиба.','Гантели над плечами.'],m:['Опускайте, пока локти не станут чуть ниже плеч.','Выжимайте вверх, не запирая локти рывком.'],b:'Вдох вниз, выдох на жиме.',e:'Если прогибается поясница, вес слишком большой.',c:['Спина прижата','Предплечья вертикально','Вверх без рывка']},
+'Болгарские выпады':{lo:1,s:['Задняя стопа на скамье, передняя на шаг впереди.','Вес на пятке передней ноги.'],m:['Опускайтесь вниз, колено передней ноги по линии носка.','Корпус чуть наклонён, спина ровная.','Поднимайтесь, толкаясь передней пяткой.'],b:'Вдох вниз, выдох вверх.',e:'Не делайте шаг слишком коротким, иначе пятка отрывается.',c:['Толкайтесь пяткой','Колено по линии носка','Опускайтесь ровно вниз']},
+'Сгибания ног лёжа в тренажёре':{s:['Колени у края скамьи, валик над пятками.','Таз прижат.'],m:['Сгибайте ноги, подводя валик к ягодицам.','Опускайте медленно, не бросая вес.'],b:'Выдох на сгибании, вдох вниз.',e:'Не отрывайте таз от скамьи.',c:['Таз прижат','Вниз медленно','Без рывка']},
+'Подъём на носки сидя в тренажёре':{s:['Подушечки стоп на краю платформы, валик на бёдрах.'],m:['Поднимайтесь как можно выше и задержитесь на секунду.','Опускайте пятки ниже платформы.'],b:'Дышите ровно.',e:'Не делайте короткие пружинящие повторы.',c:['Пауза вверху','Пятки ниже платформы','Полная амплитуда']},
+'Подтягивания широким хватом':{s:['Хват шире плеч, тело вытянуто.','Сначала опустите лопатки.'],m:['Тяните локти вниз, грудь к перекладине.','Опускайтесь подконтрольно, до почти прямых рук.'],b:'Выдох вверх, вдох вниз.',e:'Не раскачивайтесь и не дёргайте ногами.',c:['Локти вниз','Грудь к перекладине','Опускайтесь медленно']},
+'Тяга верхнего блока широким хватом к груди':{s:['Бёдра под валиками, хват шире плеч.','Корпус слегка отклонён, грудь вперёд.'],m:['Тяните рукоять к верху груди, локти вниз.','Отпускайте плавно, до прямых рук.'],b:'Выдох на тяге, вдох вверх.',e:'Не тяните за голову и не отклоняйтесь сильно назад.',c:['Локти вниз','Лопатки вниз и вместе','Вверх плавно']},
+'Сведения рук в кроссовере':{s:['Шаг вперёд, лёгкий наклон.','Локти слегка согнуты и так остаются.'],m:['Сводите руки по дуге перед собой.','Назад возвращайтесь медленно, до лёгкого растяжения груди.'],b:'Выдох, когда сводите, вдох назад.',e:'Не превращайте движение в жим: локти не разгибаются.',c:['Угол в локтях не меняется','Сожмите грудь на секунду','Назад медленно']},
+'Разгибания рук с канатом с верхнего блока':{s:['Встаньте близко к блоку, локти прижаты к бокам.'],m:['Разгибайте руки до конца, внизу разведите концы каната.','Вверх возвращайтесь плавно.'],b:'Выдох вниз, вдох вверх.',e:'Локти не должны уходить вперёд.',c:['Локти на месте','Разведите канат внизу','Вверх плавно']},
+'Разгибания на трицепс с прямой рукоятью':{s:['Встаньте близко к блоку, локти прижаты к бокам.','Кисти прямые.'],m:['Разгибайте руки до конца.','Возвращайтесь плавно, до прямого угла в локтях.'],b:'Выдох вниз, вдох вверх.',e:'Не помогайте корпусом.',c:['Локти на месте','Кисти прямые','Вверх плавно']},
+'Задняя дельта на верхнем блоке с канатом':{s:['Блок чуть выше головы, корпус неподвижен.'],m:['Тяните канат к лицу, локти выше кистей.','В конце разведите руки в стороны.','Возвращайтесь плавно.'],b:'Выдох на тяге, вдох обратно.',e:'Если отклоняется корпус, вес слишком большой.',c:['Локти высоко','Разведите руки в конце','Шея свободна']},
+'Подъём коленей к груди в упоре':{s:['Спина прижата к спинке, плечи опущены.'],m:['Поднимайте колени к груди, подкручивая таз.','Опускайте ноги без раскачки.'],b:'Выдох вверх, вдох вниз.',e:'Не поднимайте ноги рывком.',c:['Подкрутите таз','Вниз медленно','Плечи опущены']},
+'Жим ногами':{lo:1,s:['Поясница и таз прижаты к спинке.','Стопы на ширине плеч, по центру платформы.'],m:['Опускайте платформу, пока таз не начинает отрываться.','Выжимайте пятками, колени не запирайте.'],b:'Вдох вниз, выдох на жиме.',e:'Поясница внизу не должна скругляться.',c:['Таз прижат','Толкайте пятками','Колени не запирайте']},
+'Икры в жиме ногами':{s:['Подушечки стоп на нижнем крае платформы.','Колени почти прямые. Страховочные упоры не снимайте.'],m:['Выжимайте платформу носками и задержитесь на секунду.','Возвращайте до растяжения икр.'],b:'Дышите ровно.',e:'Не делайте короткие пружинящие повторы.',c:['Пауза в конце','До растяжения икр','Колени не запирайте']},
+'Разгибания ног в тренажёре':{s:['Колено напротив оси тренажёра, валик над стопой.','Спина прижата.'],m:['Разгибайте ноги до конца и задержитесь на секунду.','Опускайте медленно.'],b:'Выдох вверх, вдох вниз.',e:'Не бросайте вес вниз.',c:['Пауза вверху','Вниз медленно','Спина прижата']},
+'Махи в сторону одной рукой на блоке':{s:['Встаньте боком к блоку, свободной рукой держитесь за стойку.'],m:['Поднимайте руку в сторону до уровня плеча.','Опускайте плавно, трос остаётся натянутым.'],b:'Выдох вверх, вдох вниз.',e:'Не наклоняйте корпус в помощь руке.',c:['До уровня плеча','Корпус неподвижен','Опускайте плавно']},
+'Сгибания рук с нижнего блока с канатом':{s:['Шаг назад от блока, локти у корпуса.'],m:['Тяните канат к плечам.','Опускайте до почти прямых рук.'],b:'Выдох вверх, вдох вниз.',e:'Локти не должны уходить вперёд.',c:['Локти у корпуса','Вниз медленно','Корпус неподвижен']},
+'Отжимания от брусьев узким хватом':{lo:1,s:['Корпус почти вертикально, плечи опущены.','Локти вдоль тела.'],m:['Опускайтесь, пока плечо не станет параллельно полу.','Поднимайтесь без рывка.'],b:'Вдох вниз, выдох вверх.',e:'Не проваливайтесь слишком глубоко: берегите плечи.',c:['Локти вдоль тела','Плечи опущены','Вниз подконтрольно']},
+'Тяга гантели одной рукой в наклоне':{s:['Рука и колено на скамье, спина почти параллельна полу.'],m:['Тяните гантель к поясу, локоть вдоль корпуса.','Опускайте до полного растяжения.'],b:'Выдох на тяге, вдох вниз.',e:'Не разворачивайте корпус вслед за гантелью.',c:['Локоть вдоль корпуса','Спина неподвижна','Вниз до растяжения']},
+'Жим в тренажёре на плечи':{s:['Рукояти на уровне плеч, спина прижата к спинке.'],m:['Жмите вверх плавно.','Опускайте до уровня ушей.'],b:'Выдох на жиме, вдох вниз.',e:'Не поднимайте плечи к ушам.',c:['Плечи опущены','Спина прижата','Вниз медленно']},
+'Жим в тренажёре на грудь':{s:['Рукояти на уровне середины груди.','Лопатки сведены и прижаты к спинке.'],m:['Жмите до почти прямых рук.','Возвращайте плавно, до растяжения груди.'],b:'Выдох на жиме, вдох обратно.',e:'Плечи не выходят вперёд в конце жима.',c:['Лопатки сведены','Плечи назад','Обратно плавно']},
+'Разведение с гантелями на наклонной скамье':{lo:1,s:['Гантели над грудью, локти слегка согнуты.','Лопатки сведены.'],m:['Опускайте руки в стороны по дуге, до лёгкого растяжения груди.','Сводите над грудью, не ударяя гантели.'],b:'Вдох в стороны, выдох, когда сводите.',e:'Если в плечах боль, опускайте меньше.',c:['Угол в локтях не меняется','Без боли в плечах','Опускайте медленно']},
+'Разгибания двумя руками с гантелью из-за головы':{s:['Гантель за головой, локти смотрят вверх.','Живот напряжён.'],m:['Разгибайте руки без рывка.','Опускайте за голову до растяжения трицепса.'],b:'Выдох вверх, вдох вниз.',e:'Не прогибайте поясницу и не разводите локти.',c:['Локти вверх','Поясница без прогиба','Вниз медленно']},
+'Отжимания от пола':{lo:1,s:['Ладони чуть шире плеч, тело прямой линией.','Живот и ягодицы напряжены.'],m:['Опускайтесь грудью почти до пола.','Локти под углом около сорока пяти градусов к корпусу.','Отталкивайтесь от пола.'],b:'Вдох вниз, выдох вверх.',e:'Не давайте тазу провисать.',c:['Тело прямой линией','Живот напряжён','Грудью почти до пола']},
+'Тяга горизонтального блока':{s:['Колени слегка согнуты, спина ровная.'],m:['Тяните рукоять к животу, локти вдоль корпуса.','Вперёд возвращайтесь плавно, не округляя поясницу.'],b:'Выдох на тяге, вдох вперёд.',e:'Не раскачивайтесь вперёд и назад.',c:['Сведите лопатки','Корпус неподвижен','Вперёд плавно']},
+'Гиперэкстензия':{s:['Валик на уровне сгиба бёдер, стопы закреплены.'],m:['Поднимайтесь до прямой линии тела, не выше.','Опускайтесь с ровной спиной.'],b:'Выдох вверх, вдох вниз.',e:'Не переразгибайте поясницу вверху.',c:['Сожмите ягодицы вверху','Не выше прямой линии','Спина ровная']},
+'Ягодичный мост со штангой':{s:['Лопатки на краю скамьи, стопы под коленями.','Гриф на сгибе бёдер, с мягкой накладкой.'],m:['Поднимайте таз до прямой линии от плеч до коленей.','Вверху сожмите ягодицы и опуститесь.'],b:'Выдох вверх, вдох вниз.',e:'Поднимайте таз ягодицами, а не прогибом в пояснице.',c:['Сожмите ягодицы вверху','Подбородок прижат','Толкайтесь пятками']},
+'Французский жим лёжа':{lo:1,s:['Руки прямые, плечи чуть наклонены к голове.'],m:['Сгибайте только локти, гриф опускается за голову.','Разгибайте до прямых рук без рывка.'],b:'Вдох вниз, выдох вверх.',e:'Не разводите локти в стороны.',c:['Плечи неподвижны','Локти не расходятся','Вниз медленно']},
+'Скручивания корпуса лёжа на полу':{s:['Лягте на спину, колени согнуты, поясница прижата.','Пальцы у висков.'],m:['Поднимайте лопатки, скругляя верх спины.','Опускайтесь медленно.'],b:'Выдох вверх, вдох вниз.',e:'Не тяните голову руками.',c:['Поясница прижата','Не тяните голову','Выдох на подъёме']}};
+
+/* ============ силовая с тренером: показ → вместе → подход со счётом повторов → отдых. Экран, голос и камера общие с йогой (yogarun.js, coach.js) ============
+   Углы начала и конца повтора сняты с того, что видит MediaPipe на кадрах модели со снарядами (tests/cam_pw.py), допуски широкие и выбраны нами.
+   v — ракурс: s боком, f лицом, b спиной, d вполоборота, l со стороны ног. p — угол, a0 → a1, uni — по очереди на каждую сторону */
+const PWC={
+'Приседания со штангой':{v:'s',p:'hka',a0:170,a1:78,k:'depth lean'},
+'Румынская тяга со штангой':{v:'s',p:'shk',a0:175,a1:98,k:'depth kneeSoft'},
+'Сгибания рук со штангой стоя':{v:'d',p:'sew',a0:172,a1:45,k:'swing'},
+'Сгибания рук с гантелями':{v:'s',p:'sew',a0:170,a1:48,k:'swing elbow'},
+'Молот':{v:'s',p:'sew',a0:170,a1:55,k:'swing elbow'},
+'Махи гантелями в стороны':{v:'f',p:'hse',a0:20,a1:84,k:'high same swing'},
+'Тяга штанги в наклоне к поясу':{v:'d',p:'sew',a0:158,a1:92,k:'swing'},
+'Тяга гантелей в наклоне к поясу':{v:'d',p:'sew',a0:160,a1:92,k:'swing'},
+'Жим штанги лёжа':{v:'l',p:'sew',a0:150,a1:58,k:'depth same'},
+'Жим гантелей лёжа на наклонной скамье':{v:'l',p:'sew',a0:52,a1:146,k:'same'},
+'Жим гантелей сидя':{v:'f',p:'sew',a0:148,a1:42,k:'same'},
+'Болгарские выпады':{v:'d',p:'hka',a0:156,a1:108,k:'depth',uni:'ног',low:1},
+'Сгибания ног лёжа в тренажёре':{v:'s',p:'hka',a0:172,a1:75},
+'Подтягивания широким хватом':{v:'b',p:'sew',a0:148,a1:62,k:'same'},
+'Тяга верхнего блока широким хватом к груди':{v:'b',p:'sew',a0:148,a1:66,k:'same'},
+'Сведения рук в кроссовере':{v:'f',p:'hse',a0:74,a1:18},
+'Разгибания рук с канатом с верхнего блока':{v:'s',p:'sew',a0:82,a1:168,k:'swing elbow'},
+'Разгибания на трицепс с прямой рукоятью':{v:'s',p:'sew',a0:84,a1:164,k:'swing elbow'},
+'Задняя дельта на верхнем блоке с канатом':{v:'s',p:'sew',a0:172,a1:52,k:'swing'},
+'Подъём коленей к груди в упоре':{v:'s',p:'shk',a0:172,a1:88},
+'Жим ногами':{v:'s',p:'hka',a0:158,a1:103},
+'Разгибания ног в тренажёре':{v:'s',p:'hka',a0:95,a1:170},
+'Сгибания рук с нижнего блока с канатом':{v:'s',p:'sew',a0:167,a1:55,k:'swing elbow'},
+'Отжимания от брусьев узким хватом':{v:'d',p:'sew',a0:152,a1:98},
+'Тяга гантели одной рукой в наклоне':{v:'d',p:'sew',a0:155,a1:94,uni:'рук'},
+'Жим в тренажёре на плечи':{v:'f',p:'sew',a0:38,a1:148,k:'same'},
+'Жим в тренажёре на грудь':{v:'s',p:'sew',a0:72,a1:152},
+'Отжимания от пола':{v:'s',p:'sew',a0:160,a1:72,k:'depth line'},
+'Тяга горизонтального блока':{v:'s',p:'sew',a0:140,a1:94,k:'swing',sw:34},
+'Гиперэкстензия':{v:'s',p:'shk',a0:114,a1:170},
+'Ягодичный мост со штангой':{v:'s',p:'shk',a0:116,a1:164},
+'Французский жим лёжа':{v:'s',p:'sew',a0:172,a1:80},
+'Махи в сторону одной рукой на блоке':{uni:'рук'}};
+const PWN=['Один','Два','Три','Четыре','Пять','Шесть','Семь','Восемь','Девять','Десять','Одиннадцать','Двенадцать','Тринадцать','Четырнадцать','Пятнадцать','Шестнадцать','Семнадцать','Восемнадцать','Девятнадцать','Двадцать','Двадцать один','Двадцать два','Двадцать три','Двадцать четыре','Двадцать пять','Двадцать шесть','Двадцать семь','Двадцать восемь','Двадцать девять','Тридцать'];
+const PWO=['Первый','Второй','Третий','Четвёртый','Пятый','Шестой','Седьмой','Восьмой'];
+Object.assign(YTURN,{d:'Встаньте вполоборота к телефону',b:'Спиной к телефону',l:'Телефон со стороны ног'});
+/* упражнения встают в те же таблицы, что и позы йоги */
+const PWI=Object.keys(PWT).filter(n=>T3D[n]&&TECH[n]);
+PWI.forEach(n=>{const T=PWT[n],C=PWC[n]||{};YP[n]=(J,b)=>T3D[n].f(J,b);YPOSE[n]={n,vn:T.vn,pw:1,sk:'',tech:[...T.s,...T.m,T.b,T.e],cues:T.c};if(C.v){YVIEW[n]=C.v;const f=/[fbl]/.test(C.v);YANG[n]=(f?['x','y']:['n']).map(l=>({p:C.p,leg:l,dyn:1,a0:C.a0,a1:C.a1,lo:0,hi:181}))}});
+const pwOk=n=>!!(YPOSE[n]&&YPOSE[n].pw);
+/* ---------- разбор кадра ---------- */
+const PWE={depth:'Чуть глубже, если комфортно',full:'До конца, полная амплитуда',slow:'Опускайте медленнее',lean:'Поднимите грудь, спина ровная',swing:'Корпус неподвижен, без раскачки',elbow:'Локти держите у корпуса',same:'Работайте обеими руками одинаково',high:'Не выше уровня плеч',kneeSoft:'Колени сгибайте меньше, таз назад',sag:'Таз провисает. Подтяните живот',pike:'Опустите таз, тело одной линией'};
+function pwCheck(n,L,asp){const C=PWC[n];if(!C||!C.v||!L)return null;const pt=i=>[L[i].x*asp,L[i].y],vz=i=>L[i].visibility==null?1:L[i].visibility,inF=i=>vz(i)>.4&&L[i].x>-.03&&L[i].x<1.03&&L[i].y>-.03&&L[i].y<1.03;
+  const need=[...C.p],two=/[fbl]/.test(C.v),sc=j=>need.reduce((a,k)=>a+Math.min(1,vz(YBD[k][j])),0);let s=sc(0)>=sc(1)?0:1;
+  const q=(k,j)=>pt(YBD[k][j]),see=j=>need.every(k=>inF(YBD[k][j])),ang=j=>yAng(...need.map(k=>q(k,j)));
+  if(two?!(see(0)&&see(1)):!see(s)&&!see(1-s))return {vis:false};if(!two&&!see(s))s=1-s;
+  /* выпад: рабочая нога та, что ниже стоит */
+  if(C.low&&see(0)&&see(1))s=q('a',0)[1]>q('a',1)[1]?0:1;
+  const a=two?[ang(0),ang(1)]:[ang(s)],v=a.reduce((x,y)=>x+y,0)/a.length,m={v},E=[],add=(k,pts)=>E.push({k,t:PWE[k],pts});m.pr=(v-C.a0)/(C.a1-C.a0);const K=C.k||'';
+  const S=yMid(q('s',0),q('s',1)),H=yMid(q('h',0),q('h',1)),tv=inF(YBD.s[s])&&inF(YBD.h[s]);if(tv){const A=two?S:q('s',s),B=two?H:q('h',s);m.tr=yVer(A,B);m.tl=Math.atan2(A[0]-B[0],B[1]-A[1])*180/Math.PI;m.sw=V2l(q('s',0),q('s',1))/(V2l(S,H)||1);
+    if(/^(s|f)$/.test(C.v)&&m.tr<35&&(C.v==='s'?m.sw>.75:m.sw<.28))return {vis:true,ok:false,turn:C.v,E:[],m}}
+  if(/lean/.test(K)&&tv&&m.tr>60)add('lean',['s','h']);
+  if(/kneeSoft/.test(K)&&inF(YBD.a[s])&&yAng(q('h',s),q('k',s),q('a',s))<116)add('kneeSoft',['h','k','a']);
+  if(/elbow/.test(K)&&tv&&yVer(q('s',s),q('e',s))>42)add('elbow',['s','e']);
+  if(/high/.test(K)&&v>108)add('high',['s','e']);
+  if(/same/.test(K)&&Math.abs(a[0]-a[1])>30)add('same',[need[0],need[1],need[2]]);
+  if(/line/.test(K)&&inF(YBD.h[s])&&inF(YBD.a[s])){const A=q('s',s),B=q('h',s),Z=q('a',s),d=yAng(A,B,Z),yl=A[1]+(Z[1]-A[1])*((B[0]-A[0])/((Z[0]-A[0])||1e-6));if(d<160)add(B[1]>yl?'sag':'pike',['s','h','a'])}
+  return {vis:true,ok:true,E,m,side:s}}
+/* счёт повторов: впадина и вершина с запасом, поэтому дрожание точек не считается; глубина и скорость — для подсказок */
+const pwTr=()=>({st:'lo',v:null,pk:0,x:null,n:0,t0:0});
+function pwRep(R,pr,now,tl,lo){if(pr==null||!isFinite(pr))return null;pr=Math.max(-.3,Math.min(1.4,pr));R.x=R.x==null||now-(R.at||0)>1200?pr:R.x+(pr-R.x)*(1-Math.exp(-(now-R.at)/90));R.at=now;const x=R.x;if(R.v==null)R.v=x;if(tl!=null){R.t1=R.t1==null?tl:Math.min(R.t1,tl);R.t2=R.t2==null?tl:Math.max(R.t2,tl)}
+  if(R.st==='lo'){if(x<=R.v+.04){R.v=Math.min(R.v,x);R.t0=now}if(x>R.v+.33){R.st='hi';R.pk=x;R.tp=now}}
+  else{if(x>R.pk){R.pk=x;R.tp=now}if(x>R.pk-.08)R.th=now;if(x<R.v+.36*(R.pk-R.v)&&R.pk-R.v>.33){const o={pk:R.pk,amp:R.pk-R.v,low:(lo?R.tp-R.t0:(now-R.th)/.64)/1000,sw:R.t2!=null?R.t2-R.t1:0,dur:now-R.t0};R.st='lo';R.v=x;R.t0=now;R.t1=R.t2=null;if(o.dur<500)return null;R.n++;R.last=now;return o}}
+  return null}
+/* ---------- ход тренировки ---------- */
+const pwEx=()=>{const p=P(),pos=liveOn(p)?curPos(p):null;return pos?{i:pos[0],j:pos[1],e:curDay(p).ex[pos[0]],s:draftFor(p).ex[pos[0]][pos[1]]}:null};
+const pwHi=r=>{const m=String(r).match(/\d+/g)||[10];return +m[m.length-1]};
+function pwOpen(){ui.pwo=1;ui.yo=null;openSheet('yoga');voLoad('p'+voKind()).catch(()=>{})}
+/* запись голоса силовых лежит отдельным файлом: voice_pf.bin / voice_pm.bin */
+function pwStart(){const X=pwEx();if(!X){closeSheet();return}lv3Kill();ui.yo={pw:1,prog:'pw',plan:[[X.e.n,1]],i:0,ph:'show',end:0,dur:1,left:null,t0:Date.now(),work:0,fix:{},C:ycNew(),flip:false,seen:{}};YM.b0=performance.now();YM.path=null;YM.last=null;YM.hold=performance.now();if(P().yCam)ycStart();yoLock();if(resting())pwRest(1);else pwSet(1);yoArm();yoPaint(true);hap('medium')}
+/* подход: новое упражнение — сначала разбор, знакомое — сразу к делу */
+function pwSet(first){const y=ui.yo,X=pwEx();if(!X)return pwEnd();const n=X.e.n;y.X=X;y.plan=[[n,1]];y.C=ycNew();y.fb=null;y.okAt=0;y.R=pwTr();y.n=0;y.half=0;y.gone=0;y.fi=null;yoFlip(false);YM.path=null;YM.last=null;y.goal=Math.max(1,Math.min(30,num(X.s.r)||pwHi(X.e.r)));
+  if(!pwOk(n)){/* нет разбора: только таймер отдыха и счёт вручную */y.ph='join';y.end=Date.now()+8000;y.dur=8;vsay('Займите исходное положение.',true);yoPaint();return}
+  if(y.seen[n]||draftFor(P()).ex[X.i].some(s=>s.done)){y.seen[n]=1;return pwJoin()}y.seen[n]=1;pwShow(first)}
+function pwShow(first,again){const y=ui.yo,n=y.X.e.n,Y=YPOSE[n],v=YVIEW[n],f=(P().exFix||{})[n],say=[...(first?['Начинаем.']:[]),(Y.vn||n)+'.',...Y.tech,...(f&&!again?['В прошлый раз поправляли.',f.t+'.']:[]),...(P().yCam&&v?[YTURN[v]+'.']:[])];y.ph='show';YM.hold=YM.b0=performance.now();y.fb=null;y.dur=Math.max(6,voOn()?voDur(say)+.9:18);y.end=Date.now()+y.dur*1000;vsay(say,true);yoPaint()}
+const pwCam=()=>YC.st==='on'&&!!YVIEW[ui.yo.X.e.n];
+function pwJoin(){const y=ui.yo,X=y.X,c=pwCam(),u=(PWC[X.e.n]||{}).uni;y.ph='join';y.okAt=0;y.dur=c?120:10;y.end=Date.now()+y.dur*1000;y.C=ycNew();y.R=pwTr();const v=YVIEW[X.e.n];vsay([y.half?'Теперь другая сторона.':(PWO[X.j]||'Следующий')+' подход.',c&&y.seen[X.e.n]!==2?YTURN[v]+'.':'Займите исходное положение.'],true);y.seen[X.e.n]=2;yoPaint()}
+function pwGo(){const y=ui.yo;y.ph='work';y.n=0;y.R=pwTr();y.marks={};y.cue=0;y.w0=performance.now();y.cueAt=y.w0;y.C=ycNew();y.C.last=y.w0+1500;y.prs=0;y.dur=3600;y.end=Date.now()+36e5;y.fb=null;if(!y.half){const p=P();if(resting())restStop();setGo(p);save();render()}vsay(pwCam()?'Вижу вас. Начинайте.':'Начали.',true);if(!voOn())beep();hap('medium');yoPaint()}
+/* темп без камеры: опускаем около двух секунд, поднимаем полторы */
+const pwBeat=n=>{const lo=(PWT[n]||{}).lo;return lo?[2.2,.25,1.4,.55]:[1.4,.35,2.2,.45]},pwCyc=n=>pwBeat(n).reduce((a,x)=>a+x,0);
+const pwPhase=(n,t)=>{const [a,h,b,z]=pwBeat(n),T=a+h+b+z;t=((t%T)+T)%T;return t<a?t/a:t<a+h?1:t<a+h+b?1-(t-a-h)/b:0};
+function pwCount(k){const y=ui.yo,g=y.goal,n=k;hap('light');const el=document.getElementById('yo-t');if(el){el.textContent=n;el.animate&&!noMotion()&&el.animate([{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:220})}
+  if(y.fb&&performance.now()-y.fb.at<1600&&vbusy())return;if(n===g)vsay('Есть, все повторы.',true);else if(n===g-1&&g>3)vsay('Последний.',true);else if(n===g-3&&g>=8)vsay('Ещё три.',true);else vsay((PWN[n-1]||'Ещё')+'.',true)}
+function pwDone(){const y=ui.yo;if(!y||y.ph!=='work')return;const X=y.X,u=(PWC[X.e.n]||{}).uni,p=P();if(u&&!y.half){y.half=1;y.n1=y.n;return pwJoin()}
+  const n=u?Math.min(y.n1||y.n,y.n||y.n1):y.n,now=pwEx();y.work+=(performance.now()-y.w0)/1000;if(y.top0){(p.exFix=p.exFix||{})[X.e.n]={t:y.top0,d:today()};y.top0=null}else if(pwCam()&&p.exFix)delete p.exFix[X.e.n];
+  if(!now||now.i!==X.i||now.j!==X.j)return pwSet();
+  X.s.r=n>0?n:num(X.s.r)||pwHi(X.e.r);X.s.rp=0;y.ph='rest';y.guess=!(n>0);lvDone(p);if(!curPos(p))return pwEnd();pwRest()}
+function pwRest(first){const y=ui.yo,X=pwEx();if(!X)return pwEnd();const old=y.X;y.X=X;y.ph='rest';y.fb=null;y.marks={};y.plan=[[pwOk(X.e.n)?X.e.n:(old&&pwOk(old.e.n)?old.e.n:PWI[0]),1]];YM.last=null;y.half=0;y.n=0;y.dur=T.total||60;y.end=T.end||Date.now()+1000;const nw=!old||old.i!==X.i;vsay([first?'Начинаем.':'Отдыхайте.',...(nw&&pwOk(X.e.n)?['Следующее упражнение.',(YPOSE[X.e.n].vn||X.e.n)+'.']:[])]);yoPaint()}
+function pwEnd(){const y=ui.yo;yoStop2();t3dKill();T3.yoga=null;y.ph='done';vsay('Все подходы сделаны. Отличная работа.',true);setTimeout(voQuiet,6000);ui.yo=null;ui.pwo=0;closeSheet();save();render();scrollTo(0,0)}
+function pwNext(){const y=ui.yo;if(y.ph==='show')return pwJoin();if(y.ph==='join')return pwGo();if(y.ph==='work')return pwDone();if(y.ph==='rest'){if(resting())restStop();save();return pwSet()}}
+function pwTick(){const y=ui.yo,n=y.plan[0][0],now=performance.now(),l=yLeft(),v=YVIEW[n],T=PWT[n]||{c:[]};
+  if(y.ph==='rest'){const r=(tEnd()-Date.now())/1000;y.end=tEnd()||Date.now();yoTime(Math.max(0,r));if(!resting())return pwNext();const m=r<=30.2&&r>28.5&&!y.marks[30]?30:r<=10.2&&r>8.5&&!y.marks[10]?10:0;if(m){y.marks[m]=1;vsay(m===30?'Осталось тридцать секунд.':'Десять секунд. Приготовьтесь.')}return}
+  if(y.ph==='show'){if(l<=0){if(vbusy()&&!y.over){y.over=1;y.end=Date.now()+1500;return}y.over=0;return pwJoin()}yoTime(l);if(YC.st==='on')YC.r=YC.L?pwCheck(n,YC.L,YC.asp):null;return}
+  const cam=pwCam();if(cam)YC.r=YC.L?pwCheck(n,YC.L,YC.asp):null;const r=cam?(YC.L?YC.r:{vis:false}):null;
+  if(y.ph==='join'){yoTime(l);if(cam){/* ждём, пока человек встанет и замрёт в начале движения */if(r&&r.vis&&r.ok&&r.m.pr<.38&&!vbusy()){y.okAt=y.okAt||now;if(now-y.okAt>900)return pwGo()}else y.okAt=0;const f=ycoach(y.C,r&&r.vis&&r.ok?{...r,E:[]}:r,now);if(f&&(f.lost||f.turn)){y.fb={...f,at:now};vsay(f.t+'.',true);yoFb()}}else{if(l<=3.25&&!y.marks3){y.marks3=1;vsay('Три. Два. Один.',true)}if(l<=0){y.marks3=0;return pwGo()}}if(l<=0){y.marks3=0;return pwGo()}}
+  else if(y.ph==='work'){if(cam){if(r&&r.vis&&r.ok){y.prs+=(Math.max(0,Math.min(1,r.m.pr))-y.prs)*.35;const o=pwRep(y.R,r.m.pr,now,r.m.tl,T.lo),K=(PWC[n]||{}).k||'';if(o){y.n++;y.lastRep=now;let e=null;const can=k=>now-(y.C.said[k]??-1e9)>14000&&(y.C.cnt[k]||0)<3;
+          if(/swing/.test(K)&&o.sw>((PWC[n]||{}).sw||17)&&can('swing'))e='swing';else if(o.low<.65&&can('slow'))e='slow';else if(o.pk<.72&&can(T.lo?'depth':'full'))e=T.lo?'depth':'full';
+          if(e&&now-y.C.last>4000&&y.n<y.goal-1){y.C.said[e]=y.C.last=now;y.C.cnt[e]=(y.C.cnt[e]||0)+1;pwFix(e,now);const el=document.getElementById('yo-t');if(el)el.textContent=y.n;hap('light')}else pwCount(y.n)}}
+        const f=ycoach(y.C,r&&r.ok?{...r,E:r.E.map(e=>({...e}))}:r,now);if(f&&!f.good){if(f.k)pwFix(f.k,now);else{y.fb={...f,at:now};vsay(f.t+'.',true);yoFb()}}
+        /* закончил: повторы были, и шесть секунд движения нет */
+        if(y.n>=Math.max(1,Math.min(y.goal,3))&&now-(y.lastRep||now)>(y.n>=y.goal?5000:9000)&&(!r||!r.vis||y.R.st==='lo'))return pwDone()}
+    else{const T0=pwCyc(n),k=Math.floor((now-y.w0-900)/1000/T0+.12);if(k>y.n){y.n=k;if(k>=y.goal){pwCount(k);y.gone=y.gone||now}else{pwCount(k);if(k===2||k===5){const c=T.c[y.cue++];if(c)vsay(c+'.')}}}if(y.gone&&now-y.gone>1400){y.gone=0;return pwDone()}}
+    pwTime()}
+  if(y.fb&&now-y.fb.at>4200){y.fb=null;yoFb()}}
+const tEnd=()=>T.end||0;
+function pwFix(k,now){const y=ui.yo;y.fb={t:PWE[k],k,at:now};y.fix[k]=(y.fix[k]||0)+1;y.top0=PWE[k];vsay(PWE[k]+'.',true);if(!voOn())beep();hap('medium');yoFb()}
+function pwTime(){const y=ui.yo,el=document.getElementById('yo-t'),b=document.getElementById('yo-b');if(el&&el.textContent!==String(y.n))el.textContent=y.n;if(b)b.style.strokeDashoffset=(100-Math.min(100,y.n/y.goal*100)).toFixed(1)}
+/* ---------- модель ---------- */
+function pwFn(J){const y=ui.yo,n=y.plan[0][0],now=performance.now();if(y.left!=null&&YM.last)return YM.last;if(YC.st==='on'&&YM.last&&now-YM.lt<45)return YM.last;YM.lt=now;let s;
+  if(noMotion()&&y.ph!=='work')s=.5;else if(y.ph==='work'&&pwCam())s=y.prs;else if(y.ph==='work')s=pwPhase(n,Math.max(0,(now-y.w0-900)/1000));else if(y.ph==='join')s=0;else s=pwPhase(n,(now-YM.b0)/1000*.92);
+  if((y.ph==='show'||y.ph==='rest')&&T3.api&&!T3.api.state.anim&&!T3.api.state.down&&!noMotion()){const q=(now-YM.hold)/1000;T3.api.state.yaw=T3D[n].yaw+Math.sin(q*.36)*.5*Math.min(1,q/3)}
+  return YM.last=T3D[n].f(J,s)}
+const pwView=n=>{const X=T3D[n],y=ui.yo,v=YVIEW[n];if(y&&/^(join|work)$/.test(y.ph)&&YC.st==='on'&&v)return {s:[1.5,.07],f:[.12,.07],l:[.1,.2],b:[3.02,.07],d:[.95,.1]}[v];return [X.yaw,X.pitch!=null?X.pitch:.2]};
+const pwBox=(J,add)=>{const n=ui.yo.plan[0][0];for(const s of [0,1]){const P=T3D[n].f(J,s);for(const [k,m] of (P.props||(P.bar?[['bar',M4.T(P.bar)]]:[]))){const g=HPG[k]||(HPG[k]=PROPG[k]?PROPG[k]():geoParse(k));if(!g.bb){const a=[1e9,1e9,1e9],b=[-1e9,-1e9,-1e9];for(let i=0;i<g.P.length;i++){a[i%3]=Math.min(a[i%3],g.P[i]);b[i%3]=Math.max(b[i%3],g.P[i])}g.bb=[a,b]}const [a,b]=g.bb;for(let c=0;c<8;c++){const q=M4.pt(m,[0,1,2].map(i=>c>>i&1?b[i]:a[i]));if(q[1]>200)q[1]=200;q[0]=Math.max(-72,Math.min(72,q[0]));add(q,1)}}}};
+/* ---------- экран ---------- */
+function pwPh(){const y=ui.yo,X=y.X;return y.left!=null?'Пауза':{show:'Смотрим',join:'Приготовьтесь',work:`Подход ${X.j+1} из ${draftFor(P()).ex[X.i].length}`,rest:'Отдых'}[y.ph]}
+function pwSub(){const y=ui.yo,X=y.X,w=num(X.s.w),v=YVIEW[X.e.n],u=(PWC[X.e.n]||{}).uni;return [y.ph==='rest'?`подход ${X.j+1} из ${draftFor(P()).ex[X.i].length}`:'',`${w>0?n1(w)+' кг × ':''}${num(X.s.r)||X.e.r}`,u?(y.half?'другая сторона':'на каждую сторону'):'',P().yCam&&v&&y.ph!=='rest'?{s:'боком к телефону',f:'лицом к телефону',b:'спиной к телефону',d:'вполоборота',l:'телефон у ног'}[v]:''].filter(Boolean).join(' · ')}
+function pwPanel(){const y=ui.yo,p=P(),X=y.X,dr=draftFor(p),st=(k,v,t,a)=>`<div class="pws"><button data-pws="${k}:-${a}" aria-label="${t}: меньше">−</button><div><b class="num">${v}</b><small>${t}</small></div><button data-pws="${k}:${a}" aria-label="${t}: больше">+</button></div>`;
+  let mid='';if(y.ph==='rest'&&T.live&&T.live.i!=null){const s=dr.ex[T.live.i]&&dr.ex[T.live.i][T.live.j],w=num(X.s.w),bw=!(w>0)&&BW[X.e.n];mid=`<div class="pwr">${s&&s.done?st('r',s.r,'сделано',1):''}${bw?'':st('w',w>0?n1(w):'0','кг дальше',isBarbell(X.e.n)||w>=20?2.5:1)}</div>${s&&s.done?`<div class="rirq pwq"><span>Сколько ещё могли?</span><div role="group" aria-label="Сколько ещё повторов могли сделать">${['0','1–2','3+'].map(x=>`<button data-rir="${x}" aria-pressed="${T.live.rir===x}">${x}</button>`).join('')}</div></div>`:''}${y.guess?'<p class="s13 mute" style="text-align:center;margin:6px 0 0">Повторы не посчитались, поправьте число</p>':''}${dropBlock()}`}
+  const B={show:[['yo-pause',y.left!=null?'Продолжить':'Пауза'],['yo-skip','Дальше']],join:[['yo-show','Показать'],['yo-skip','Я готов']],work:[['yo-show','Показать'],['yo-pause',y.left!=null?'Продолжить':'Пауза'],['yo-skip','Готово']],rest:[['pw-plus','+15 секунд'],['yo-skip','Начать']]}[y.ph]||[];
+  return `<div class="ys-r"><div class="yo-rg${y.ph==='work'||y.ph==='rest'?'':' sm'}${y.left!=null?' pz':''}" id="yo-rg"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><circle id="yo-b" cx="32" cy="32" r="28" pathLength="100" stroke-dasharray="100"/></svg><b id="yo-t" class="num${y.ph==='rest'?' t':''}"></b></div><div class="grow"><p class="hip ${y.ph==='work'?'pw':'prep'}" id="yo-ph">${pwPh()}</p><h2 id="sh-t">${esc(X.e.n)}</h2><p class="s13 mute num" id="yo-sd">${esc(pwSub())}</p></div></div>
+    ${mid||'<p class="yo-fb" id="yo-fb" aria-live="polite"></p>'}<div class="ys-bt">${B.map(([i,t],k)=>`<button class="btn${k===B.length-1&&y.ph!=='show'?'':' sec2'}" id="${i}">${t}</button>`).join('')}</div>`}
+function pwHead(){const y=ui.yo,dr=draftFor(P()),o=ord(P());return `${o.indexOf(y.X.i)+1} из ${o.length}`}
+const pwScreen=()=>`<div class="ys" style="--c:var(--orange);--teal:var(--orange)"><div class="ys-top"><span class="s13 mute num" id="yo-k">${pwHead()}</span><span class="grow"></span><button class="yo-cb" id="yo-cb" aria-pressed="${YC.st!=='off'}">Камера</button><button class="yo-cb" id="yo-stop">Выйти</button></div>
+    <div class="ys-st" id="yo-st" data-l="solo col"><div class="yo-me" id="yo-me"><canvas id="yo-cv" aria-label="Вы в камере"></canvas></div><div class="yo-3d" id="yo-3d"><div class="yo-m"></div><canvas id="yo-ov" aria-hidden="true"></canvas></div><p class="yo-cm" id="yo-cm" hidden></p></div><div class="ys-b" id="pw-b">${pwPanel()}</div></div>`;
+function pwPaint(){const y=ui.yo,k=y.ph+y.plan[0][0];document.getElementById('yo-k').textContent=pwHead();document.getElementById('pw-b').innerHTML=pwPanel();if(y.ph==='rest')yoTime(Math.max(0,(tEnd()-Date.now())/1000));else if(y.ph==='work')pwTime();yoFb();yoCam();yoMount();if(y.vk!==k){y.vk=k;yoRefit(y.ph==='join'||y.ph==='rest'?0:600);clearTimeout(y.rf);y.rf=setTimeout(()=>{if(ui.yo===y)yoRefit(300)},420)}}
+function pwFb(e){const y=ui.yo,n=y.X.e.n,f=y.fb;e.className='yo-fb'+(f?f.lost||f.turn?' lost':' fix':'');e.textContent=f?f.t:y.ph==='show'?(VO.cur||'').replace(/\.$/,''):y.ph==='join'?(pwCam()?'Встаньте в начало движения, счёт начнётся сам':'Займите исходное положение'):pwCam()?(YC.r&&YC.r.vis?((PWT[n]||{c:['']}).c[0]):'Встаньте так, чтобы вас было видно'):'Двигайтесь вместе с моделью'}
+/* перед началом: камера, голос */
+function sheetPw(){const p=P(),X=pwEx();if(!X)return '<h2 id="sh-t">Тренер</h2><p class="s15 mute">Сначала начните тренировку.</p><div class="libnav"><button class="btn sec2" data-close="1">Закрыть</button></div>';const g=curDay(p),o=ord(p),cn=o.filter(i=>YVIEW[g.ex[i].n]).length;humLoad(b3dKind()).catch(()=>{});
+  return `<h2 id="sh-t">С тренером</h2><p class="s13 mute" style="margin:4px 0 10px">Показываю упражнение и объясняю технику, считаю повторы, веду отдых. Подходы записываются сами.</p>
+    <button class="sstog" id="yo-ct" role="switch" aria-checked="${!!p.yCam}"><i></i><span>Считать и поправлять по камере<small>Видео обрабатывается на телефоне, никуда не отправляется и не сохраняется</small></span></button>
+    ${p.yCam?`<div class="yo-how"><p><b>Куда поставить телефон</b></p><p>Вертикально, на уровне пояса, в двух-трёх метрах. Как повернуться, скажу перед каждым упражнением. Сегодня камера работает в ${cn} из ${o.length}, в остальных считаю в темпе.</p></div>`:'<div class="yo-how"><p>Без камеры считаю в темпе: опускать около двух секунд, поднимать полторы. Закончили раньше — нажмите «Готово».</p></div>'}
+    <button class="sstog" id="yo-vt" role="switch" aria-checked="${voOn()}"><i></i><span>Голос<small>Техника, счёт повторов, отдых</small></span></button>
+    ${voOn()?`<div class="seg" role="group" aria-label="Какой голос" style="margin:8px 0 0"><button data-yvx="f" aria-pressed="${voKind()==='f'}">Женский</button><button data-yvx="m" aria-pressed="${voKind()==='m'}">Мужской</button></div><div class="links" style="margin:8px 0 0">${link('id="yo-snd"','Проверить звук')}</div><p class="note" id="yo-sn" style="margin:4px 0 0" aria-live="polite">${voNote()}</p>`:''}
+    <button class="btn" id="yo-go" style="--c:var(--orange);margin-top:12px">Начать</button>
+    <p class="note">Камера видит углы и темп, но не видит, округлилась ли спина, и не страхует. Тяжёлые приседания и жим — с упорами или напарником. Острая боль — остановитесь. ${R('nsca')}</p>
+    <div class="libnav"><button class="btn sec2" data-close="1">Закрыть</button></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pwopen],[data-pws],#pw-plus,[data-rir],[data-drop],[data-pwhear]');if(!b)return;const y=ui.yo,p=P(),d=b.dataset;
+  if(d.pwopen!=null){if(!liveOn(p)){const dr=draftFor(p);dr.live={t0:Date.now()};setGo(p,true);wake(true);save();render();scrollTo(0,0)}pwOpen();return}
+  if(d.pwhear!=null){const n=d.pwhear,Y=YPOSE[n];if(b.getAttribute('aria-pressed')==='true'){vstop();voQuiet();b.setAttribute('aria-pressed','false');b.textContent='Послушать технику';return}voUnlock();b.setAttribute('aria-pressed','true');b.textContent='Остановить';const go=()=>{vsay([(Y.vn||n)+'.',...Y.tech],true);const q=setInterval(()=>{if(!b.isConnected){clearInterval(q);vstop();voQuiet();return}if(!vbusy()){clearInterval(q);voQuiet();b.setAttribute('aria-pressed','false');b.textContent='Послушать технику'}},400)};voLoad('p'+voKind()).then(go).catch(go);return}
+  if(!y||!y.pw||y.ph!=='rest')return;
+  if(b.id==='pw-plus'){T.end+=15000;T.total+=15;y.dur=T.total;restKeep();save();y.marks={};return}
+  if(d.pws){const [k,v]=d.pws.split(':'),dr=draftFor(p);if(k==='r'){const s=dr.ex[T.live.i][T.live.j];s.r=Math.max(1,(num(s.r)||0)+ +v);dr.ex[T.live.i].forEach((x,q)=>{if(q>T.live.j&&!x.done&&num(x.w)===num(s.w)){x.r=s.r;x.rp=1}});y.guess=0;seditFix(p,T.live.i)}else{const X=pwEx();X.s.w=Math.max(0,+((num(X.s.w)||0)+ +v).toFixed(2));if(T.live.drop&&!T.live.drop.ok){T.live.drop=null;T.live.keep=1}}hap('sel');restKeep();save();render()}
+  setTimeout(()=>{if(ui.yo===y&&y.ph==='rest'){y.X=pwEx()||y.X;pwPaint()}},0)});
+/* все фразы для записи */
+function pwPhrases(){const S=new Set();PWI.forEach(n=>{const T=PWT[n];S.add((T.vn||n)+'.');[...T.s,...T.m,T.b,T.e].forEach(t=>S.add(t));T.c.forEach(t=>S.add(t+'.'))});Object.values(PWE).forEach(t=>S.add(t+'.'));PWN.forEach(t=>S.add(t+'.'));PWO.forEach(t=>S.add(t+' подход.'));Object.values(YTURN).forEach(t=>S.add(t+'.'));
+  ['Начинаем.','Начали.','Ещё.','Ещё три.','Последний.','Есть, все повторы.','Вижу вас. Начинайте.','Займите исходное положение.','Следующий подход.','Теперь другая сторона.','Отдыхайте.','Следующее упражнение.','Осталось тридцать секунд.','Десять секунд. Приготовьтесь.','В прошлый раз поправляли.','Все подходы сделаны. Отличная работа.','Три. Два. Один.','Так, хорошо.','Вас не видно целиком. Отойдите чуть дальше.','Повернитесь боком к телефону.','Повернитесь лицом к телефону.','Камера не включилась. Продолжаем с голосом.','Это я. Проведу вас через всю тренировку.'].forEach(t=>S.add(t));return [...S]}
 
 const t3dOk=n=>!!(T3D[n]&&B3D.api&&B3D.api.skin&&B3D.buf);
 function t3dKill(){if(T3.api){try{T3.api.destroy()}catch(e){}T3.api=null}}
@@ -4377,7 +4625,7 @@ function t3dMount(){t3dKill();if(L3.api&&$('#sheet').classList.contains('on'))L3
   const api=t3dNew(cv,n);if(!api){slot.outerHTML=LIB[n]&&techOf(n)?techSvg(n):'';techKick();return}T3.api=api}
 function t3dNew(cv,n){const X=T3D[n],e=LIB[n]||YLB[n]||{};let api=null;try{api=body3d(cv,B3D.buf,{yaw:X.yaw,fit:X.fit||.6,cy:X.cy||.44,cz:X.cz||0,pitch:X.pitch!=null?X.pitch:.24})}catch(err){}if(!api)return null;
   const col={},gi=m=>B3G.indexOf(m);if(gi(e.m)>0)col[gi(e.m)]=[1,.42,.12];(e.sec||[]).forEach(m=>{if(gi(m)>0&&!col[gi(m)])col[gi(m)]=[.93,.62,.27]});api.setColors(col);
-  if(X.yoga)yoSkin(api);if(noMotion()){api.state.fix=.47}api.play(X.f,X.ms);return api}
+  api.state.gym=!X.yoga;if(X.yoga||ui.t3m!=='mus')yoSkin(api);if(noMotion()){api.state.fix=.47}api.play(X.f,X.ms);return api}
 /* превью упражнения в подходе: одна живая 3D-сцена, при перерисовке экрана холст переезжает в новое место */
 const L3={api:null,cv:null,n:'',buf:null};
 function lv3Kill(){if(L3.api){try{L3.api.destroy()}catch(e){}}if(L3.cv)L3.cv.remove();L3.api=L3.cv=L3.buf=null}
