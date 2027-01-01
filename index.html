@@ -1534,7 +1534,7 @@ function setFb(e,j,s,l,pv){
   if(c==='down'&&!h&&ls)h='Бывает: сон, стресс, усталость к концу тренировки. Итог сравним в конце';
   return {c,t,h};
 }
-function sheetWfb(){const p=P(),pr=PRAISE_END[(new Date().getDate()+p.workouts.length-1)%PRAISE_END.length];return `<div class="lv-end">${pr[0]}</div><h2 id="sh-t" style="text-align:center">Вы молодец!</h2><p class="lv-thanks">${pr[1]}</p>
+function sheetWfb(){const p=P(),pr=PRAISE_END[(new Date().getDate()+p.workouts.length-1)%PRAISE_END.length];return `<div class="lv-end">${pr[0]}</div><h2 id="sh-t" style="text-align:center">Вы молодец!</h2><p class="lv-thanks">${pr[1]}</p>${(m=>m&&m.length?`<div class="card" style="background:var(--card2)"><b>Не успели, перенёс дальше</b><p class="s15" style="margin-top:4px;color:var(--gr2)">${esc(m.map(x=>x.n).join(', '))}. Встанет в начало следующей тренировки${m.length>CRN?`, по ${CRN} за раз`:''}.</p></div>`:'')((p.workouts[p.workouts.length-1]||{}).miss)}
   <div class="card" style="--c:var(--orange);background:var(--card2)">${head('train','Сравнение с прошлым разом')}${exTrendHtml(p)}</div>
   <form id="f-wfb"><label>Как прошло?</label><div class="seg" role="group" aria-label="Нагрузка" style="margin-top:6px">${['Легко','В самый раз','Тяжело'].map(x=>`<button type="button" data-wrate="${x}" aria-pressed="false">${x}</button>`).join('')}</div>
   <label for="wfb-t" style="margin-top:12px;display:block">Комментарий</label><textarea id="wfb-t" rows="3" placeholder="Например: болело плечо на жиме, присед шёл тяжело"></textarea>
@@ -1996,11 +1996,41 @@ function readiness(p){const c=p.checkins.find(x=>x.d===today());if(!c)return {lv
   if(c.sleep!=null&&c.sleep<6)r.push(`сон ${n1(c.sleep)} ч`);if(c.energy!=null&&c.energy<=3)r.push(`энергия ${c.energy}/10`);if(c.stress!=null&&c.stress>=8)r.push(`стресс ${c.stress}/10`);
   return r.length?{lv:'low',why:r.join(', ')}:{lv:'norm',why:null}}
 /* недельный план: подходы раскладываются так, чтобы каждая крупная мышца добрала цель по объёму */
-/* замены: p.swaps — насовсем, p.swap1 — только на сегодня */
-const swOf=p=>({...(p.swaps||{}),...(p.swap1&&p.swap1.d===today()?p.swap1.m:{})});
-function weekPlan(p){const N=p.trainN||3,G=goalOf(p),TH=G.sets,split=styleOf(p)==='split',tpl=(split?STPL:TPL)[N],capEx=split?5:4,capS=split?22:99,sw=swOf(p);
+/* ---------- чередование: у каждого места в тренировке есть похожие упражнения, берём то, что делали давнее всего ----------
+   Поэтому заменённое (p.swaps) возвращается через раз, а пропущенное встаёт само. p.swap1 — замена только на сегодня,
+   p.swapF — выбранное ставим в ближайшую такую тренировку, p.noex — убрано совсем, p.rot===false — не чередовать. */
+SRC.kassiano22=['Kassiano W и др.','Does varying resistance exercises promote superior muscle hypertrophy and strength gains? A systematic review','Journal of Strength and Conditioning Research, 2022','Londrina State University','https://pubmed.ncbi.nlm.nih.gov/35438660/'];
+SRC.bazvalle19=['Baz-Valle E и др.','The effects of exercise variation in muscle thickness, maximal strength and motivation in resistance trained men','PLoS ONE, 2019','University of the Basque Country','https://doi.org/10.1371/journal.pone.0226989'];
+const VARS={'Жим штанги лёжа':['Жим в тренажёре на грудь'],'Жим гантелей лёжа на наклонной скамье':['Жим в тренажёре на грудь'],'Сведения рук в кроссовере':['Разведение с гантелями на наклонной скамье'],
+ 'Подтягивания широким хватом':['Тяга верхнего блока широким хватом к груди'],'Тяга верхнего блока широким хватом к груди':['Тяга горизонтального блока','Подтягивания широким хватом'],'Тяга штанги в наклоне к поясу':['Тяга гантелей в наклоне к поясу','Тяга гантели одной рукой в наклоне'],'Тяга гантелей в наклоне к поясу':['Тяга гантели одной рукой в наклоне','Тяга горизонтального блока'],
+ 'Приседания со штангой':['Жим ногами'],'Болгарские выпады':['Разгибания ног в тренажёре'],'Румынская тяга со штангой':['Гиперэкстензия'],'Сгибания ног лёжа в тренажёре':[],
+ 'Жим гантелей сидя':['Жим в тренажёре на плечи'],'Махи гантелями в стороны':['Махи в сторону одной рукой на блоке'],
+ 'Сгибания рук со штангой стоя':['Сгибания рук с гантелями'],'Молот':['Сгибания рук с нижнего блока с канатом'],'Сгибания рук с нижнего блока с канатом':['Молот'],
+ 'Отжимания от брусьев узким хватом':['Французский жим лёжа'],'Разгибания рук с канатом с верхнего блока':['Разгибания на трицепс с прямой рукоятью'],'Разгибания на трицепс с прямой рукоятью':['Разгибания рук с канатом с верхнего блока'],'Разгибания двумя руками с гантелью из-за головы':['Французский жим лёжа'],
+ 'Подъём на носки сидя в тренажёре':['Икры в жиме ногами'],'Подъём на носки стоя':['Икры в жиме ногами'],'Скручивания корпуса лёжа на полу':['Подъём коленей к груди в упоре'],'Подъём коленей к груди в упоре':['Скручивания корпуса лёжа на полу']};
+const lastDone=p=>{const m={},t=today();p.workouts.forEach(w=>{if(w.d<t)(w.ex||[]).forEach(e=>{const k=norm(e.n);if(setsOf(e).length&&!(m[k]>w.d))m[k]=w.d})});return m};
+function poolOf(p,o){const all=[...new Set([(p.swaps||{})[o],o,...(VARS[o]||[])])].filter(n=>n&&LIB[n]),ok=all.filter(n=>!(p.noex||[]).includes(n)),free=ok.filter(n=>!painRecent(p,n,14)),a=free.length?free:ok;return p.rot===false?a.slice(0,1):a}
+/* упражнения дня по местам шаблона; wk — уже стоящие на этой неделе, их не повторяем без нужды */
+function slotEx(p,ns,LD,wk){const one=p.swap1&&p.swap1.d===today()?p.swap1.m:{},out=[],used=new Set();
+  const fix=o=>{if(one[o]&&LIB[one[o]])return one[o];const F=(p.swapF||{})[o];return F&&LIB[F.n]&&F.d>=ago(21)&&!p.workouts.some(w=>w.d>=F.d&&(w.ex||[]).some(e=>norm(e.n)===norm(F.n)))?F.n:null};
+  ns.forEach((o,i)=>{const f=fix(o);if(f&&!used.has(f)){out[i]=f;used.add(f)}});
+  ns.forEach((o,i)=>{if(out[i])return;const c=poolOf(p,o).filter(n=>!used.has(n)).map((n,k)=>[wk.has(n)?1:0,LD[norm(n)]||'',k,n]).sort((a,b)=>a[0]-b[0]||(a[1]<b[1]?-1:a[1]>b[1]?1:0)||a[2]-b[2])[0];
+    const n=c?c[3]:(Object.values(LIB).find(x=>x.r&&x.m===LIB[o].m&&!used.has(x.n)&&!(p.noex||[]).includes(x.n))||LIB[o]).n;out[i]=n;used.add(n)});
+  out.forEach(n=>wk.add(n));return out}
+/* ---------- недоделанное: что не успели, переходит в следующую тренировку ---------- */
+/* старые записи не хранят пропуски: сравниваем число упражнений на мышцу с шаблоном */
+function missOf(p,w){if(w.miss)return w.miss;const t=w.tpl&&ALLT[w.tpl];if(!t)return [];const have={},nm=(w.ex||[]).map(e=>norm(e.n));(w.ex||[]).forEach(e=>{const m=(LIB[e.n]||{}).m;have[m]=(have[m]||0)+1});const need={};t.ns.forEach(o=>need[LIB[o].m]=(need[LIB[o].m]||0)+1);
+  return t.ns.filter(o=>{const m=LIB[o].m;if(poolOf(p,o).concat(o).some(n=>nm.includes(norm(n)))||need[m]<=(have[m]||0))return false;need[m]--;return true}).map(o=>({n:poolOf(p,o)[0]||o,o,s:3}))}
+const CRN=3; /* не больше трёх перенесённых за раз, остальное ждёт следующей */
+function carryOf(p,d){const S=p.workouts.filter(w=>w.type==='Силовая'&&w.d>=ago(10)).sort(byDate),out=[];
+  S.forEach((w,i)=>{if(w.tpl===d.id)return;missOf(p,w).forEach(x=>{const L=LIB[x.n];if(!L||!L.r||(p.noex||[]).includes(x.n)||painRecent(p,x.n,14)||d.ex.some(e=>e.n===x.n)||out.some(q=>q.n===x.n)||x.part&&w.d>=ago(1)||isLower(x.n)&&isCompound(x.n)&&yogaDays(p).includes((dow()+1)%7))return;
+    if(S.slice(i+1).some(v=>(v.ex||[]).some(e=>norm(e.n)===norm(x.n)||(LIB[e.n]||{}).m===L.m&&setsOf(e).length>=2)))return;out.push({n:x.n,o:x.o||x.n,s:Math.max(2,Math.min(3,x.s)),d:w.d})})});
+  return out.sort((a,b)=>isCompound(b.n)-isCompound(a.n)).slice(0,CRN)}
+/* сколько подходов человек реально успевает: если две из трёх последних тренировок не доделаны, план короче */
+function capOf(p){const L=p.workouts.filter(w=>w.type==='Силовая'&&w.pl).sort(byDate).slice(-3),n=w=>(w.ex||[]).reduce((a,e)=>a+setsOf(e).length,0);if(L.length<2||L.filter(w=>n(w)<w.pl*.85).length<2)return null;return Math.max(10,Math.round(avgN(L.map(n)))+2)}
+function weekPlan(p){const N=p.trainN||3,G=goalOf(p),TH=G.sets,split=styleOf(p)==='split',tpl=(split?STPL:TPL)[N],capEx=split?5:4,capS=split?22:99,LD=lastDone(p),wk=new Set();
   const base=n=>isCompound(n)?(p.goal==='gain'?4:3):(p.goal==='gain'?3:2);
-  const days=tpl.map(([id,t,ns])=>({id,t,ex:ns.map(n=>{const nn=LIB[sw[n]]?sw[n]:n;return X(nn,base(nn),{orig:n})})}));
+  const days=tpl.map(([id,t,ns])=>({id,t,ex:slotEx(p,ns,LD,wk).map((n,i)=>X(n,base(n),{orig:ns[i]}))}));
   const vol=()=>{const v=Object.fromEntries(MUSCLES.map(m=>[m,0]));days.forEach(d=>d.ex.forEach(e=>{v[e.m]+=e.s;(e.sec||[]).forEach(m=>v[m]+=e.s/2)}));return v};
   const tot=d=>d.ex.reduce((a,e)=>a+e.s,0);
   for(let k=0;k<60;k++){const v=vol();let cand=null;for(const m of MUSCLES){if(m==='Пресс'||v[m]>=TH-.25)continue;cand=days.filter(d=>tot(d)<capS).flatMap(d=>d.ex).filter(e=>e.m===m&&e.s<capEx).sort((a,b)=>a.s-b.s)[0];if(cand)break}if(!cand)break;cand.s++}
@@ -2010,19 +2040,43 @@ const yogaDays=p=>p.yogaDays||[];
 const isLegs=d=>/^Ноги|^Низ/.test(d.t);
 /* план недели: шаблоны раскладываются по дням тренировок; день ног не ставится накануне йоги */
 function weekSched(p,W){W=W||weekPlan(p);const td=WK.filter(d=>trainDays(p).includes(d)),yd=yogaDays(p),n=W.days.length;
-  let rot=0;for(let r=0;r<n;r++){if(!td.some((d,k)=>isLegs(W.days[(k+r)%n])&&yd.includes((d+1)%7))){rot=r;break}}
-  const ws=weekStart(),wkW=p.workouts.filter(w=>w.d>=ws&&w.d<=addD(ws,6));
+  const ws=weekStart(),t0=today(),STR=p.workouts.filter(w=>w.type==='Силовая'&&w.tpl);
+  /* очередь: первой идёт тренировка, которой не было дольше всего. Пропущенная в эту неделю сдвигает остальные, а не выпадает */
+  const lastT=id=>STR.reduce((a,w)=>w.tpl===id&&w.d<ws&&w.d>a?w.d:a,''),Q=W.days.map((d,i)=>[lastT(d.id),i,d]).sort((a,b)=>(a[0]<b[0]?-1:a[0]>b[0]?1:0)||a[1]-b[1]).map(x=>x[2]);
+  const dOn=d=>(STR.find(w=>w.tpl===d.id&&w.d>=ws&&w.d<=addD(ws,6))||{}).d,date=k=>addD(ws,WK.indexOf(td[k])),slot=[];
+  if(td.length===n){const D=Q.filter(dOn),fut=td.map((_,k)=>k).filter(k=>date(k)>t0||date(k)===t0&&!STR.some(w=>w.d===t0));let U=Q.filter(d=>!dOn(d));
+    const bad=a=>fut.some((k,i)=>a[i]&&isLegs(a[i])&&yd.includes((td[k]+1)%7));
+    /* день ног не ставим накануне йоги: меняем местами с ближайшим */
+    if(bad(U)){let best=null;for(let i=0;i<U.length;i++)for(let j=i+1;j<U.length;j++){const a=[...U];[a[i],a[j]]=[a[j],a[i]];if(!bad(a)&&(!best||j-i+i/9<best[0]))best=[j-i+i/9,a]}if(best)U=best[1]}
+    fut.forEach(k=>{if(U.length)slot[k]=U.shift()});
+    td.forEach((_,k)=>{if(slot[k])return;const i=D.findIndex(d=>dOn(d)===date(k));if(i>=0)slot[k]=D.splice(i,1)[0]});
+    td.forEach((_,k)=>{if(!slot[k])slot[k]=D.length?D.shift():U.shift()})}
+  else{let rot=0;for(let r=0;r<n;r++){if(!td.some((d,k)=>isLegs(Q[(k+r)%n])&&yd.includes((d+1)%7))){rot=r;break}}td.forEach((_,k)=>slot[k]=Q[(k+rot)%n])}
+  const wkW=p.workouts.filter(w=>w.d>=ws&&w.d<=addD(ws,6));
   const cd=cardioDays(p);let cDone=wkW.filter(w=>CARDIO_T.includes(w.type)).length;
-  return WK.map((dw,i)=>{const date=addD(ws,i),k=td.indexOf(dw),tpl=k>=0?W.days[(k+rot)%n]:null,cardio=cd.includes(dw),cardioDone=cardio&&cDone-->0;
+  return WK.map((dw,i)=>{const date=addD(ws,i),k=td.indexOf(dw),tpl=k>=0?slot[k]:null,cardio=cd.includes(dw),cardioDone=cardio&&cDone-->0;
     return {date,dw,i,tpl,cardio,cardioDone,yoga:yd.includes(dw),done:tpl?wkW.some(w=>w.type==='Силовая'&&w.tpl===tpl.id):false,yogaDone:wkW.some(w=>w.type==='Йога'&&w.d===date)}})}
 function nextTpl(p,W){const find=id=>dayById(p,W,id),pk=p.pick&&p.pick.d===today()?p.pick:null;if(!liveOn(p)&&pk&&pk.extra&&find(pk.tpl))return find(pk.tpl);
   if(liveOn(p)&&find(p.draft.tpl))return find(p.draft.tpl);
   const lastT=[...p.workouts].filter(w=>w.type==='Силовая'&&w.d===today()&&w.tpl).pop();if(lastT&&find(lastT.tpl))return find(lastT.tpl);
   if(p.pick&&p.pick.d===today()&&find(p.pick.tpl))return find(p.pick.tpl);
   const S=weekSched(p,W),t=S.find(x=>x.date===today());if(t?.tpl&&!t.done)return t.tpl;
-  const und=S.find(x=>x.tpl&&!x.done);return und?und.tpl:(t?.tpl||W.days[0])}
+  const und=S.find(x=>x.tpl&&!x.done&&x.date>=today())||S.find(x=>x.tpl&&!x.done);return und?und.tpl:(t?.tpl||W.days[0])}
 function genToday(p){const W=weekPlan(p),R=readiness(p),d=nextTpl(p,W),T=targets(p),why=[];
-  const ex=d.ex.map(e=>({...e,s:R.lv==='low'?Math.max(2,e.s-1):e.s,sug:suggest(p,e,R.lv==='low')}));
+  const low=R.lv==='low',fx=liveOn(p)&&p.draft.tpl===d.id&&p.draft.fx;
+  /* тренировка идёт: состав заморожен, что бы ни поменялось в плане */
+  let ex;const CR=fx||(p.workouts.some(w=>w.d===today()&&w.type==='Силовая')&&!(p.pick&&p.pick.d===today()&&p.pick.extra))?[]:carryOf(p,d);
+  if(fx)ex=fx.map(f=>({...X(f.n,f.s,{orig:f.o,...(f.cr?{cr:f.cr}:{}),...(f.mx?{mx:1}:{})}),sug:suggest(p,X(f.n,f.s),low)}));
+  else{ex=[...d.ex.map(e=>({...e,s:low?Math.max(2,e.s-1):e.s})),...CR.map(c=>X(c.n,low?2:c.s,{orig:c.o,cr:c.d}))];
+    /* и упражнений не больше чем на одно: лишнее снимаем у мышцы, на которую их сегодня несколько. Оно вернётся в следующий раз: его не делали дольше */
+    while(CR.length&&ex.length>d.ex.length+1){const own=ex.filter(e=>!e.cr),c=m=>own.filter(e=>e.m===m).length,k=own.slice(1).filter(e=>c(e.m)>1).map((e,i)=>[c(e.m),isCompound(e.n)?0:1,i,e]).sort((a,b)=>b[0]-a[0]||b[1]-a[1]||b[2]-a[2])[0];if(!k)break;ex=ex.filter(e=>e!==k[3])}
+    const cap=capOf(p),sum=()=>ex.reduce((a,e)=>a+e.s,0),lim=Math.min(cap||99,Math.max(d.ex.reduce((a,e)=>a+e.s,0),10));
+    /* перенесённое не удлиняет тренировку: подходы снимаем там, где их больше всего, сначала у малых упражнений */
+    while(sum()>lim){const e=ex.filter(e=>!e.cr&&e.s>2).sort((a,b)=>b.s-a.s||isCompound(a.n)-isCompound(b.n))[0];if(!e)break;e.s--}
+    ex=ex.map(e=>({...e,sug:suggest(p,e,low)}));
+    if(CR.length)why.push(['🔁',`Перенёс из прошлой тренировки то, что вы не успели: ${CR.map(c=>c.n.toLowerCase()).join(', ')}. Стоит в начале, чтобы хватило времени. Остальное чуть короче, общая длина прежняя.`,[]]);
+    if(cap&&cap<d.ex.reduce((a,e)=>a+e.s,0))why.push(['⏱️',`Последние тренировки вы заканчивали раньше плана, поэтому сегодня подходов меньше. Начнёте успевать — верну прежний объём.`,[]])}
+  if(p.rot!==false)why.push(['🔀','Упражнения чередуются: похожие сменяют друг друга от тренировки к тренировке, поэтому каждое возвращается примерно через раз. Умеренная, продуманная смена помогает росту и силе, а беспорядочная мешает.',['kassiano22','bazvalle19']]);
   why.push(W.split?[G_ICON(p),`Сплит под цель «${goalOf(p).t}»: каждая группа мышц — раз в неделю, и весь её недельный объём (от ${W.TH} подходов) делается за одну тренировку. При равном объёме мышцы растут так же, как при двух разах в неделю.`,['schoenfeld','schoen19']]:[G_ICON(p),`Цель «${goalOf(p).t}»: от ${W.TH} подходов на мышцу в неделю, ${W.N} трен. в неделю — каждая мышца работает минимум 2 раза.`,['schoenfeld','schoen16']]);
   if(W.split){const lowM=MUSCLES.filter(m=>m!=='Пресс'&&m!=='Ягодицы'&&W.vol[m]<W.TH-.25);if(lowM.length)why.push(['📏',`За одну тренировку не добрать цель по объёму: ${lowM.join(', ').toLowerCase()}. Это нормально для сплита на ${W.N} дня; добавьте день или включите «всё тело», если хотите больше.`,[]])}
   if(yogaDays(p).length)why.push(['🧘',`Йога по ${yogaDays(p).map(d=>['воскресеньям','понедельникам','вторникам','средам','четвергам','пятницам','субботам'][d]).join(' и ')}: силовую на этот день не ставлю, а день ног не ставлю накануне — чтобы на йоге не мешала усталость в ногах.`,[]]);
@@ -2033,7 +2087,7 @@ function genToday(p){const W=weekPlan(p),R=readiness(p),d=nextTpl(p,W),T=targets
   if(p.goal==='cut')why.push(['🔥','На дефиците главное — держать рабочие веса: сила сохраняется, а мышцы получают сигнал не уходить.',['murphy22','helms']]);
   const y=ago(1),yp=dayMeals(p,y).reduce((a,m)=>a+(m.p||0),0);if(dayMeals(p,y).length>=2&&yp<T.protein*.8)why.push(['🥩',`Вчера белка ${Math.round(yp)} из ${T.protein} г — сегодня добавьте шейк или йогурт после тренировки.`,['morton']]);
   const LS=lastSessionTrends(p);if(LS&&LS.ts.filter(t=>t.st==='off').length>=2&&R.lv!=='low')why.push(['🌿','В прошлый раз несколько упражнений просели — веса оставлены прежними, без повышения.',[]]);
-  return mxFit(p,{id:d.id,t:d.t,ex,why,W,R})}
+  return fx?{id:d.id,t:d.t,ex,why,W,R}:mxFit(p,{id:d.id,t:d.t,ex,why,W,R,cr:CR})}
 const G_ICON=p=>({gain:'💪',recomp:'🔄',cut:'📉',maintain:'💚'})[p.goal]||'💚';
 const GP=(k,big)=>{const ph=PHOTO['g-'+k];return ph?(big?`<img class="gob" src="${ph.b}" alt="">`:`<img class="gph" src="${ph.t}" alt="" width="40" height="40">`):''};
 function pinHtml(p){const T=targets(p),st=streak(p);return `<button class="gpin" data-sheet="${p.goal?'path':'goal'}">${p.goal?`<span>${GP(p.goal)||G_ICON(p)}</span><span class="gt"><b>${esc(goalOf(p).t)}</b><small class="num">${(x=>x?x+T.kcal+' ккал':`${T.kcal} ккал · белок ${T.protein} г`)(pathPin(p))}</small></span>`:`<span class="gph ring"></span><span class="gt"><b>Выбрать цель ${DOT}</b><small>питание и тренировки под неё</small></span>`}</button>${st>1?`<span class="spin num" aria-label="Серия ${st} дн.">${IE('🔥',16)} ${st}</span>`:''}<button class="gear" data-sheet="settings" aria-label="Настройки">${GEARI}</button>`}
@@ -2044,6 +2098,7 @@ const DOWV=['в воскресенье','в понедельник','во вто
 const nextTrain=p=>{const t=trainDays(p);for(let i=1;i<=7;i++){const d=(dow()+i)%7;if(t.includes(d))return i===1?'завтра':DOWV[d]}return ''};
 const DOWN=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
 /* карточка дня: сегодня или день, выбранный в календаре недели (x из weekSched) */
+const crLine=(p,t)=>{const c=carryOf(p,t);return c.length?`<p class="s13" style="margin:10px 16px 0;color:var(--orange)">Сюда же перейдёт: ${esc(c.map(x=>x.n.toLowerCase()).join(', '))}</p>`:''};
 /* упражнения другого дня: посмотреть технику и заменить заранее */
 const dayRows=t=>t.ex.map((e,i)=>`<div class="exr"><span class="exk num">${i+1}</span><button class="exm" data-tech="${esc(e.n)}"><b>${esc(e.n)}</b><small class="num">${e.s} × ${e.r}${e.m?` · ${esc(e.m.toLowerCase())}`:''}</small></button><button class="exe" style="color:var(--gr2)" data-swapd="${esc(t.id)}|${i}" aria-label="Заменить: ${esc(e.n)}">${SWI}</button></div>`).join('');
 function restCard(p,g,x){const day=x?x.date:today(),dw=new Date(day+'T12:00:00').getDay(),isT=day===today(),fut=day>today(),
@@ -2053,7 +2108,7 @@ function restCard(p,g,x){const day=x?x.date:today(),dw=new Date(day+'T12:00:00')
   if(tp){const done=x.done;
     return `<div class="card restd"><p class="s13 mute">${head}</p><h2>${done?'Сделано ✓ ':''}${esc(tp.t)}</h2><p class="meta num" style="margin-top:4px">${tp.ex.length} ${plural(tp.ex.length,['упражнение','упражнения','упражнений'])}</p>
       <div class="hm">${[...new Set(tp.ex.map(e=>e.m))].slice(0,5).map(m=>`<span>${esc(m)}</span>`).join('')}</div>
-      ${done?'':`<div class="exfold" style="margin:12px -16px 0">${dayRows(tp)}</div>`}
+      ${done?'':`<div class="exfold" style="margin:12px -16px 0">${dayRows(tp)}</div>${(weekSched(p,g.W).find(q=>q.tpl&&!q.done&&q.date>today())||{}).date===day&&!plannedToday(p)?crLine(p,tp):''}`}
       ${done?'':`<button class="btn" data-pick="${tp.id}" style="--c:var(--orange);margin-top:12px">Сделать сегодня</button>`}
       <div class="links" style="justify-content:center;margin-top:10px">${back}</div></div>`}
   if(yo){const yw=p.workouts.filter(w=>w.d===day&&w.type==='Йога'),ym=yw.reduce((a,w)=>a+(+w.dur||0),0),k=ui.ySel??0,c=YEX[k];
@@ -2082,8 +2137,10 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-restgo]');if(b){ui.restGo=true;render()}});
 let GEN=null;
 function curDay(p){if(!GEN||GEN.d!==today()||GEN.k!==JSON.stringify([p.goal,p.trainN,styleOf(p),readiness(p).lv,p.workouts.length,trainDays(p),yogaDays(p),p.pick&&p.pick.d===today()?p.pick.tpl:0,liveOn(p),p.mx]))GEN={d:today(),k:JSON.stringify([p.goal,p.trainN,styleOf(p),readiness(p).lv,p.workouts.length,trainDays(p),yogaDays(p),p.pick&&p.pick.d===today()?p.pick.tpl:0,liveOn(p),p.mx]),g:genToday(p)};return GEN.g}
-function draftFor(p){const g=curDay(p),key='gen:'+g.id+':'+g.ex.map(e=>e.s).join('');
+const exKey=g=>'gen:'+g.id+':'+g.ex.map(e=>e.s+e.n).join('|');
+function draftFor(p){const g=curDay(p),key=exKey(g);
   if(!p.draft||!String(p.draft.key).startsWith('gen:'+g.id)||p.draft.d!==today()||p.draft.ex.length!==g.ex.length||(p.draft.key!==key&&!p.draft.ex.flat().some(s=>s.done)))p.draft={key,d:today(),tpl:g.id,ex:g.ex.map(e=>{const l=lastFor(p,e.n),ws=l?l.sets.map(x=>num(x.w)).filter(x=>x!=null):[],mx=ws.length?Math.max(...ws):null,ramp=ws.some(x=>x<mx);return Array.from({length:e.s},(_,j)=>{const lw=l?.sets[Math.min(j,l.sets.length-1)]?.w,w=e.sug?(ramp&&num(lw)!=null&&num(lw)<mx?lw:e.sug.w):(lw??'');return {w,w0:w,r:'',done:false}})}),notes:p.draft?.d===today()?p.draft.notes:{}};
+  if(p.draft.live&&!p.draft.fx)p.draft.fx=g.ex.map(e=>({n:e.n,o:e.orig||e.n,s:e.s,...(e.cr?{cr:e.cr}:{}),...(e.mx?{mx:1}:{})}));
   return p.draft}
 
 /* ============ красные точки: что ждёт выполнения к этому часу ============ */
@@ -2138,6 +2195,7 @@ function vSum(){
 /* Тренер */
 function sheetWhy(){const g=curDay(P()),W=g.W;return `<h2 id="sh-t">Почему такая тренировка</h2>${g.why.map(([e,tx,src])=>`<div class="wy"><span style="font-size:18px;min-width:24px">${IE(e,22)}</span><p>${tx}${src.length?' '+R(...src):''}</p></div>`).join('')}
   <details style="margin-top:12px"><summary class="s15 mute">Объём за неделю по мышцам</summary><div class="body">${MUSCLES.filter(m=>m!=='Пресс').map(m=>`<div class="vol"><span>${m}</span><div class="meter" style="--th:${W.TH/20*100}%"><i style="width:${Math.min(100,W.vol[m]/20*100)}%;background:${W.vol[m]<W.TH?'var(--red)':'var(--orange)'}"></i></div><b class="num">${n1(+W.vol[m].toFixed(1))}</b></div>`).join('')}</div></details>
+  <p class="s13 mute" style="margin:14px 0 6px">Чередовать упражнения</p><div class="chips" style="margin-top:0">${[['1','Да'],['0','Всегда одни и те же']].map(([k,t])=>`<button class="pchip" data-rot="${k}" aria-pressed="${(P().rot!==false)===(k==='1')}">${t}</button>`).join('')}</div>
   <button class="btn sec2" data-close="1">Понятно</button>`}
 const YEX=[['yoga','В студии',75,'хатха, как обычно; плотно не есть за 2 часа'],['nmind','Дома',25,'шесть программ: хатха, пауэр, растяжка, кор; камера показывает углы','3d'],
   ['wind','Растяжка',15,'основные группы мышц, по 30–60 секунд на позу'],['moon','Перед сном',10,'мягкая растяжка и медленное дыхание']];
@@ -2280,7 +2338,7 @@ function sheetSettings(){const p=P(),G=goalOf(p),td=trainDays(p),T=targets(p);
    <button class="setr" data-sheet="usage"><span>${IE('📊',26)}</span><b>Что вы открываете</b><small>чтобы убрать лишнее</small></button>
   </div>
   <details style="margin-top:12px"><summary class="s15 mute">Данные</summary><div class="body"><button class="btn sec2" id="copy">Скопировать все данные</button>${REMOTE?'':'<button class="btn sec2" id="reset" style="--c:var(--red)">Вернуть исходные данные</button>'}</div></details>
-  <p class="note num" id="build" style="text-align:center">Версия от 29.12, 21:55</p><p class="note" style="text-align:center;margin-top:-4px">Фигура тренера — Microsoft Rocketbox, © 2020 Microsoft, лицензия MIT. Голос: Piper; мужской обучен на данных RUSLAN, CC BY-NC-SA 4.0</p>`}
+  <p class="note num" id="build" style="text-align:center">Версия от 01.01, 20:05</p><p class="note" style="text-align:center;margin-top:-4px">Фигура тренера — Microsoft Rocketbox, © 2020 Microsoft, лицензия MIT. Голос: Piper; мужской обучен на данных RUSLAN, CC BY-NC-SA 4.0</p>`}
 /* Легенда дизайн-системы: собрана из тех же классов, что и приложение, поэтому не расходится с ним */
 function sheetLegend(){const row=(a,t,d)=>`<div class="lgr"><div>${a}</div><div><b>${t}</b><small>${d}</small></div></div>`,sw=c=>`<i class="lgsw" style="--c:${c}"></i>`,bd=(c,t)=>`<span class="badge ${c}">${t}</span>`;
   return `<h2 id="sh-t">Обозначения</h2><p class="s15" style="margin:4px 0 0;color:var(--t2)">Один и тот же знак значит одно и то же на всех экранах.</p>
@@ -2321,7 +2379,9 @@ const PRAISE_END=[['🙏','Тело сегодня отлично поработ
 const praise=(L,p)=>L[(new Date().getDate()+p.workouts.length)%L.length];
 const WORK=45; /* секунд на сам подход — для расчёта времени */
 function ord(p){const dr=draftFor(p),g=curDay(p),n=g.ex.length;
-  if(!dr.order||dr.order.length!==n||[...dr.order].sort((a,b)=>a-b).some((x,k)=>x!==k)){const pref=(p.orderPref||{})[g.id]||[];dr.order=g.ex.map((_,i)=>i).sort((a,b)=>{const x=pref.indexOf(g.ex[a].n),y=pref.indexOf(g.ex[b].n);return (x<0?99+a:x)-(y<0?99+b:y)})}
+  if(!dr.order||dr.order.length!==n||[...dr.order].sort((a,b)=>a-b).some((x,k)=>x!==k)){const pref=(p.orderPref||{})[g.id]||[];dr.order=g.ex.map((_,i)=>i).sort((a,b)=>{const at=i=>{const e=g.ex[i],k=[e.orig,(p.swaps||{})[e.orig],e.n].map(n=>pref.indexOf(n)).find(k=>k>=0);return k==null?99+i:k};return at(a)-at(b)});
+    /* перенесённое — сразу после первого упражнения */
+    const cr=dr.order.filter(i=>g.ex[i].cr);if(cr.length){const o=dr.order.filter(i=>!g.ex[i].cr);dr.order=[...o.slice(0,1),...cr,...o.slice(1)]}}
   return dr.order}
 const exOpen=(dr,i)=>dr.ex[i].some(s=>!s.done);
 /* ---------- снижение веса между подходами ----------
@@ -2417,7 +2477,7 @@ function liveTick(){const left=Math.ceil((T.end-Date.now())/1000),c=document.get
 
 function exRows(p,live){const dr=draftFor(p),g=curDay(p),o=ord(p),pos=live?curPos(p):null,sk=dr.skip||{};
   return `<div class="exl" id="exl">${o.map((i,k)=>{const e=g.ex[i],ss=dr.ex[i],dn=ss.filter(s=>s.done),all=dn.length===ss.length,cur=pos&&pos[0]===i,w=num(ss.find(s=>!s.done)?.w);
-    const sub=dn.length?dn.map(s=>`${wr(s.w,s.r)}`).join(', ')+(all?'':sk[i]?' · пропущено':` · ещё ${ss.length-dn.length}`):sk[i]?'пропущено — нажмите, чтобы вернуть':`${ss.length} × ${e.r}${w?` · ${n1(w)} кг`:''}${e.sug&&e.sug.up&&w>e.sug.up?`<span style="color:var(--green)"> ↑ было ${n1(e.sug.up)}</span>`:''}`;
+    const sub=dn.length?dn.map(s=>`${wr(s.w,s.r)}`).join(', ')+(all?'':sk[i]?' · пропущено':` · ещё ${ss.length-dn.length}`):sk[i]?'пропущено — нажмите, чтобы вернуть':`${ss.length} × ${e.r}${w?` · ${n1(w)} кг`:''}${e.cr?' · <span style="color:var(--orange)">перенесено</span>':''}${e.sug&&e.sug.up&&w>e.sug.up?`<span style="color:var(--green)"> ↑ было ${n1(e.sug.up)}</span>`:''}`;
     const pr=ssOf(dr,i),main=`<b>${esc(e.n)}</b><small class="num">${pr?'Суперсет · ':''}${sub}</small>`,ed=!live||!dn.length?`<button class="exe" style="color:var(--gr2)" data-swapi="${i}" aria-label="Заменить: ${esc(e.n)}">${SWI}</button>`:`<button class="exe" data-sedit="${i}" aria-label="${esc(e.n)}: исправить подходы"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 013 3L8 18.5 4 20z"/></svg></button>`;
     return `<div class="exr${ed?' wed':''}${all?' xdn':''}${cur?' cur':''}${sk[i]&&!all?' skip':''}${pr?(pr[0]===i?' ssa':' ssb'):''}"><span class="exk num">${all?'✓':cur?'▶':k+1}</span>${live?`<button class="exm" data-exgo="${i}">${main}</button>`:`<button class="exm" data-exinfo="${i}" aria-label="${esc(e.n)}: техника, мышцы, замена">${main}</button>`}${ed}<span class="grip" data-grip="${i}" role="img" aria-label="Потяните, чтобы переместить">≡</span></div>`}).join('')}</div>`}
 
@@ -2486,7 +2546,7 @@ function vTrain(){
     if(!ui.justDone){const kc=wKcal(p,doneW),NX=(()=>{const S=weekSched(p),t=today(),x=S.find(x=>x.date>t&&x.tpl&&!x.done)||S.find(x=>x.tpl);return x?x.tpl:null})();
       return `<div class="wrap" style="--c:var(--orange)">${adviceCard('train')}${weekCard(p,true)}
       <button class="card slim" data-wan="${p.workouts.indexOf(doneW)}" style="--c:var(--green)"><div class="ch"><span style="color:var(--green);font-weight:700">✓</span><span>Сегодня сделано</span><span class="r"><span class="chip" style="--c:var(--orange)">Разбор</span></span></div><p class="s15" style="margin-top:6px">${esc(doneW.title||'')}</p><p class="s13 mute num">${doneW.dur?`${doneW.dur} мин · `:''}${n} ${plural(n,['подход','подхода','подходов'])}${kc?` · ≈ ${kc.net} ккал`:''}</p></button>
-      ${NX?fold('exnext','var(--orange)','train',`В ${nextDay}: ${esc(NX.t)}`,`${NX.ex.length}`,`<div class="exfold">${dayRows(NX)}</div><p class="s13 mute" style="text-align:center;margin:8px 0 0">Нажмите на упражнение: техника и видео. Стрелки заменяют его.</p>`):''}
+      ${NX?fold('exnext','var(--orange)','train',`В ${nextDay}: ${esc(NX.t)}`,`${NX.ex.length}`,`<div class="exfold">${dayRows(NX)}</div>${crLine(p,NX)}<p class="s13 mute" style="text-align:center;margin:8px 0 0">Нажмите на упражнение: техника и видео. Стрелки заменяют его.</p>`):''}
       <div class="links">${link('data-sheet="pickw"','Ещё одна тренировка')}${link('data-sheet="lib"','Техника упражнений')}${link('data-sheet="lifts"','Прогресс')}${link('data-sheet="hist"','История')}</div></div>`}
 
     return `<div class="wrap" style="--c:var(--orange)">${adviceCard('train')}${weekCard(p,true)}<div class="card live"><div class="lv-end">${IE('✅',64)}</div><h2 style="text-align:center">Тренировка сделана</h2><p class="meta" style="text-align:center">${esc(doneW.title||'')}${doneW.dur?` · ${doneW.dur} мин`:''} · ${n} ${plural(n,['подход','подхода','подходов'])}</p>${(L=>L.length?`<div class="wan-pr num"><small>Новые рекорды</small>${L.map(e=>`<p><span>${esc(e.n)}</span><b>+${n1(e.dl)} ${e.best?'кг':'повт.'}</b></p>`).join('')}</div>`:'')(wanData(p,doneW).ex.filter(e=>e.rec))}${(k=>k?`<p class="lv-kc num"><b>≈ ${k.net} ккал</b> сверх покоя<small>всего ≈ ${k.gross} ккал: ${n1(k.met)} MET × ${n1(k.kg)} кг × ${doneW.dur} мин. В норму калорий тренировки уже заложены, добавлять их к еде не нужно. ${R('compend')}</small></p>`:'')(wKcal(p,doneW))}<button class="btn" data-wan="${p.workouts.indexOf(doneW)}">Разбор тренировки</button><button class="btn sec2" data-sheet="progress" style="margin-top:8px">Динамика замеров и весов</button><p class="meta" style="text-align:center;margin-top:10px">Следующая — в ${nextDay}</p></div><div class="links">${link('data-sheet="pickw"','Ещё одна тренировка')}${link('data-sheet="lib"','Техника упражнений')}${link('data-sheet="lifts"','Прогресс')}${link('data-sheet="hist"','История')}</div></div>`}
@@ -2556,7 +2616,7 @@ document.addEventListener('pointerdown',e=>{const g=e.target.closest?.('[data-gr
 document.addEventListener('pointermove',e=>{if(!DRG)return;e.preventDefault();const rows=[...DRG.list.children],n=rows.length,dy=Math.max(-DRG.from*DRG.h,Math.min((n-1-DRG.from)*DRG.h,e.clientY-DRG.y0)),to=DRG.from+Math.round(dy/DRG.h);
   DRG.row.style.transform=`translateY(${dy}px)`;rows.forEach((r,k)=>{if(r===DRG.row)return;const sh=DRG.from<to&&k>DRG.from&&k<=to?-DRG.h:DRG.from>to&&k<DRG.from&&k>=to?DRG.h:0;r.style.transform=sh?`translateY(${sh}px)`:''});
   if(to!==DRG.to){DRG.to=to;tg?.HapticFeedback?.selectionChanged?.()}},{passive:false});
-function dragEnd(){if(!DRG)return;const {from,to}=DRG;DRG=null;if(from!==to){const p=P(),o=ord(p),g=curDay(p),[x]=o.splice(from,1);o.splice(to,0,x);if(!draftFor(p).ss){p.orderPref=p.orderPref||{};p.orderPref[g.id]=o.map(i=>g.ex[i].n)}save()}render()}
+function dragEnd(){if(!DRG)return;const {from,to}=DRG;DRG=null;if(from!==to){const p=P(),o=ord(p),g=curDay(p),[x]=o.splice(from,1);o.splice(to,0,x);if(!draftFor(p).ss){p.orderPref=p.orderPref||{};p.orderPref[g.id]=o.filter(i=>!g.ex[i].cr).map(i=>g.ex[i].orig||g.ex[i].n)}save()}render()}
 document.addEventListener('pointerup',dragEnd);document.addEventListener('pointercancel',dragEnd);
 try{tg?.disableVerticalSwipes?.()}catch(e){}
 
@@ -2602,9 +2662,10 @@ const round25=w=>Math.round(w/2.5)*2.5;
 const SWI='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>';
 /* i — номер упражнения сегодня или «id тренировки|номер» для любого другого дня */
 const swDay=(p,i)=>{if(typeof i==='number')return [curDay(p),i];const k=String(i).lastIndexOf('|');return [dayById(p,weekPlan(p),String(i).slice(0,k)),+String(i).slice(k+1)]};
-function sheetSwap(i){ui.swapI=i;const p=P(),[g,ix]=swDay(p,i),e=g&&g.ex[ix];if(!e)return '';const day=typeof i==='number',dn=day?draftFor(p).ex[ix].filter(x=>x.done).length:0;if(ui.sw1==null)ui.sw1=liveOn(p);const used=new Set(g.ex.map(x=>x.n)),alts=Object.values(LIB).filter(x=>x.m===e.m&&!used.has(x.n)&&x.n!==e.orig);
-  return `<h2 id="sh-t">Заменить упражнение</h2><p class="s15 mute" style="margin:4px 0 10px">${esc(e.n)} · ${e.m.toLowerCase()}.${dn?` Сделанные подходы (${dn}) останутся в записи.`:''}${day?'':' Замена сохранится во всех тренировках.'}</p>${day?`<div class="seg" role="group" aria-label="На какой срок" style="margin:0 0 12px"><button data-sw1="1" aria-pressed="${!!ui.sw1}">Только сегодня</button><button data-sw1="0" aria-pressed="${!ui.sw1}">Насовсем</button></div>`:''}
-  <div class="setl">${e.orig&&e.orig!==e.n?`<button class="setr" data-swap="${esc(e.orig)}"><span>↩️</span><b>${esc(e.orig)}</b><small>вернуть исходное</small></button>`:''}${alts.map(x=>{const l=lastFor(p,x.n);return `<button class="setr" data-swap="${esc(x.n)}"><span>${isCompound(x.n)?'🏋️':'💪'}</span><b>${esc(x.n)}</b><small>${x.r} повт.${l?` · прошлый раз ${l.sets.map(s=>`${wr(s.w,s.r)}`).join(', ')}`:''}</small></button>`}).join('')||'<p class="s15 mute" style="padding:12px 14px">Других упражнений на эту группу в списке нет.</p>'}</div>`}
+const SW1T=['Новое встанет в ближайшую тренировку, а прежнее вернётся через раз.','Только на эту тренировку.','Прежнее больше не появится. Вернуть его можно здесь же, выбрав из списка.'];
+function sheetSwap(i){ui.swapI=i;const p=P(),[g,ix]=swDay(p,i),e=g&&g.ex[ix];if(!e)return '';const day=typeof i==='number',dn=day?draftFor(p).ex[ix].filter(x=>x.done).length:0;if(ui.sw1==null||!day&&ui.sw1===1)ui.sw1=day&&liveOn(p)?1:0;const used=new Set(g.ex.map(x=>x.n)),alts=Object.values(LIB).filter(x=>x.r&&x.m===e.m&&!used.has(x.n)&&x.n!==e.orig);
+  return `<h2 id="sh-t">Заменить упражнение</h2><p class="s15 mute" style="margin:4px 0 10px">${esc(e.n)} · ${e.m.toLowerCase()}.${dn?` Сделанные подходы (${dn}) останутся в записи.`:''}</p><div class="seg" role="group" aria-label="На какой срок" style="margin:0 0 6px">${[[1,'Сегодня'],[0,'Чередовать'],[2,'Убрать']].filter(x=>day||x[0]!==1).map(([k,t])=>`<button data-sw1="${k}" aria-pressed="${ui.sw1===k}">${t}</button>`).join('')}</div><p class="s13 mute" id="sw1t" style="margin:0 0 12px">${SW1T[ui.sw1]}</p>
+  <div class="setl">${e.orig&&e.orig!==e.n?`<button class="setr" data-swap="${esc(e.orig)}"><span>↩️</span><b>${esc(e.orig)}</b><small>вернуть исходное</small></button>`:''}${alts.map(x=>{const l=lastFor(p,x.n);return `<button class="setr" data-swap="${esc(x.n)}"><span>${isCompound(x.n)?'🏋️':'💪'}</span><b>${esc(x.n)}</b><small>${(p.noex||[]).includes(x.n)?'убрано из плана · ':''}${x.r} повт.${l?` · прошлый раз ${l.sets.map(s=>`${wr(s.w,s.r)}`).join(', ')}`:''}</small></button>`}).join('')||'<p class="s15 mute" style="padding:12px 14px">Других упражнений на эту группу в списке нет.</p>'}</div>`}
 
 /* ---------- прогрессия: запас повторов и застой ---------- */
 function suggest(p,e,low){const l=lastFor(p,e.n);if(!l)return null;const rr=String(e.r).match(/(\d+)\D+(\d+)/),lo=rr?+rr[1]:null,hi=rr?+rr[2]:null,ws=l.sets.map(s=>num(s.w)).filter(x=>x!=null);if(!ws.length)return null;const w=Math.max(...ws),inc=wInc(e.n,w);
@@ -2772,8 +2833,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(d.cardio){ui.cdate=d.cardio;openSheet('cardio')}
   else if(d.cday!=null){if(liveOn(p)){toast('Сначала завершите тренировку');return}const x=+d.cday,c=new Set(cardioDays(p));c.has(x)?c.delete(x):c.add(x);p.cardioDays=[...c].sort();go();openSheet('settings')}
   else if(d.swapi!=null){ui.sw1=null;openSheet('swap',+d.swapi)}
-  else if(d.swapd){openSheet('swap',d.swapd)}
-  else if(d.sw1!=null){ui.sw1=d.sw1==='1';b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+  else if(d.swapd){ui.sw1=null;openSheet('swap',d.swapd)}
+  else if(d.rot){p.rot=d.rot==='1';GEN=null;if(!liveOn(p))p.draft=null;save();render();openSheet('why')}
+  else if(d.sw1!=null){ui.sw1=+d.sw1;{const t=document.getElementById('sw1t');if(t)t.textContent=SW1T[ui.sw1]}b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
   else if(d.wksel){ui.wkSel=d.wksel;render()}
   else if(d.exinfo!=null){ui.infoI=+d.exinfo;ui.fromLib=ui.fromYoga=ui.fromHiit=false;ui.fromCardio=false;openSheet('tech',curDay(p).ex[+d.exinfo].n)}
   else if(d.ext){try{tg&&tg.openLink?tg.openLink(d.ext):window.open(d.ext,'_blank','noopener')}catch(e){location.href=d.ext}}
@@ -2789,16 +2851,20 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
     else{dr.skip=dr.skip||{};dr.skip[i]=true;dr.focus=null;restStop();closeSheet();save();render();toast('Упражнение пропущено')}}
   else if(d.swap){const at=ui.swapI,today1=typeof at==='number',dr=draftFor(p),[g,i]=swDay(p,at),e=g&&g.ex[i];if(!e)return;if(today1&&!exOpen(dr,i)){toast('Все подходы этого упражнения уже сделаны');return}
     const orig=e.orig||e.n;p.swaps=p.swaps||{};if(p.swap1&&p.swap1.d!==today())delete p.swap1;
-    if(today1&&ui.sw1){p.swap1=p.swap1||{d:today(),m:{}};p.swap1.m[orig]=d.swap}
-    else{if(p.swap1)delete p.swap1.m[orig];if(d.swap===orig)delete p.swaps[orig];else p.swaps[orig]=d.swap}
+    const live=today1&&liveOn(p),wl=today1&&ui.sw1===1;p.noex=(p.noex||[]).filter(n=>n!==d.swap);
+    if(wl){p.swap1=p.swap1||{d:today(),m:{}};p.swap1.m[orig]=d.swap}
+    else{if(p.swap1)delete p.swap1.m[orig];if(d.swap===orig)delete p.swaps[orig];else p.swaps[orig]=d.swap;p.swapF={...(p.swapF||{}),[orig]:{n:d.swap,d:today()}};
+      if(ui.sw1===2&&!p.noex.includes(e.n))p.noex.push(e.n)}
+    if(e.cr&&!live){/* перенесённое меняем в самой записи о пропуске */p.workouts.forEach(w=>{if(w.d===e.cr){w.miss=missOf(p,w).map(x=>x.n===e.n?{...x,n:d.swap}:x)}})}
+    if(today1&&!live){GEN=null;p.draft=null;closeSheet();save();render();toast('Заменено: '+d.swap);return}
     if(!today1){/* другой день: сегодняшний черновик трогаем, только если это та же тренировка и она не начата */
-      const id=g.id;Object.values(p.orderPref||{}).forEach(a=>{const k=a.indexOf(e.n);if(k>=0)a[k]=d.swap});const same=curDay(p).id===id;GEN=null;if(same&&!liveOn(p))p.draft=null;closeSheet();save();render();toast('Заменено: '+d.swap);return}
+      const id=g.id,same=curDay(p).id===id;GEN=null;if(same&&!liveOn(p))p.draft=null;closeSheet();save();render();toast('Заменено: '+d.swap);return}
     /* сделанные подходы прежнего упражнения уходят в запись отдельной строкой */
     const had=dr.ex[i].filter(s=>s.done),left=dr.ex[i].length-had.length;if(had.length){(dr.extra=dr.extra||[]).push({n:e.n,sets:had,...((dr.notes||{})[i]?{note:dr.notes[i]}:{})});if(dr.notes)delete dr.notes[i]}
     dr.last=null;if(T.live&&T.live.i===i){T.live={...T.live,i:null,j:null,fb:null,pr:false,drop:null,up:null};restKeep()}
-    if(!ui.sw1)Object.values(p.orderPref||{}).forEach(a=>{const k=a.indexOf(e.n);if(k>=0)a[k]=d.swap});
-    const keep={live:dr.live,order:dr.order,skip:dr.skip,focus:dr.focus,notes:dr.notes,extra:dr.extra};if(keep.skip)keep.skip[i]=false;GEN=null;const g2=curDay(p),e2=g2.ex[i],l=lastFor(p,e2.n);
-    dr.ex[i]=Array.from({length:had.length?left:e2.s},(_,j)=>{const w=e2.sug?e2.sug.w:(l?.sets[Math.min(j,l.sets.length-1)]?.w??'');return {w,w0:w,r:'',done:false}});dr.key='gen:'+g2.id+':'+g2.ex.map(x=>x.s).join('');Object.assign(dr,keep);
+    draftFor(p).fx[i]={...dr.fx[i],n:d.swap};
+    const keep={live:dr.live,order:dr.order,skip:dr.skip,focus:dr.focus,notes:dr.notes,extra:dr.extra,fx:dr.fx};if(keep.skip)keep.skip[i]=false;GEN=null;const g2=curDay(p),e2=g2.ex[i],l=lastFor(p,e2.n);
+    dr.ex[i]=Array.from({length:had.length?left:e2.s},(_,j)=>{const w=e2.sug?e2.sug.w:(l?.sets[Math.min(j,l.sets.length-1)]?.w??'');return {w,w0:w,r:'',done:false}});dr.key=exKey(g2);Object.assign(dr,keep);
     save();if(ui.yo&&ui.yo.pw){render();toast('Заменено: '+d.swap);pwSwapped();return}closeSheet();render();toast('Заменено: '+d.swap)}
   else if(d.rir){if(T.live&&T.live.i!=null){const s=draftFor(p).ex[T.live.i]?.[T.live.j];if(s){s.rir=d.rir;T.live.rir=d.rir;T.live.rirEd=0;dropRefresh(p);restKeep();save();if(ui.tab==='train'){hap('sel');render();return}}}b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
   else if(d.wan!=null){openSheet('wan',+d.wan)}
@@ -3158,10 +3224,10 @@ function weekAvg(p){const ds=[];for(let i=0;i<7;i++){const e=dayMeals(p,ago(i));
 
 /* ============ любая тренировка в любой день ============ */
 const ALLT=(()=>{const m={};[STPL,TPL].forEach(T=>Object.values(T).forEach(a=>a.forEach(([id,t,ns])=>{if(!m[id])m[id]={id,t,ns}})));return m})();
-function dayById(p,W,id){const d=W.days.find(x=>x.id===id);if(d)return d;const sw=swOf(p),base=n=>isCompound(n)?(p.goal==='gain'?4:3):3;let t=ALLT[id];
+function dayById(p,W,id){const d=W.days.find(x=>x.id===id);if(d)return d;const base=n=>isCompound(n)?(p.goal==='gain'?4:3):3;let t=ALLT[id];
   if(!t&&String(id).startsWith('free:')){const ms=id.slice(5).split('+').filter(m=>MUSCLES.includes(m)),per=ms.length>=3?2:ms.length===2?3:4,ns=[];
     ms.forEach(m=>Object.values(LIB).filter(e=>e.m===m).sort((a,b)=>isCompound(b.n)-isCompound(a.n)||exHistory(p,b.n).length-exHistory(p,a.n).length).slice(0,per).forEach(e=>ns.push(e.n)));if(ns.length)t={id,t:ms.join(', '),ns:ns.slice(0,8)}}
-  return t?{id:t.id,t:t.t,ex:t.ns.map(n=>{const nn=LIB[sw[n]]?sw[n]:n;return X(nn,base(nn),{orig:n})})}:null}
+  return t?{id:t.id,t:t.t,ex:slotEx(p,t.ns,lastDone(p),new Set()).map((n,i)=>X(n,base(n),{orig:t.ns[i]}))}:null}
 function sheetPickW(){const p=P(),W=weekPlan(p),S=weekSched(p,W),cur=curDay(p).id;ui.fm=ui.fm||[];
   const last=id=>{const w=[...p.workouts].filter(x=>x.tpl===id).sort(byDate).pop();return w?`последний раз ${fmt(w.d)}`:'ещё не было'},row=(id,t,sub)=>`<button class="setr" data-pickw="${esc(id)}"><span>${I3('kb',26)||'🏋️'}</span><b>${esc(t)}${id===cur?' <span style="color:var(--green)">✓</span>':''}</b><small>${sub}</small></button>`;
   const plan=W.days.map(d=>{const s=S.find(x=>x.tpl&&x.tpl.id===d.id);return row(d.id,d.t,`${s?DOW[s.i]+' по плану · ':''}${s&&s.done?'сделано на этой неделе':last(d.id)}`)}).join('');
@@ -6472,6 +6538,8 @@ function weekMus(p){const W=weekPlan(p),S=weekSched(p,W),td=today(),ws=weekStart
     /* силовая не по шаблону этой недели (сменили план, выбрали другую) тоже тренировка: идёт в счёт и закрывает пропуск */
     cnt=p.workouts.filter(w=>w.type==='Силовая'&&w.d>=ws).length,ext=Math.max(0,cnt-m0),missed=S.filter(x=>x.tpl&&!x.done&&x.date<td).slice(ext);
   next.forEach(x=>x.tpl.ex.forEach(e=>{if(v[e.m])v[e.m].plan+=e.s;(e.sec||[]).forEach(m=>{if(v[m])v[m].plan+=e.s/2})}));
+  /* перенесённое из прошлой тренировки тоже стоит в плане */
+  if(next[0])carryOf(p,next[0].tpl).forEach(c=>{const m=LIB[c.n].m;if(v[m])v[m].plan+=c.s});
   (p.mx||[]).filter(x=>x.d>=td&&x.d<=addD(ws,6)).forEach(x=>{if(v[x.m])v[x.m].plan+=x.s});
   const rows=MUSCLES.filter(m=>m!=='Пресс'&&m!=='Ягодицы').map(m=>{const tg=Math.round(Math.min(W.TH,W.vol[m])),got=v[m].done+v[m].plan;return {m,tg,done:Math.round(v[m].done),plan:Math.round(v[m].plan),miss:Math.max(0,Math.round(tg-got))}});
   return {W,S,next,missed,rows,lag:rows.filter(r=>r.miss>=2).sort((a,b)=>b.miss-a.miss),n:Math.max(S.filter(x=>x.tpl).length,cnt),dn:Math.max(m0,cnt)}}
@@ -7720,7 +7788,8 @@ document.addEventListener('click',e=>{
   else if(d.src){openSheet('src',d.src)}
   else if(d.scale){ui.ci[d.scale]=+d.v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));tg?.HapticFeedback?.selectionChanged?.()}
   else if(d.addset){const p=P(),dr=draftFor(p),i=+d.addset,lst=dr.ex[i][dr.ex[i].length-1],ld=[...dr.ex[i]].reverse().find(x=>x.done)||lst;dr.ex[i].push({w:ld?.w??'',w0:ld?.w??'',r:ld?.done?num(ld.r):'',rp:ld?.done?1:0,done:false});go()}
-  else if(b.id==='finish'){const p=P(),dr=draftFor(p),g=curDay(p);const ex=ord(p).map(i=>({n:g.ex[i].n,sets:dr.ex[i].filter(s=>s.done).map(s=>({w:num(s.w),r:num(s.r),...(s.rir?{rir:s.rir}:{}),...(s.t?{t:s.t}:{}),...(s.rs?{rs:s.rs}:{})})),...((dr.notes||{})[i]?{note:dr.notes[i]}:{})})).filter(x=>x.sets.length);(dr.extra||[]).forEach(x=>{const st=x.sets.map(s=>({w:num(s.w),r:num(s.r),...(s.rir?{rir:s.rir}:{}),...(s.t?{t:s.t}:{}),...(s.rs?{rs:s.rs}:{})})),o=ex.find(q=>q.n===x.n);if(o)o.sets=[...st,...o.sets];else ex.push({n:x.n,sets:st,...(x.note?{note:x.note}:{})})});if(!ex.length){toast('Сначала сделайте хотя бы один подход');return}p.workouts.push({d:today(),type:'Силовая',title:g.t,tpl:dr.tpl,...(dr.ss?{ss:1}:{}),dur:dr.live?Math.max(1,Math.round((Date.now()-dr.live.t0)/60000)):null,ex});p.draft=null;p.pick=null;ui.justDone=true;restStop();wake(false);$('#timer').classList.remove('on');go();scrollTo(0,0);openSheet('wfb')}
+  else if(b.id==='finish'){const p=P(),dr=draftFor(p),g=curDay(p);const ex=ord(p).map(i=>({n:g.ex[i].n,sets:dr.ex[i].filter(s=>s.done).map(s=>({w:num(s.w),r:num(s.r),...(s.rir?{rir:s.rir}:{}),...(s.t?{t:s.t}:{}),...(s.rs?{rs:s.rs}:{})})),...((dr.notes||{})[i]?{note:dr.notes[i]}:{})})).filter(x=>x.sets.length);(dr.extra||[]).forEach(x=>{const st=x.sets.map(s=>({w:num(s.w),r:num(s.r),...(s.rir?{rir:s.rir}:{}),...(s.t?{t:s.t}:{}),...(s.rs?{rs:s.rs}:{})})),o=ex.find(q=>q.n===x.n);if(o)o.sets=[...st,...o.sets];else ex.push({n:x.n,sets:st,...(x.note?{note:x.note}:{})})});if(!ex.length){toast('Сначала сделайте хотя бы один подход');return}const hurt=n=>(p.pain||[]).some(x=>x.ex===n&&x.d===today()),miss=ord(p).map(i=>{const n=dr.ex[i].filter(s=>!s.done).length,dn=dr.ex[i].length-n;return n&&!hurt(g.ex[i].n)&&!(dn>=2&&n===1)?{n:g.ex[i].n,o:g.ex[i].orig||g.ex[i].n,s:n,...(dn?{part:1}:{})}:null}).filter(Boolean),pl=dr.ex.flat().length+(dr.extra||[]).reduce((a,x)=>a+x.sets.length,0);
+    p.workouts.push({d:today(),type:'Силовая',title:g.t,tpl:dr.tpl,miss,pl,...(dr.ss?{ss:1}:{}),dur:dr.live?Math.max(1,Math.round((Date.now()-dr.live.t0)/60000)):null,ex});p.draft=null;p.pick=null;GEN=null;ui.justDone=true;restStop();wake(false);$('#timer').classList.remove('on');go();scrollTo(0,0);openSheet('wfb')}
   else if(d.quick){P().meals.push({d:today(),meal:'Обед',text:'Stoa Urban Kitchen',kcal:null,p:null,fib:null,veg:null});go();toast('Обед записан — уточните блюдо ниже')}
   else if(b.id==='cartreset'){P().cart={};go()}
   else if(b.id==='breathbtn'){if(B.id){breathStop()}else{B.end=Date.now()+300000;b.textContent='Остановить';breathRun()}}
